@@ -34,7 +34,7 @@
     "url": "git+https://github.com/slopmachine-dev/slopmachine-sdk.git"
   },
   "devDependencies": {
-    "@types/node": "^24.19.4",
+    "@types/node": "^26.6.11",
     "jsdom": "^31.0.1",
     "tsup": "^9.0.0",
     "typescript": "~6.0.3",
