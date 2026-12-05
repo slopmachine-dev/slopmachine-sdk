@@ -13,7 +13,7 @@
   },
   "license": "MIT",
   "dependencies": {
-    "minimatch": "^11.0.9",
+    "minimatch": "^11.0.10",
     "vitepress-plugin-llms": "^1.15.0"
   }
 }
