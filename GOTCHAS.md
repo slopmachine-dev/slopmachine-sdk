@@ -173,3 +173,12 @@ When adding a new entry, use the following structure:
 - **Symptoms / Error:** A pipeline POST fires once while server-rendering and again on hydration. Separately, a test that only reassigns a plain variable and calls `refetch()` passes without exercising reactivity at all.
 - **Root Cause:** In server output `$effect` compiles to a no-op, so any "effect didn't run yet, so run it now" fallback executes on the server. Runes (`$state`, `$effect.root`) only compile in files named `*.svelte.ts` / `*.svelte.test.ts`; a plain `.test.ts` can't drive real reactive state.
 - **Solution / Workaround:** Guard client-only work with `typeof window !== "undefined"` (keep `isLoading` at its initial value so SSR markup matches the first client render). Put rune-based tests in `*.svelte.test.ts`, create the store inside `$effect.root(...)`, change `$state` and call `flushSync()` to run effects, and call the root's cleanup to simulate unmount. For SSR, a test file with `// @vitest-environment node` is transformed for SSR, so `.svelte.ts` modules are compiled with `generate: "server"`.
+
+### Root-hoisted `vite` can lag behind the workspaces' Vite major
+
+- **Affected Area:** root `package.json`, `packages/svelte` and `packages/core` tests (vitest), `@sveltejs/vite-plugin-svelte`
+- **Symptoms / Error:** After bumping to `@sveltejs/vite-plugin-svelte` 7 (which needs Vite 8), `npm ls vite` still shows `vite@7.x` at the repo root. Vitest in `packages/svelte` resolves that root copy, so the Svelte plugin would run on a Vite major it doesn't support, while the plugin itself gets a nested Vite 8.
+- **Root Cause:** `packages/svelte` and `packages/core` don't depend on `vite` directly; they get it through `vitest` (which accepts Vite 6–8). npm picked Vite 7 for the hoisted slot because other packages (`@tailwindcss/vite`, `vitefu`) also accept 7, and the workspaces that pin `vite@^8` got it deduped below them.
+- **Solution / Workaround:** The root `package.json` lists `vite` as a devDependency, matching the workspaces' range, so the hoisted copy is always the current major. Bump it together with the workspace `vite` ranges, and check `npm ls vite` afterwards: only `vite@8.x` (plus VitePress's own Vite 5) should appear.
+
+---
