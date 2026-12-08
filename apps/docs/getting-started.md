@@ -6,7 +6,7 @@ description: Getting started guide and core concepts for the Slop Machine SDK.
 
 Welcome to the **Slop Machine SDK** documentation!
 
-Slop Machine is a powerful tool to seamlessly integrate AI-generated images, videos, and text into your React and Svelte applications. It handles all the heavy lifting of calling the Slop Machine API, displaying loading states, rendering shimmer effects, and gracefully showing the resulting media.
+Slop Machine is a powerful tool to seamlessly integrate AI-generated images, videos, audio, vectors, and text into your React, Svelte, and SwiftUI applications. It handles all the heavy lifting of calling the Slop Machine API, displaying loading states, rendering shimmer effects, and gracefully showing the resulting media.
 
 The core package `@slopmachine/core` contains the shared logic and utilities, while framework-specific packages like `@slopmachine/react` and `@slopmachine/svelte` provide idiomatic components for a superior Developer Experience (DX).
 
@@ -77,7 +77,7 @@ Ideal when external processes or users supply dynamic prompts on demand, or when
 - Multi-output pipelines can be consumed declaratively via `useSlopPipeline` (React) or `createSlopPipeline` (Svelte), with `steps` keyed by `stepId` and `outputKey`.
 - Results are tracked and organized in the Silo's Pipeline repository.
 
-Under the hood, `SlopImage`, `SlopVideo`, and `SlopText` handle:
+Under the hood, `SlopImage`, `SlopVideo`, `SlopAudio`, `SlopVector`, and `SlopText` handle:
 
 - Constructing the appropriate API URL (for both Buckets and Pipelines).
 - Showing a built-in shimmer effect and spinner while the media is generating or loading.
@@ -118,12 +118,20 @@ Head over to the specific documentation for your framework to see usage examples
 - [Render Image API Reference](/api/render-image)
 - [Render Video API Reference](/api/render-video)
 - [Render Text API Reference](/api/render-text)
+- [Render Audio API Reference](/api/render-audio)
+- [Render Vector API Reference](/api/render-vector)
 - [React `SlopImage` Component](/react/slopimage)
 - [React `SlopVideo` Component](/react/slopvideo)
+- [React `SlopAudio` Component](/react/slopaudio)
+- [React `SlopVector` Component](/react/slopvector)
 - [React `SlopText` Component](/react/sloptext)
 - [Svelte `SlopImage` Component](/svelte/slopimage)
 - [Svelte `SlopVideo` Component](/svelte/slopvideo)
+- [Svelte `SlopAudio` Component](/svelte/slopaudio)
+- [Svelte `SlopVector` Component](/svelte/slopvector)
 - [Svelte `SlopText` Component](/svelte/sloptext)
 - [SwiftUI `SlopImage` View](/swift/slopimage)
 - [SwiftUI `SlopVideo` View](/swift/slopvideo)
+- [SwiftUI `SlopAudio` View](/swift/slopaudio)
+- [SwiftUI `SlopVector` View](/swift/slopvector)
 - [SwiftUI `SlopText` View & Core Utilities](/swift/sloptext)

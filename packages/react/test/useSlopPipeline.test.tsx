@@ -3,8 +3,10 @@ import React, { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
+  SlopAudio,
   SlopImage,
   SlopText,
+  SlopVector,
   SlopVideo,
   useSlopPipeline,
   type UseSlopPipelineOptions,
@@ -407,6 +409,86 @@ describe("React components in pipelineId mode", () => {
     expect(textFetchCall?.[0]).toContain("duration=4");
     expect(textFetchCall?.[0]).toContain(
       "attachments=%5B%22https%3A%2F%2Fcdn%2Fc.png%22%5D",
+    );
+  });
+});
+
+describe("SlopAudio and SlopVector React components", () => {
+  it("renders bucket and pipeline URLs, clears loading on media load, and renders errorFallback on API error", async () => {
+    mockFetch(async (url, init) => {
+      if (url.includes("bucketId=bad_audio")) {
+        return init?.method === "HEAD"
+          ? new Response(null, { status: 400 })
+          : json({ error: "Voice unavailable" }, 400);
+      }
+      return new Response(null, { status: 200 });
+    });
+
+    const onAudioError = vi.fn();
+
+    await act(async () => {
+      root.render(
+        <div>
+          <SlopAudio bucketId="aud_1" voice="Aoede" audioSubtype="speech" />
+          <SlopAudio
+            pipelineId="p_aud"
+            duration={{ step_music: 15 }}
+          />
+          <SlopVector
+            bucketId="vec_1"
+            duration={4}
+            variables={{ mascot: "owl" }}
+          />
+          <SlopVector
+            pipelineId="p_vec"
+            aspectRatio={{ step_vec: "16:9" }}
+          />
+          <SlopAudio
+            bucketId="bad_audio"
+            onGenerationError={onAudioError}
+            errorFallback={(err) => (
+              <span data-testid="aud-err">Err: {err.message}</span>
+            )}
+          />
+        </div>,
+      );
+    });
+
+    const audios = container.querySelectorAll("audio");
+    const imgs = container.querySelectorAll("img");
+    expect(audios).toHaveLength(3);
+    expect(imgs).toHaveLength(2);
+
+    expect(audios[0]?.getAttribute("src")).toContain("/renderAudio?");
+    expect(audios[0]?.getAttribute("src")).toContain("bucketId=aud_1");
+    expect(audios[0]?.getAttribute("src")).toContain("voice=Aoede");
+
+    expect(audios[1]?.getAttribute("src")).toContain("/renderPipeline?");
+    expect(audios[1]?.getAttribute("src")).toContain("pipelineId=p_aud");
+    expect(audios[1]?.getAttribute("src")).toContain("redirect=true");
+
+    expect(imgs[0]?.getAttribute("src")).toContain("/renderVector?");
+    expect(imgs[0]?.getAttribute("src")).toContain("bucketId=vec_1");
+    expect(imgs[0]?.getAttribute("src")).toContain("duration=4");
+    expect(imgs[0]?.style.objectFit).toBe("contain");
+
+    expect(imgs[1]?.getAttribute("src")).toContain("/renderPipeline?");
+    expect(imgs[1]?.getAttribute("src")).toContain("pipelineId=p_vec");
+    expect(imgs[1]?.getAttribute("src")).toContain("redirect=true");
+
+    // Simulate media load events
+    await act(async () => {
+      audios[0]?.dispatchEvent(new Event("loadedmetadata", { bubbles: true }));
+      imgs[0]?.dispatchEvent(new Event("load", { bubbles: true }));
+    });
+    expect(audios[0]?.style.opacity).toBe("1");
+    expect(imgs[0]?.style.opacity).toBe("1");
+
+    expect(onAudioError).toHaveBeenCalledTimes(1);
+    expect(onAudioError.mock.calls[0][0].message).toBe("Voice unavailable");
+    expect(onAudioError.mock.calls[0][0].status).toBe(400);
+    expect(container.querySelector('[data-testid="aud-err"]')?.textContent).toBe(
+      "Err: Voice unavailable",
     );
   });
 });

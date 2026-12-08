@@ -469,6 +469,132 @@ public func buildTextUrl(_ options: SlopTextOptions) -> URL {
     return URL(string: urlString) ?? URL(string: defaultSlopMachineAPIURL)!
 }
 
+/// Builds a URL string to render or stream audio (speech or music) from Slop Machine.
+///
+/// Supports both standard Buckets (via `bucketId`) and multi-step Pipelines (via `pipelineId`).
+///
+/// - Parameter options: Configuration options for the audio generation.
+/// - Returns: The constructed URL string, byte-for-byte identical to `@slopmachine/core`.
+public func buildAudioUrlString(_ options: SlopAudioOptions) -> String {
+    if let pipelineId = options.pipelineId, !pipelineId.isEmpty {
+        let tracker = WarnedPipelineOptionsTracker.shared
+        tracker.warnOnceIfNeeded(key: "model", isSet: options.model != nil && !(options.model?.isEmpty ?? true))
+        tracker.warnOnceIfNeeded(key: "original", isSet: options.original == true)
+        tracker.warnOnceIfNeeded(key: "audioSubtype", isSet: options.audioSubtype != nil)
+        tracker.warnOnceIfNeeded(key: "voice", isSet: options.voice != nil && !(options.voice?.isEmpty ?? true))
+        tracker.warnOnceIfNeeded(key: "genre", isSet: options.genre != nil && !(options.genre?.isEmpty ?? true))
+        tracker.warnOnceIfNeeded(key: "negativePrompt", isSet: options.negativePrompt != nil && !(options.negativePrompt?.isEmpty ?? true))
+
+        let query = buildQueryString([
+            ("pipelineId", .string(pipelineId)),
+            ("redirect", .bool(true)),
+            ("siloId", .string(options.siloId)),
+            ("prompt", .string(options.prompt)),
+            ("resultId", .string(options.resultId)),
+            ("variables", .rawJSON(options.variables.flatMap(serializeVariables))),
+            ("metadata", .rawJSON(options.metadata.flatMap(serializeMetadata))),
+            ("version", .int(options.version)),
+            ("duration", .int(options.duration)),
+            ("attachments", .rawJSON(options.attachments.flatMap(serializeAttachments))),
+        ])
+        return "\(resolveSlopEndpoint("renderPipeline", baseUrl: options.baseUrl))?\(query)"
+    }
+
+    let query: String
+    if let resultId = options.resultId, !resultId.isEmpty {
+        query = buildQueryString([
+            ("bucketId", .string(options.bucketId)),
+            ("resultId", .string(resultId)),
+        ])
+    } else {
+        query = buildQueryString([
+            ("bucketId", .string(options.bucketId)),
+            ("audioSubtype", .string(options.audioSubtype?.rawValue)),
+            ("voice", .string(options.voice)),
+            ("genre", .string(options.genre)),
+            ("duration", .int(options.duration)),
+            ("negativePrompt", .string(options.negativePrompt)),
+            ("model", .string(options.model)),
+            ("version", .int(options.version)),
+            ("original", .bool(options.original)),
+            ("variables", .rawJSON(options.variables.flatMap(serializeVariables))),
+            ("metadata", .rawJSON(options.metadata.flatMap(serializeMetadata))),
+            ("attachments", .rawJSON(options.attachments.flatMap(serializeAttachments))),
+        ])
+    }
+
+    return "\(resolveSlopEndpoint("renderAudio", baseUrl: options.baseUrl))?\(query)"
+}
+
+/// Builds a `URL` to render or stream audio (speech or music) from Slop Machine.
+///
+/// - Parameter options: Configuration options for the audio generation.
+/// - Returns: A `URL` targeting the `renderAudio` or `renderPipeline` endpoint.
+public func buildAudioUrl(_ options: SlopAudioOptions) -> URL {
+    let urlString = buildAudioUrlString(options)
+    return URL(string: urlString) ?? URL(string: defaultSlopMachineAPIURL)!
+}
+
+/// Builds a URL string to render or retrieve a static vector or animated SVG from Slop Machine.
+///
+/// Supports both standard Buckets (via `bucketId`, routed to `renderVector`) and multi-step Pipelines (via `pipelineId`).
+///
+/// - Parameter options: Configuration options for the vector generation.
+/// - Returns: The constructed URL string, byte-for-byte identical to `@slopmachine/core`.
+public func buildVectorUrlString(_ options: SlopVectorOptions) -> String {
+    if let pipelineId = options.pipelineId, !pipelineId.isEmpty {
+        let tracker = WarnedPipelineOptionsTracker.shared
+        tracker.warnOnceIfNeeded(key: "model", isSet: options.model != nil && !(options.model?.isEmpty ?? true))
+        tracker.warnOnceIfNeeded(key: "original", isSet: options.original == true)
+
+        let query = buildQueryString([
+            ("pipelineId", .string(pipelineId)),
+            ("redirect", .bool(true)),
+            ("siloId", .string(options.siloId)),
+            ("prompt", .string(options.prompt)),
+            ("resultId", .string(options.resultId)),
+            ("variables", .rawJSON(options.variables.flatMap(serializeVariables))),
+            ("metadata", .rawJSON(options.metadata.flatMap(serializeMetadata))),
+            ("version", .int(options.version)),
+            ("aspectRatio", .string(options.aspectRatio?.rawValue)),
+            ("duration", .int(options.duration)),
+            ("attachments", .rawJSON(options.attachments.flatMap(serializeAttachments))),
+        ])
+        return "\(resolveSlopEndpoint("renderPipeline", baseUrl: options.baseUrl))?\(query)"
+    }
+
+    let query: String
+    if let resultId = options.resultId, !resultId.isEmpty {
+        query = buildQueryString([
+            ("bucketId", .string(options.bucketId)),
+            ("resultId", .string(resultId)),
+        ])
+    } else {
+        query = buildQueryString([
+            ("bucketId", .string(options.bucketId)),
+            ("aspectRatio", .string(options.aspectRatio?.rawValue)),
+            ("duration", .int(options.duration)),
+            ("model", .string(options.model)),
+            ("version", .int(options.version)),
+            ("original", .bool(options.original)),
+            ("variables", .rawJSON(options.variables.flatMap(serializeVariables))),
+            ("metadata", .rawJSON(options.metadata.flatMap(serializeMetadata))),
+            ("attachments", .rawJSON(options.attachments.flatMap(serializeAttachments))),
+        ])
+    }
+
+    return "\(resolveSlopEndpoint("renderVector", baseUrl: options.baseUrl))?\(query)"
+}
+
+/// Builds a `URL` to render or retrieve a static vector or animated SVG from Slop Machine.
+///
+/// - Parameter options: Configuration options for the vector generation.
+/// - Returns: A `URL` targeting the `renderVector` or `renderPipeline` endpoint.
+public func buildVectorUrl(_ options: SlopVectorOptions) -> URL {
+    let urlString = buildVectorUrlString(options)
+    return URL(string: urlString) ?? URL(string: defaultSlopMachineAPIURL)!
+}
+
 /// Builds a URL string to execute or inspect a multi-step Pipeline from Slop Machine.
 ///
 /// - Parameter options: Configuration options for the pipeline execution.

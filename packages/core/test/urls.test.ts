@@ -1,8 +1,10 @@
 import { describe, expect, it } from "vitest";
 import {
+  buildAudioUrl,
   buildImageUrl,
   buildPipelineUrl,
   buildTextUrl,
+  buildVectorUrl,
   buildVideoUrl,
   interpolatePrompt,
 } from "../src/index";
@@ -200,6 +202,184 @@ describe("buildTextUrl", () => {
       aspectRatio: "1:1",
       duration: "4",
       attachments: '["https://a.dev/ref.png"]',
+    });
+  });
+});
+
+describe("buildAudioUrl", () => {
+  it("targets renderAudio with bucketId only when no optional parameters are set", () => {
+    expect(parse(buildAudioUrl({ bucketId: "b1" }))).toEqual({
+      endpoint: `${API}/renderAudio`,
+      params: { bucketId: "b1" },
+    });
+  });
+
+  it("serializes all speech and music bucket options", () => {
+    const { params } = parse(
+      buildAudioUrl({
+        bucketId: "b1",
+        audioSubtype: "music",
+        voice: "Aoede",
+        genre: "synthwave",
+        duration: 15,
+        negativePrompt: "vocals",
+        model: "lyria",
+        version: 2,
+        original: true,
+        variables: { mood: "chill" },
+        metadata: { userId: "u1" },
+        attachments: ["https://a.dev/x.png"],
+      }),
+    );
+    expect(params).toEqual({
+      bucketId: "b1",
+      audioSubtype: "music",
+      voice: "Aoede",
+      genre: "synthwave",
+      duration: "15",
+      negativePrompt: "vocals",
+      model: "lyria",
+      version: "2",
+      original: "true",
+      variables: '{"mood":"chill"}',
+      metadata: '{"userId":"u1"}',
+      attachments: '["https://a.dev/x.png"]',
+    });
+  });
+
+  it("only sends bucketId and resultId when retrieving a result", () => {
+    const { params } = parse(
+      buildAudioUrl({
+        bucketId: "b1",
+        resultId: "r1",
+        voice: "Puck",
+        duration: 15,
+      }),
+    );
+    expect(params).toEqual({ bucketId: "b1", resultId: "r1" });
+  });
+
+  it("uses baseUrl as the full endpoint", () => {
+    const { endpoint } = parse(
+      buildAudioUrl({ bucketId: "b1", baseUrl: "http://localhost:5001/aud" }),
+    );
+    expect(endpoint).toBe("http://localhost:5001/aud");
+  });
+
+  it("targets renderPipeline with a redirect when given a pipelineId", () => {
+    expect(
+      parse(
+        buildAudioUrl({
+          pipelineId: "p1",
+          siloId: "s1",
+          prompt: "calm synthwave",
+          version: 3,
+          duration: { step_music: 15 },
+          attachments: { step_music: ["https://a.dev/x.png"] },
+          variables: { mood: "calm" },
+          metadata: { userId: "u1" },
+        }),
+      ),
+    ).toEqual({
+      endpoint: `${API}/renderPipeline`,
+      params: {
+        pipelineId: "p1",
+        redirect: "true",
+        siloId: "s1",
+        prompt: "calm synthwave",
+        variables: '{"mood":"calm"}',
+        metadata: '{"userId":"u1"}',
+        version: "3",
+        duration: '{"step_music":15}',
+        attachments: '{"step_music":["https://a.dev/x.png"]}',
+      },
+    });
+  });
+});
+
+describe("buildVectorUrl", () => {
+  it("targets renderVector without forcing an aspectRatio when unset", () => {
+    expect(parse(buildVectorUrl({ bucketId: "b1" }))).toEqual({
+      endpoint: `${API}/renderVector`,
+      params: { bucketId: "b1" },
+    });
+  });
+
+  it("serializes all vector and animation bucket options", () => {
+    const { params } = parse(
+      buildVectorUrl({
+        bucketId: "b1",
+        aspectRatio: "16:9",
+        duration: 4,
+        model: "gemini",
+        version: 2,
+        original: true,
+        variables: { mascot: "owl" },
+        metadata: { userId: "u1" },
+        attachments: ["https://a.dev/x.png"],
+      }),
+    );
+    expect(params).toEqual({
+      bucketId: "b1",
+      aspectRatio: "16:9",
+      duration: "4",
+      model: "gemini",
+      version: "2",
+      original: "true",
+      variables: '{"mascot":"owl"}',
+      metadata: '{"userId":"u1"}',
+      attachments: '["https://a.dev/x.png"]',
+    });
+  });
+
+  it("only sends bucketId and resultId when retrieving a result", () => {
+    const { params } = parse(
+      buildVectorUrl({
+        bucketId: "b1",
+        resultId: "r1",
+        aspectRatio: "16:9",
+        duration: 4,
+      }),
+    );
+    expect(params).toEqual({ bucketId: "b1", resultId: "r1" });
+  });
+
+  it("uses baseUrl as the full endpoint", () => {
+    const { endpoint } = parse(
+      buildVectorUrl({ bucketId: "b1", baseUrl: "http://localhost:5001/vec" }),
+    );
+    expect(endpoint).toBe("http://localhost:5001/vec");
+  });
+
+  it("targets renderPipeline with a redirect when given a pipelineId", () => {
+    expect(
+      parse(
+        buildVectorUrl({
+          pipelineId: "p1",
+          siloId: "s1",
+          prompt: "bouncing mascot",
+          version: 3,
+          aspectRatio: { step_vec: "1:1" },
+          duration: { step_anim: 4 },
+          attachments: { step_vec: ["https://a.dev/x.png"] },
+          variables: { mascot: "owl" },
+          metadata: { userId: "u1" },
+        }),
+      ),
+    ).toEqual({
+      endpoint: `${API}/renderPipeline`,
+      params: {
+        pipelineId: "p1",
+        redirect: "true",
+        siloId: "s1",
+        prompt: "bouncing mascot",
+        variables: '{"mascot":"owl"}',
+        metadata: '{"userId":"u1"}',
+        version: "3",
+        aspectRatio: '{"step_vec":"1:1"}',
+        duration: '{"step_anim":4}',
+        attachments: '{"step_vec":["https://a.dev/x.png"]}',
+      },
     });
   });
 });

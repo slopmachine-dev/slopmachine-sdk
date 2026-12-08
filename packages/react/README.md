@@ -1,6 +1,6 @@
 # @slopmachine/react
 
-The official React SDK for Slop Machine. This package provides high-performance, layout-stable React components to seamlessly integrate AI images, videos, and text into your web applications.
+The official React SDK for Slop Machine. This package provides high-performance, layout-stable React components to seamlessly integrate AI images, videos, audio, vectors, and text into your web applications.
 
 ## Installation
 
@@ -21,7 +21,13 @@ https://docs.slopmachine.dev/demo-react/
 ### 1. Using Pre-Templated Buckets
 
 ```tsx
-import { SlopImage, SlopVideo, SlopText } from "@slopmachine/react";
+import {
+  SlopAudio,
+  SlopImage,
+  SlopText,
+  SlopVector,
+  SlopVideo,
+} from "@slopmachine/react";
 
 function BucketExample() {
   return (
@@ -43,6 +49,12 @@ function BucketExample() {
         loop
         muted
       />
+
+      {/* Dynamic Audio */}
+      <SlopAudio bucketId="my-audio-bucket" voice="Aoede" />
+
+      {/* Dynamic Vector / Animated SVG */}
+      <SlopVector bucketId="my-vector-bucket" variables={{ mascot: "owl" }} />
 
       {/* Dynamic Text / Story */}
       <SlopText

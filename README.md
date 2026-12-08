@@ -12,9 +12,9 @@ The official SDK for integrating Slop Machine into your web applications. Provid
 This monorepo contains the following packages:
 
 - [`@slopmachine/core`](packages/core/README.md) - Core utility functions and API client for Slop Machine.
-- [`@slopmachine/react`](packages/react/README.md) - React components (`<SlopImage />`, `<SlopVideo />`) with built-in loading states and layout shift prevention.
-- [`@slopmachine/svelte`](packages/svelte/README.md) - Svelte components (`<SlopImage />`, `<SlopVideo />`) for seamless integration in Svelte/SvelteKit projects.
-- [`SlopMachine` (Swift / SwiftUI)](packages/swift) - Native Swift 6 / SwiftUI package (`SlopImage`, `SlopVideo`, `SlopText`) distributed via Swift Package Manager for iOS, macOS, tvOS, and visionOS.
+- [`@slopmachine/react`](packages/react/README.md) - React components (`<SlopImage />`, `<SlopVideo />`, `<SlopAudio />`, `<SlopVector />`, `<SlopText />`) with built-in loading states and layout shift prevention.
+- [`@slopmachine/svelte`](packages/svelte/README.md) - Svelte components (`<SlopImage />`, `<SlopVideo />`, `<SlopAudio />`, `<SlopVector />`, `<SlopText />`) for seamless integration in Svelte/SvelteKit projects.
+- [`SlopMachine` (Swift / SwiftUI)](packages/swift) - Native Swift 6 / SwiftUI package (`SlopImage`, `SlopVideo`, `SlopAudio`, `SlopVector`, `SlopText`) distributed via Swift Package Manager for iOS, macOS, tvOS, and visionOS.
 
 ## Installation
 

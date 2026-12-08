@@ -695,7 +695,7 @@ struct NetworkAndMonitorTests {
         }
     }
 
-    @Test("preloadImage, preloadVideo, and preloadText warm cache via URLSession")
+    @Test("preloadImage, preloadVideo, preloadText, preloadAudio, and preloadVector warm cache via URLSession")
     func preloadHelpers() async throws {
         let suiteID = UUID().uuidString
         defer { MockURLProtocol.unregister(suiteID: suiteID) }
@@ -706,8 +706,10 @@ struct NetworkAndMonitorTests {
         try await preloadImage(SlopImageOptions(bucketId: "b1"), session: session)
         try await preloadVideo(SlopVideoOptions(bucketId: "v1"), session: session)
         try await preloadText(SlopTextOptions(bucketId: "t1"), session: session)
+        try await preloadAudio(SlopAudioOptions(bucketId: "a1"), session: session)
+        try await preloadVector(SlopVectorOptions(bucketId: "vec1"), session: session)
 
         let requests = MockURLProtocol.recordedRequests(suiteID: suiteID)
-        #expect(requests.count == 3)
+        #expect(requests.count == 5)
     }
 }

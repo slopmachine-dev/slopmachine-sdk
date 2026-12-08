@@ -29,6 +29,10 @@ Direct cloud function endpoints for media rendering, pipeline execution, and fil
   Generate dynamic AI video clips with motion models, custom variables, durations, and aspect ratios.
 - **[Render Text API](/api/render-text)**  
   Generate AI copywriting, dynamic slogans, and text snippets using templated prompt buckets.
+- **[Render Audio API](/api/render-audio)**  
+  Generate speech voiceovers and instrumental music tracks using templated prompt buckets.
+- **[Render Vector API](/api/render-vector)**  
+  Generate scalable SVG vectors and CSS/SMIL-animated SVGs using templated prompt buckets.
 - **[Upload Temp Attachment API](/api/upload-temp-attachment)**  
   Upload temporary media files (images/attachments) to pass to generation endpoints via the `attachments` parameter.
 - **[Rate Result API](/api/rate-result)**  
@@ -46,6 +50,10 @@ Components and hooks tailored for React applications with built-in loading state
   Render generative videos with looping, autoplay, shimmer loading states, and poster fallbacks.
 - **[`<SlopText />` Component](/react/sloptext)**  
   Render dynamic generative copy with custom loading skeletons and fallback support.
+- **[`<SlopAudio />` Component](/react/slopaudio)**  
+  Render generative speech and music audio with built-in shimmer placeholders and audio controls.
+- **[`<SlopVector />` Component](/react/slopvector)**  
+  Render generative SVG vectors and animated SVGs with aspect ratio preservation and loading skeletons.
 - **[`useSlopPipeline` Hook](/api/render-pipeline#multi-output-pipelines-usesloppipeline-createsloppipeline)**  
   Declarative React hook for executing multi-output pipelines and reading step outputs via `steps` keyed by `stepId` or `outputKey`.
 
@@ -61,6 +69,10 @@ Idiomatic Svelte components and rune/store helpers for rendering generative medi
   Svelte component for rendering generative videos with smooth playback and loading states.
 - **[`<SlopText />` Component](/svelte/sloptext)**  
   Svelte component for rendering dynamic text and copywriting.
+- **[`<SlopAudio />` Component](/svelte/slopaudio)**  
+  Svelte component for rendering generative speech and music audio with built-in loading states.
+- **[`<SlopVector />` Component](/svelte/slopvector)**  
+  Svelte component for rendering SVG vectors and animated SVGs with aspect ratio retention.
 - **[`createSlopPipeline` Helper](/api/render-pipeline#multi-output-pipelines-usesloppipeline-createsloppipeline)**  
   Svelte 5 rune and store helper for executing multi-output pipelines and reading step outputs via `steps` keyed by `stepId` or `outputKey`.
 
@@ -76,6 +88,10 @@ Native Swift 6 and SwiftUI views and async/await utilities for iOS 17+, macOS 14
   SwiftUI view backed by `AVQueuePlayer` and `AVPlayerLooper` for rendering generative videos with smooth looping, autoplay, and error inspection.
 - **[`SlopText` View & Core Utilities](/swift/sloptext)**  
   SwiftUI view for rendering dynamic text with inline Markdown styling via `AttributedString(markdown:)` (headings, lists and code blocks are not rendered), plus `executePipeline`, `uploadTempAttachment`, and `rateResult`.
+- **[`SlopAudio` View](/swift/slopaudio)**  
+  SwiftUI view backed by `AVQueuePlayer` and `AVPlayerLooper` for rendering speech and music audio with compact playback controls.
+- **[`SlopVector` View](/swift/slopvector)**  
+  SwiftUI view for rendering static SVG vectors and animated SVGs with aspect ratio reservation and error overlays.
 
 ---
 
@@ -83,8 +99,8 @@ Native Swift 6 and SwiftUI views and async/await utilities for iOS 17+, macOS 14
 
 Shared TypeScript utilities, types, and client-side execution helpers:
 
-- **URL Builders**: `buildImageUrl`, `buildVideoUrl`, `buildTextUrl`, `buildPipelineUrl`
-- **Preloading Utilities**: `preloadImage`, `preloadVideo`, `preloadText`
+- **URL Builders**: `buildImageUrl`, `buildVideoUrl`, `buildAudioUrl`, `buildVectorUrl`, `buildTextUrl`, `buildPipelineUrl`
+- **Preloading Utilities**: `preloadImage`, `preloadVideo`, `preloadAudio`, `preloadVector`, `preloadText`
 - **Pipeline Execution**: `executePipeline` and `mapStepResults` for programmatic, typed server/client pipeline execution with `steps` lookup by `stepId` and `outputKey`
 - **File Upload Helpers**: `uploadTempAttachment` for base64 file uploads
 

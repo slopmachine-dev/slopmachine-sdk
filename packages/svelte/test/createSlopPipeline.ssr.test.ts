@@ -2,8 +2,15 @@
 // In the node environment Vitest transforms modules for SSR, so
 // vite-plugin-svelte compiles `createSlopPipeline.svelte.ts` with
 // `generate: "server"` (where `$effect` is a no-op) and there is no `window`.
+import { render } from "svelte/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { createSlopPipeline } from "../src/index";
+import {
+  createSlopPipeline,
+  preloadAudio,
+  preloadVector,
+  SlopAudio,
+  SlopVector,
+} from "../src/index";
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -32,5 +39,33 @@ describe("createSlopPipeline during SSR", () => {
     const pipeline = createSlopPipeline({ pipelineId: "p", enabled: false });
     expect(pipeline.isLoading).toBe(false);
     expect(fetchMock).not.toHaveBeenCalled();
+  });
+});
+
+describe("SlopAudio and SlopVector exports and SSR", () => {
+  it("exports SlopAudio, SlopVector, preloadAudio, and preloadVector", () => {
+    expect(SlopAudio).toBeDefined();
+    expect(SlopVector).toBeDefined();
+    expect(preloadAudio).toBeTypeOf("function");
+    expect(preloadVector).toBeTypeOf("function");
+  });
+
+  it("renders SlopAudio with renderAudio URL during SSR", () => {
+    const { body } = render(SlopAudio, {
+      props: { bucketId: "aud_1", voice: "Aoede" },
+    });
+    expect(body).toContain("<audio");
+    expect(body).toContain("/renderAudio?bucketId=aud_1");
+    expect(body).toContain("voice=Aoede");
+  });
+
+  it("renders SlopVector with renderVector URL and object-fit contain during SSR", () => {
+    const { body } = render(SlopVector, {
+      props: { bucketId: "vec_1", duration: 4 },
+    });
+    expect(body).toContain("<img");
+    expect(body).toContain("/renderVector?bucketId=vec_1");
+    expect(body).toContain("duration=4");
+    expect(body).toContain("object-fit: contain");
   });
 });

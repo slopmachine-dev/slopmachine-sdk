@@ -1,6 +1,6 @@
 # @slopmachine/svelte
 
-The official Svelte SDK for Slop Machine. Easily integrate Slop Machine image, video, and text generation into your Svelte 5 applications.
+The official Svelte SDK for Slop Machine. Easily integrate Slop Machine image, video, audio, vector, and text generation into your Svelte 5 applications.
 
 ## Installation
 
@@ -22,7 +22,13 @@ https://docs.slopmachine.dev/demo-svelte/
 
 ```svelte
 <script lang="ts">
-  import { SlopImage, SlopVideo, SlopText } from "@slopmachine/svelte";
+  import {
+    SlopAudio,
+    SlopImage,
+    SlopText,
+    SlopVector,
+    SlopVideo,
+  } from "@slopmachine/svelte";
 </script>
 
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -41,6 +47,10 @@ https://docs.slopmachine.dev/demo-svelte/
     loop
     muted
   />
+
+  <SlopAudio bucketId="my-audio-bucket" voice="Aoede" />
+
+  <SlopVector bucketId="my-vector-bucket" variables={{ mascot: "owl" }} />
 
   <SlopText
     bucketId="my-text-bucket"

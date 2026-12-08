@@ -477,7 +477,7 @@ export class SlopMachineError extends Error {
  * Network-level failures (offline, CORS, aborted) are rethrown as-is, so callers
  * can tell "the API reported an error" apart from "the check could not be made".
  *
- * @param url - A URL produced by `buildImageUrl`, `buildVideoUrl`, or `buildTextUrl`.
+ * @param url - A URL produced by `buildImageUrl`, `buildVideoUrl`, `buildAudioUrl`, `buildVectorUrl`, or `buildTextUrl`.
  * @param init - Optional `AbortSignal` to cancel the check.
  * @returns A promise that resolves if the URL is servable.
  */
@@ -970,6 +970,303 @@ export function preloadText(options: SlopTextOptions): Promise<void> {
     fetch(buildTextUrl(options), { mode: "no-cors" })
       .then(() => resolve())
       .catch((err) => reject(err));
+  });
+}
+
+/**
+ * Audio bucket subtype supported by the `renderAudio` endpoint.
+ */
+export type AudioSubtype = "speech" | "music";
+
+export interface SlopAudioOptions {
+  /**
+   * The unique identifier of your Slop Machine bucket.
+   * Required when using a bucket unless pipelineId is provided.
+   */
+  bucketId?: string;
+  /**
+   * The unique identifier of your Slop Machine pipeline.
+   * Required when targeting a pipeline instead of a bucket.
+   */
+  pipelineId?: string;
+  /**
+   * Optional silo identifier.
+   */
+  siloId?: string;
+  /**
+   * Dynamic runtime prompt (used when targeting a pipeline).
+   */
+  prompt?: string;
+  /**
+   * Arbitrary user metadata to attach to the generation request / result document.
+   */
+  metadata?: Record<string, any>;
+  /**
+   * The specific version of the prompt/settings to use.
+   * If omitted, the latest version will be used.
+   */
+  version?: number;
+  /**
+   * Result ID to retrieve a specific previously generated audio asset
+   * instead of generating a new one.
+   */
+  resultId?: string;
+  /**
+   * Audio generation subtype (`"speech"` or `"music"`, buckets only).
+   * If omitted, defaults to the bucket version's configured subtype (or `"speech"`).
+   */
+  audioSubtype?: AudioSubtype;
+  /**
+   * Speech voice preset (e.g. `"Aoede"`, `"Kore"`, `"Zephyr"`, `"Leda"`, `"Puck"`, `"Charon"`, `"Fenrir"`).
+   * Supported for speech buckets only.
+   */
+  voice?: string;
+  /**
+   * Music genre hint (e.g. `"synthwave"`).
+   * Supported for music buckets only.
+   */
+  genre?: string;
+  /**
+   * Duration in seconds (used for music buckets, or a `Record<stepId, number>` map for pipelines).
+   * For buckets, a step map is ignored with a console warning, and the value is ignored when `resultId` is set.
+   */
+  duration?: number | Record<string, number>;
+  /**
+   * Negative prompt to exclude unwanted elements from music generation (buckets only).
+   */
+  negativePrompt?: string;
+  /**
+   * Runtime aspect ratio override(s) when targeting a pipeline (`pipelineId`).
+   * Ignored with a console warning for buckets.
+   */
+  aspectRatio?: AspectRatio | Record<string, AspectRatio>;
+  /**
+   * Overrides the AI model used for generation (buckets only).
+   * If omitted, the bucket version's configured model is used.
+   */
+  model?: string;
+  /**
+   * Dynamic variables to interpolate into the prompt.
+   * E.g., if prompt is "Welcome to {productName}", pass { productName: "Slop Machine" }.
+   */
+  variables?: Record<string, string | number | undefined | null>;
+  /**
+   * Full endpoint URL to send this request to instead of the default
+   * production `renderAudio` endpoint.
+   * When `pipelineId` is set, this must be the `renderPipeline` endpoint.
+   */
+  baseUrl?: string;
+  /**
+   * If `true`, serves the original generated asset directly from storage.
+   * Supported for buckets only.
+   */
+  original?: boolean;
+  /**
+   * Array of attachment URLs (or a `Record<stepId, string[]>` map for pipelines) to include with the request.
+   * A map is ignored with a console warning for buckets.
+   */
+  attachments?: string[] | Record<string, string[]>;
+}
+
+/**
+ * Builds a URL to render or stream audio (speech or music) from Slop Machine.
+ *
+ * Supports both standard Buckets (via `bucketId`) and multi-step Pipelines (via `pipelineId`).
+ *
+ * @param options - Configuration options for the audio generation.
+ * @returns A string containing the fully constructed URL.
+ */
+export function buildAudioUrl(options: SlopAudioOptions): string {
+  const { bucketId, pipelineId, resultId, baseUrl } = options;
+
+  if (pipelineId) {
+    warnIgnoredPipelineOptions(options, [
+      "model",
+      "original",
+      "audioSubtype",
+      "voice",
+      "genre",
+      "negativePrompt",
+    ]);
+    return `${endpoint("renderPipeline", baseUrl)}?${pipelineQuery(pipelineId, "redirect", options)}`;
+  }
+
+  // renderAudio has no aspectRatio parameter (pipelines only)
+  warnIgnoredBucketOptions(options, ["aspectRatio"]);
+  const duration = dropStepMap("duration", options.duration);
+  const attachments = dropStepMap("attachments", options.attachments);
+
+  const query = resultId
+    ? toQuery([
+        ["bucketId", bucketId],
+        ["resultId", resultId],
+      ])
+    : toQuery([
+        ["bucketId", bucketId],
+        ["audioSubtype", options.audioSubtype],
+        ["voice", options.voice],
+        ["genre", options.genre],
+        ["duration", duration],
+        ["negativePrompt", options.negativePrompt],
+        ["model", options.model],
+        ["version", options.version],
+        ["original", options.original],
+        ["variables", options.variables],
+        ["metadata", options.metadata],
+        ["attachments", attachments],
+      ]);
+  return `${endpoint("renderAudio", baseUrl)}?${query}`;
+}
+
+/**
+ * Preloads audio from Slop Machine into the browser's cache.
+ * Useful for ensuring audio is ready before playing it.
+ *
+ * @param options - Configuration options for the audio generation.
+ * @returns A promise that resolves when the audio preload request has been initiated.
+ */
+export function preloadAudio(options: SlopAudioOptions): Promise<void> {
+  return new Promise((resolve, reject) => {
+    if (typeof window === "undefined") {
+      resolve();
+      return;
+    }
+
+    fetch(buildAudioUrl(options), { mode: "no-cors" })
+      .then(() => resolve())
+      .catch((err) => reject(err));
+  });
+}
+
+export interface SlopVectorOptions {
+  /**
+   * The unique identifier of your Slop Machine bucket.
+   * Required when using a bucket unless pipelineId is provided.
+   */
+  bucketId?: string;
+  /**
+   * The unique identifier of your Slop Machine pipeline.
+   * Required when targeting a pipeline instead of a bucket.
+   */
+  pipelineId?: string;
+  /**
+   * Optional silo identifier.
+   */
+  siloId?: string;
+  /**
+   * Dynamic runtime prompt (used when targeting a pipeline).
+   */
+  prompt?: string;
+  /**
+   * Arbitrary user metadata to attach to the generation request / result document.
+   */
+  metadata?: Record<string, any>;
+  /**
+   * The specific version of the prompt/settings to use.
+   * If omitted, the latest version will be used.
+   */
+  version?: number;
+  /**
+   * Result ID to retrieve a specific previously generated vector or SVG animation
+   * instead of generating a new one.
+   */
+  resultId?: string;
+  /**
+   * The aspect ratio of the generated vector or SVG animation (or a `Record<stepId, AspectRatio>` map for pipelines).
+   * Omitted from bucket URLs when unset so the bucket's configured ratio applies.
+   * A map is ignored with a console warning for buckets.
+   */
+  aspectRatio?: ImageAspectRatio | Record<string, AspectRatio>;
+  /**
+   * Duration in seconds (used for animation buckets, or a `Record<stepId, number>` map for pipelines).
+   * A map is ignored with a console warning for buckets.
+   */
+  duration?: number | Record<string, number>;
+  /**
+   * Overrides the AI model used for generation (buckets only).
+   * If omitted, the bucket version's configured model is used.
+   */
+  model?: string;
+  /**
+   * Dynamic variables to interpolate into the prompt.
+   * E.g., if prompt is "A flat icon of a {subject}", pass { subject: "rocket" }.
+   */
+  variables?: Record<string, string | number | undefined | null>;
+  /**
+   * Full endpoint URL to send this request to instead of the default
+   * production `renderVector` endpoint.
+   * When `pipelineId` is set, this must be the `renderPipeline` endpoint.
+   */
+  baseUrl?: string;
+  /**
+   * If `true`, serves the original generated SVG asset directly from storage.
+   * Supported for buckets only.
+   */
+  original?: boolean;
+  /**
+   * Array of attachment URLs (or a `Record<stepId, string[]>` map for pipelines) to include with the request.
+   * A map is ignored with a console warning for buckets.
+   */
+  attachments?: string[] | Record<string, string[]>;
+}
+
+/**
+ * Builds a URL to render or retrieve a static vector or animated SVG from Slop Machine.
+ *
+ * Supports both standard Buckets (via `bucketId`, routed to `renderVector`) and multi-step Pipelines (via `pipelineId`).
+ *
+ * @param options - Configuration options for the vector/animation generation.
+ * @returns A string containing the fully constructed URL.
+ */
+export function buildVectorUrl(options: SlopVectorOptions): string {
+  const { bucketId, pipelineId, resultId, baseUrl } = options;
+
+  if (pipelineId) {
+    warnIgnoredPipelineOptions(options, ["model", "original"]);
+    return `${endpoint("renderPipeline", baseUrl)}?${pipelineQuery(pipelineId, "redirect", options)}`;
+  }
+
+  const aspectRatio = dropStepMap("aspectRatio", options.aspectRatio);
+  const duration = dropStepMap("duration", options.duration);
+  const attachments = dropStepMap("attachments", options.attachments);
+
+  const query = resultId
+    ? toQuery([
+        ["bucketId", bucketId],
+        ["resultId", resultId],
+      ])
+    : toQuery([
+        ["bucketId", bucketId],
+        ["aspectRatio", aspectRatio],
+        ["duration", duration],
+        ["model", options.model],
+        ["version", options.version],
+        ["original", options.original],
+        ["variables", options.variables],
+        ["metadata", options.metadata],
+        ["attachments", attachments],
+      ]);
+  return `${endpoint("renderVector", baseUrl)}?${query}`;
+}
+
+/**
+ * Preloads a vector or SVG animation from Slop Machine into the browser's cache.
+ * Useful for ensuring vectors are ready before displaying them.
+ *
+ * @param options - Configuration options for the vector generation.
+ * @returns A promise that resolves when the vector has been loaded.
+ */
+export function preloadVector(options: SlopVectorOptions): Promise<void> {
+  return new Promise((resolve, reject) => {
+    if (typeof window === "undefined") {
+      resolve();
+      return;
+    }
+
+    const img = new Image();
+    img.onload = () => resolve();
+    img.onerror = (err) => reject(err);
+    img.src = buildVectorUrl(options);
   });
 }
 

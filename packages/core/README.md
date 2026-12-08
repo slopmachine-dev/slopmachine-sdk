@@ -14,8 +14,8 @@ pnpm add @slopmachine/core
 
 ## Features
 
-- **URL Builders**: `buildImageUrl`, `buildVideoUrl`, `buildTextUrl`, and `buildPipelineUrl` for safe, deterministic API URL generation.
-- **Preloaders**: `preloadImage`, `preloadVideo`, and `preloadText` to cache assets ahead of time in client applications.
+- **URL Builders**: `buildImageUrl`, `buildVideoUrl`, `buildAudioUrl`, `buildVectorUrl`, `buildTextUrl`, and `buildPipelineUrl` for safe, deterministic API URL generation.
+- **Preloaders**: `preloadImage`, `preloadVideo`, `preloadAudio`, `preloadVector`, and `preloadText` to cache assets ahead of time in client applications.
 - **Multi-Step Pipelines**: Programmatic execution via `executePipeline({ pipelineId, prompt, variables, metadata })`.
 - **Result Rating (Server-Side)**: Rate generated outputs via `rateResult(resultId, rating, { apiKey })`.
 - **Buckets & Pipelines Support**: Seamlessly switch between pre-templated Buckets and dynamic runtime Pipelines.
