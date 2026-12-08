@@ -202,6 +202,65 @@ describe("pipeline-only options with bucketId", () => {
     core.buildVideoUrl({ bucketId: "b", duration: {}, attachments: {} });
     expect(warn).not.toHaveBeenCalled();
   });
+
+  it("warns once per ignored bucket-only option on buildAudioUrl and buildVectorUrl with pipelineId", async () => {
+    const core = await loadCore();
+    const audioUrl = core.buildAudioUrl({
+      pipelineId: "p",
+      model: "lyria",
+      original: true,
+      audioSubtype: "music",
+      voice: "Aoede",
+      genre: "synthwave",
+      negativePrompt: "vocals",
+      duration: { step_1: 15 },
+    });
+    const vectorUrl = core.buildVectorUrl({
+      pipelineId: "p",
+      model: "gemini",
+      original: true,
+      aspectRatio: { step_1: "1:1" },
+      duration: 4,
+    });
+    expect(audioUrl).toBe(
+      `${PROD}/renderPipeline?pipelineId=p&redirect=true&duration=%7B%22step_1%22%3A15%7D`,
+    );
+    expect(vectorUrl).toBe(
+      `${PROD}/renderPipeline?pipelineId=p&redirect=true&aspectRatio=%7B%22step_1%22%3A%221%3A1%22%7D&duration=4`,
+    );
+    expect(warn.mock.calls.map((c) => c[0])).toEqual([
+      '[slopmachine] "model" is only supported for buckets (bucketId) and is ignored when pipelineId is set.',
+      '[slopmachine] "original" is only supported for buckets (bucketId) and is ignored when pipelineId is set.',
+      '[slopmachine] "audioSubtype" is only supported for buckets (bucketId) and is ignored when pipelineId is set.',
+      '[slopmachine] "voice" is only supported for buckets (bucketId) and is ignored when pipelineId is set.',
+      '[slopmachine] "genre" is only supported for buckets (bucketId) and is ignored when pipelineId is set.',
+      '[slopmachine] "negativePrompt" is only supported for buckets (bucketId) and is ignored when pipelineId is set.',
+    ]);
+  });
+
+  it("warns and drops pipeline-only options on buildAudioUrl and buildVectorUrl with bucketId", async () => {
+    const core = await loadCore();
+    const audioUrl = core.buildAudioUrl({
+      bucketId: "b",
+      aspectRatio: "16:9",
+      duration: { step_1: 15 },
+      attachments: { step_1: ["https://a.dev/x.png"] },
+    });
+    const vectorUrl = core.buildVectorUrl({
+      bucketId: "b",
+      aspectRatio: { step_1: "16:9" },
+      duration: { step_1: 4 },
+      attachments: { step_1: ["https://a.dev/x.png"] },
+    });
+    expect(audioUrl).toBe(`${PROD}/renderAudio?bucketId=b`);
+    expect(vectorUrl).toBe(`${PROD}/renderVector?bucketId=b`);
+    expect(warn.mock.calls.map((c) => c[0])).toEqual([
+      '[slopmachine] "aspectRatio" is only supported for pipelines (pipelineId) and is ignored when bucketId is set.',
+      '[slopmachine] A per-step map for "duration" is only supported for pipelines (pipelineId) and is ignored when bucketId is set.',
+      '[slopmachine] A per-step map for "attachments" is only supported for pipelines (pipelineId) and is ignored when bucketId is set.',
+      '[slopmachine] A per-step map for "aspectRatio" is only supported for pipelines (pipelineId) and is ignored when bucketId is set.',
+    ]);
+  });
 });
 
 describe("resolveCssAspectRatio", () => {

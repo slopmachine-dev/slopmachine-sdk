@@ -670,6 +670,193 @@ public struct SlopTextOptions: Sendable, Equatable, Hashable {
     }
 }
 
+/// Audio bucket subtype supported by the `renderAudio` endpoint.
+public enum AudioSubtype: String, CaseIterable, Codable, Sendable, Hashable {
+    /// Text-to-speech voiceover generation.
+    case speech = "speech"
+    /// Instrumental music track generation.
+    case music = "music"
+}
+
+/// Configuration options for generating or retrieving audio via `buildAudioUrl` or `SlopAudio`.
+public struct SlopAudioOptions: Sendable, Equatable, Hashable {
+    /// The unique identifier of your Slop Machine bucket.
+    /// Required when using a bucket unless `pipelineId` is provided.
+    public var bucketId: String?
+
+    /// The unique identifier of your Slop Machine pipeline.
+    /// Required when targeting a pipeline instead of a bucket.
+    public var pipelineId: String?
+
+    /// Optional silo identifier.
+    public var siloId: String?
+
+    /// Dynamic runtime prompt (used when targeting a pipeline).
+    public var prompt: String?
+
+    /// Arbitrary user metadata to attach to the generation request / result document.
+    public var metadata: SlopMetadata?
+
+    /// The specific version of the prompt/settings to use.
+    /// If omitted, the latest version will be used.
+    public var version: Int?
+
+    /// Result ID to retrieve a specific previously generated audio asset instead of generating a new one.
+    public var resultId: String?
+
+    /// Audio generation subtype (`.speech` or `.music`, buckets only).
+    public var audioSubtype: AudioSubtype?
+
+    /// Speech voice preset (e.g. `"Aoede"`, `"Kore"`, `"Zephyr"`, `"Leda"`, `"Puck"`, `"Charon"`, `"Fenrir"`).
+    /// Supported for speech buckets only.
+    public var voice: String?
+
+    /// Music genre hint (e.g. `"synthwave"`). Supported for music buckets only.
+    public var genre: String?
+
+    /// Duration in seconds (used for music buckets, or pipeline steps).
+    public var duration: Int?
+
+    /// Negative prompt to exclude unwanted elements from music generation (buckets only).
+    public var negativePrompt: String?
+
+    /// Overrides the AI model used for generation (buckets only).
+    public var model: String?
+
+    /// Dynamic variables to interpolate into the prompt.
+    public var variables: SlopVariables?
+
+    /// Full endpoint URL to send this request to instead of the default production `renderAudio` endpoint.
+    public var baseUrl: String?
+
+    /// If `true`, serves the original generated asset directly from storage (buckets only).
+    public var original: Bool?
+
+    /// Array of attachment URLs to include with the request.
+    public var attachments: [String]?
+
+    /// Creates a new `SlopAudioOptions` configuration.
+    public init(
+        bucketId: String? = nil,
+        pipelineId: String? = nil,
+        siloId: String? = nil,
+        prompt: String? = nil,
+        metadata: SlopMetadata? = nil,
+        version: Int? = nil,
+        resultId: String? = nil,
+        audioSubtype: AudioSubtype? = nil,
+        voice: String? = nil,
+        genre: String? = nil,
+        duration: Int? = nil,
+        negativePrompt: String? = nil,
+        model: String? = nil,
+        variables: SlopVariables? = nil,
+        baseUrl: String? = nil,
+        original: Bool? = nil,
+        attachments: [String]? = nil
+    ) {
+        self.bucketId = bucketId
+        self.pipelineId = pipelineId
+        self.siloId = siloId
+        self.prompt = prompt
+        self.metadata = metadata
+        self.version = version
+        self.resultId = resultId
+        self.audioSubtype = audioSubtype
+        self.voice = voice
+        self.genre = genre
+        self.duration = duration
+        self.negativePrompt = negativePrompt
+        self.model = model
+        self.variables = variables
+        self.baseUrl = baseUrl
+        self.original = original
+        self.attachments = attachments
+    }
+}
+
+/// Configuration options for generating or retrieving a static vector or animated SVG via `buildVectorUrl` or `SlopVector`.
+public struct SlopVectorOptions: Sendable, Equatable, Hashable {
+    /// The unique identifier of your Slop Machine bucket.
+    /// Required when using a bucket unless `pipelineId` is provided.
+    public var bucketId: String?
+
+    /// The unique identifier of your Slop Machine pipeline.
+    /// Required when targeting a pipeline instead of a bucket.
+    public var pipelineId: String?
+
+    /// Optional silo identifier.
+    public var siloId: String?
+
+    /// Dynamic runtime prompt (used when targeting a pipeline).
+    public var prompt: String?
+
+    /// Arbitrary user metadata to attach to the generation request / result document.
+    public var metadata: SlopMetadata?
+
+    /// The specific version of the prompt/settings to use.
+    /// If omitted, the latest version will be used.
+    public var version: Int?
+
+    /// Result ID to retrieve a specific previously generated vector or SVG animation instead of generating a new one.
+    public var resultId: String?
+
+    /// Optional aspect ratio of the generated vector or SVG animation.
+    /// Omitted from bucket URLs when `nil` so the bucket's configured ratio applies.
+    public var aspectRatio: ImageAspectRatio?
+
+    /// Duration in seconds (used for SVG animation buckets or pipelines).
+    public var duration: Int?
+
+    /// Overrides the AI model used for generation (buckets only).
+    public var model: String?
+
+    /// Dynamic variables to interpolate into the prompt.
+    public var variables: SlopVariables?
+
+    /// Full endpoint URL to send this request to instead of the default production `renderVector` endpoint.
+    public var baseUrl: String?
+
+    /// If `true`, serves the original generated SVG asset directly from storage (buckets only).
+    public var original: Bool?
+
+    /// Array of attachment URLs to include with the request.
+    public var attachments: [String]?
+
+    /// Creates a new `SlopVectorOptions` configuration.
+    public init(
+        bucketId: String? = nil,
+        pipelineId: String? = nil,
+        siloId: String? = nil,
+        prompt: String? = nil,
+        metadata: SlopMetadata? = nil,
+        version: Int? = nil,
+        resultId: String? = nil,
+        aspectRatio: ImageAspectRatio? = nil,
+        duration: Int? = nil,
+        model: String? = nil,
+        variables: SlopVariables? = nil,
+        baseUrl: String? = nil,
+        original: Bool? = nil,
+        attachments: [String]? = nil
+    ) {
+        self.bucketId = bucketId
+        self.pipelineId = pipelineId
+        self.siloId = siloId
+        self.prompt = prompt
+        self.metadata = metadata
+        self.version = version
+        self.resultId = resultId
+        self.aspectRatio = aspectRatio
+        self.duration = duration
+        self.model = model
+        self.variables = variables
+        self.baseUrl = baseUrl
+        self.original = original
+        self.attachments = attachments
+    }
+}
+
 /// Configuration options for building a pipeline execution URL via `buildPipelineUrl`.
 public struct SlopPipelineOptions: Sendable, Equatable, Hashable {
     /// The unique identifier of the pipeline to execute.

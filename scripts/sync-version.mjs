@@ -16,6 +16,8 @@ const targets = [
       "src/components/SlopImage.tsx",
       "src/components/SlopText.tsx",
       "src/components/SlopVideo.tsx",
+      "src/components/SlopAudio.tsx",
+      "src/components/SlopVector.tsx",
     ],
   },
   {
@@ -24,6 +26,8 @@ const targets = [
       "src/SlopImage.svelte",
       "src/SlopText.svelte",
       "src/SlopVideo.svelte",
+      "src/SlopAudio.svelte",
+      "src/SlopVector.svelte",
     ],
   },
   {
@@ -33,6 +37,8 @@ const targets = [
       "Sources/SlopMachine/Views/SlopImage.swift",
       "Sources/SlopMachine/Views/SlopText.swift",
       "Sources/SlopMachine/Views/SlopVideo.swift",
+      "Sources/SlopMachine/Views/SlopAudio.swift",
+      "Sources/SlopMachine/Views/SlopVector.swift",
     ],
   },
 ];

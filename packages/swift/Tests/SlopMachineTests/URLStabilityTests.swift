@@ -474,5 +474,91 @@ struct URLStabilityTests {
 
         let textView = SlopText(bucketId: "t1", model: "gemini-pro")
         #expect(textView.options.bucketId == "t1")
+
+        let audioView = SlopAudio(bucketId: "a1", audioSubtype: .speech, voice: "Aoede")
+        #expect(audioView.options.bucketId == "a1")
+        #expect(audioView.options.voice == "Aoede")
+        #expect(audioView.controls == true)
+        #expect(audioView.autoPlay == false)
+
+        let vectorView = SlopVector(bucketId: "vec1", duration: 4, variables: ["mascot": "owl"])
+        #expect(vectorView.options.bucketId == "vec1")
+        #expect(vectorView.alt == SlopVectorDefaults.defaultAlt)
+        #expect(vectorView.contentMode == .fit)
+    }
+
+    @Test("buildAudioUrl (bucket, result, pipeline) is byte-for-byte stable")
+    func buildAudioUrlStability() {
+        #expect(
+            buildAudioUrl(SlopAudioOptions(bucketId: "b1")).absoluteString
+                == "\(api)/renderAudio?bucketId=b1"
+        )
+
+        let fullUrl = buildAudioUrl(
+            SlopAudioOptions(
+                bucketId: "b1",
+                metadata: fullMetadata,
+                version: 2,
+                audioSubtype: .music,
+                voice: "Aoede",
+                genre: "synthwave",
+                duration: 15,
+                negativePrompt: "vocals",
+                model: "lyria",
+                variables: fullVariables,
+                original: true,
+                attachments: fullAttachments
+            )
+        )
+        #expect(
+            fullUrl.absoluteString
+                == "\(api)/renderAudio?bucketId=b1&audioSubtype=music&voice=Aoede&genre=synthwave&duration=15&negativePrompt=vocals&model=lyria&version=2&original=true&variables=%7B%22theme%22%3A%22dark%22%2C%22n%22%3A2%7D&metadata=%7B%22userId%22%3A%22u1%22%7D&attachments=%5B%22https%3A%2F%2Fa.dev%2Fx.png%22%5D"
+        )
+
+        #expect(
+            buildAudioUrl(SlopAudioOptions(bucketId: "b1", resultId: "r1", voice: "Puck")).absoluteString
+                == "\(api)/renderAudio?bucketId=b1&resultId=r1"
+        )
+
+        #expect(
+            buildAudioUrl(SlopAudioOptions(pipelineId: "p1", prompt: "go")).absoluteString
+                == "\(api)/renderPipeline?pipelineId=p1&redirect=true&prompt=go"
+        )
+    }
+
+    @Test("buildVectorUrl (bucket, result, pipeline) is byte-for-byte stable")
+    func buildVectorUrlStability() {
+        #expect(
+            buildVectorUrl(SlopVectorOptions(bucketId: "b1")).absoluteString
+                == "\(api)/renderVector?bucketId=b1"
+        )
+
+        let fullUrl = buildVectorUrl(
+            SlopVectorOptions(
+                bucketId: "b1",
+                metadata: fullMetadata,
+                version: 2,
+                aspectRatio: .landscape16x9,
+                duration: 4,
+                model: "gemini",
+                variables: fullVariables,
+                original: true,
+                attachments: fullAttachments
+            )
+        )
+        #expect(
+            fullUrl.absoluteString
+                == "\(api)/renderVector?bucketId=b1&aspectRatio=16%3A9&duration=4&model=gemini&version=2&original=true&variables=%7B%22theme%22%3A%22dark%22%2C%22n%22%3A2%7D&metadata=%7B%22userId%22%3A%22u1%22%7D&attachments=%5B%22https%3A%2F%2Fa.dev%2Fx.png%22%5D"
+        )
+
+        #expect(
+            buildVectorUrl(SlopVectorOptions(bucketId: "b1", resultId: "r1", aspectRatio: .square)).absoluteString
+                == "\(api)/renderVector?bucketId=b1&resultId=r1"
+        )
+
+        #expect(
+            buildVectorUrl(SlopVectorOptions(pipelineId: "p1", prompt: "go")).absoluteString
+                == "\(api)/renderPipeline?pipelineId=p1&redirect=true&prompt=go"
+        )
     }
 }

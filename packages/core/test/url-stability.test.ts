@@ -1,8 +1,10 @@
 import { describe, expect, it } from "vitest";
 import {
+  buildAudioUrl,
   buildImageUrl,
   buildPipelineUrl,
   buildTextUrl,
+  buildVectorUrl,
   buildVideoUrl,
 } from "../src/index";
 
@@ -179,6 +181,102 @@ describe("generated URLs are byte-for-byte stable", () => {
       }),
     ).toBe(
       `${API}/renderPipeline?pipelineId=p1&siloId=s1&prompt=go&sync=true&variables=%7B%22a%22%3A1%7D&metadata=%7B%22b%22%3A2%7D&version=3&aspectRatio=%7B%22s1%22%3A%2216%3A9%22%7D&duration=%7B%22s1%22%3A8%7D&attachments=%7B%22s1%22%3A%5B%22https%3A%2F%2Fa.dev%2Fx.png%22%5D%7D`,
+    );
+  });
+
+  it("buildAudioUrl (bucket)", () => {
+    expect(
+      buildAudioUrl({
+        bucketId: "b1",
+        audioSubtype: "music",
+        voice: "Aoede",
+        genre: "synthwave",
+        duration: 15,
+        negativePrompt: "vocals",
+        model: "lyria",
+        version: 2,
+        original: true,
+        ...full,
+      }),
+    ).toBe(
+      `${API}/renderAudio?bucketId=b1&audioSubtype=music&voice=Aoede&genre=synthwave&duration=15&negativePrompt=vocals&model=lyria&version=2&original=true&variables=%7B%22theme%22%3A%22dark%22%2C%22n%22%3A2%7D&metadata=%7B%22userId%22%3A%22u1%22%7D&attachments=%5B%22https%3A%2F%2Fa.dev%2Fx.png%22%5D`,
+    );
+  });
+
+  it("buildAudioUrl (result)", () => {
+    expect(buildAudioUrl({ bucketId: "b1", resultId: "r1", voice: "Puck" })).toBe(
+      `${API}/renderAudio?bucketId=b1&resultId=r1`,
+    );
+  });
+
+  it("buildAudioUrl (pipeline)", () => {
+    expect(buildAudioUrl({ pipelineId: "p1", prompt: "go" })).toBe(
+      `${API}/renderPipeline?pipelineId=p1&redirect=true&prompt=go`,
+    );
+  });
+
+  it("buildAudioUrl (pipeline with version, duration, attachments)", () => {
+    expect(
+      buildAudioUrl({
+        pipelineId: "p1",
+        siloId: "s1",
+        prompt: "go",
+        version: 3,
+        duration: { step_1: 15 },
+        attachments: { step_1: ["https://a.dev/x.png"] },
+      }),
+    ).toBe(
+      `${API}/renderPipeline?pipelineId=p1&redirect=true&siloId=s1&prompt=go&version=3&duration=%7B%22step_1%22%3A15%7D&attachments=%7B%22step_1%22%3A%5B%22https%3A%2F%2Fa.dev%2Fx.png%22%5D%7D`,
+    );
+  });
+
+  it("buildVectorUrl (bucket minimal)", () => {
+    expect(buildVectorUrl({ bucketId: "b1" })).toBe(
+      `${API}/renderVector?bucketId=b1`,
+    );
+  });
+
+  it("buildVectorUrl (bucket full)", () => {
+    expect(
+      buildVectorUrl({
+        bucketId: "b1",
+        aspectRatio: "16:9",
+        duration: 4,
+        model: "gemini",
+        version: 2,
+        original: true,
+        ...full,
+      }),
+    ).toBe(
+      `${API}/renderVector?bucketId=b1&aspectRatio=16%3A9&duration=4&model=gemini&version=2&original=true&variables=%7B%22theme%22%3A%22dark%22%2C%22n%22%3A2%7D&metadata=%7B%22userId%22%3A%22u1%22%7D&attachments=%5B%22https%3A%2F%2Fa.dev%2Fx.png%22%5D`,
+    );
+  });
+
+  it("buildVectorUrl (result)", () => {
+    expect(
+      buildVectorUrl({ bucketId: "b1", resultId: "r1", aspectRatio: "1:1" }),
+    ).toBe(`${API}/renderVector?bucketId=b1&resultId=r1`);
+  });
+
+  it("buildVectorUrl (pipeline)", () => {
+    expect(buildVectorUrl({ pipelineId: "p1", prompt: "go" })).toBe(
+      `${API}/renderPipeline?pipelineId=p1&redirect=true&prompt=go`,
+    );
+  });
+
+  it("buildVectorUrl (pipeline with version, aspectRatio, duration, attachments)", () => {
+    expect(
+      buildVectorUrl({
+        pipelineId: "p1",
+        siloId: "s1",
+        prompt: "go",
+        version: 3,
+        aspectRatio: { step_1: "1:1" },
+        duration: { step_1: 4 },
+        attachments: { step_1: ["https://a.dev/x.png"] },
+      }),
+    ).toBe(
+      `${API}/renderPipeline?pipelineId=p1&redirect=true&siloId=s1&prompt=go&version=3&aspectRatio=%7B%22step_1%22%3A%221%3A1%22%7D&duration=%7B%22step_1%22%3A4%7D&attachments=%7B%22step_1%22%3A%5B%22https%3A%2F%2Fa.dev%2Fx.png%22%5D%7D`,
     );
   });
 });

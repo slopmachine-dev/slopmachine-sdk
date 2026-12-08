@@ -4,7 +4,7 @@ description: Install the official Slop Machine Agent Skill, configure the remote
 
 # Agent Skill & MCP Setup
 
-Slop Machine is built for **zero-UI agent workflows**. You can hand Slop Machine over to your coding or creative agent (Claude Code, Cursor, Antigravity, Windsurf, Codex, or Claude Desktop) and let it create workspaces, author multi-step generation pipelines, execute runs, poll results, and drop `<SlopImage />`, `<SlopVideo />`, and `<SlopText />` components directly into your application code.
+Slop Machine is built for **zero-UI agent workflows**. You can hand Slop Machine over to your coding or creative agent (Claude Code, Cursor, Antigravity, Windsurf, Codex, or Claude Desktop) and let it create workspaces, author multi-step generation pipelines, execute runs, poll results, and drop `<SlopImage />`, `<SlopVideo />`, `<SlopAudio />`, `<SlopVector />`, and `<SlopText />` components directly into your application code.
 
 ---
 

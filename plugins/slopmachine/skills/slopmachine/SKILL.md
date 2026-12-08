@@ -5,7 +5,7 @@ description: End-to-end guide for autonomous agents to authenticate with Slop Ma
 
 # Slop Machine Agent Skill
 
-Use this skill to operate **Slop Machine** (`https://slopmachine.dev`) end-to-end without the web studio UI: onboarding users via device-code claim links, configuring the remote MCP server, authoring multi-step generative pipelines, executing runs, polling results, and wiring `<SlopImage />`, `<SlopVideo />`, and `<SlopText />` into React or Svelte codebases.
+Use this skill to operate **Slop Machine** (`https://slopmachine.dev`) end-to-end without the web studio UI: onboarding users via device-code claim links, configuring the remote MCP server, authoring multi-step generative pipelines, executing runs, polling results, and wiring `<SlopImage />`, `<SlopVideo />`, `<SlopAudio />`, `<SlopVector />`, and `<SlopText />` into React or Svelte codebases.
 
 For complete step configuration schemas, supported aspect ratios, durations, and fuel cost formulas across all pipeline step types, read [`references/step-types.md`](./references/step-types.md).
 
@@ -316,7 +316,7 @@ npm install @slopmachine/react @slopmachine/core
 Render a Pipeline or Bucket with built-in shimmer loader, zero layout shift (CLS), and error fallback:
 
 ```tsx
-import { SlopImage, SlopVideo, SlopText } from "@slopmachine/react";
+import { SlopImage, SlopVideo, SlopAudio, SlopVector, SlopText } from "@slopmachine/react";
 
 export function HeroMedia() {
   return (
@@ -343,6 +343,20 @@ export function HeroMedia() {
         playsInline
       />
 
+      {/* Bucket Audio (speech or music) */}
+      <SlopAudio
+        bucketId="bucket_audio_123"
+        voice="Aoede"
+        variables={{ productName: "Quantum Espresso Maker" }}
+      />
+
+      {/* Bucket Vector / Animated SVG */}
+      <SlopVector
+        bucketId="bucket_vector_456"
+        variables={{ mascot: "owl" }}
+        className="w-48"
+      />
+
       {/* Dynamic Markdown Text */}
       <SlopText
         bucketId="bucket_copy_789"
@@ -354,7 +368,7 @@ export function HeroMedia() {
 ```
 
 > **Note on Pipeline vs. Bucket Props in SDK Components**:
-> When `pipelineId` is passed to `<SlopImage />`, `<SlopVideo />`, or `<SlopText />`, the SDK routes requests to `renderPipeline` (`redirect=true` for media, `sync=true` for text). Bucket-only URL parameters (`model`, `version`, `original`, `attachments`, and top-level `duration`) are ignored on `pipelineId` component URLs—configure models and step durations on the pipeline steps via MCP instead. With `pipelineId`, `aspectRatio` only sizes the component's container (to avoid layout shift); it isn't sent to the API, so set the output aspect ratio on the pipeline step.
+> When `pipelineId` is passed to `<SlopImage />`, `<SlopVideo />`, `<SlopAudio />`, `<SlopVector />`, or `<SlopText />`, the SDK routes requests to `renderPipeline` (`redirect=true` for media, `sync=true` for text). Bucket-only URL parameters (`model`, `version`, `original`, `attachments`, and top-level `duration`, plus `audioSubtype`, `voice`, `genre`, `negativePrompt` on `<SlopAudio />`) are ignored on `pipelineId` component URLs—configure models and step durations on the pipeline steps via MCP instead. With `pipelineId`, `aspectRatio` only sizes the component's container (to avoid layout shift); it isn't sent to the API, so set the output aspect ratio on the pipeline step.
 
 ### Playbook 3: Integrate into Svelte 5 (`@slopmachine/svelte`)
 
@@ -367,7 +381,14 @@ npm install @slopmachine/svelte @slopmachine/core
 
 ```svelte
 <script lang="ts">
-  import { SlopImage, SlopVideo, SlopText, type SlopMachineError } from "@slopmachine/svelte";
+  import {
+    SlopImage,
+    SlopVideo,
+    SlopAudio,
+    SlopVector,
+    SlopText,
+    type SlopMachineError,
+  } from "@slopmachine/svelte";
 
   function handleError(error: SlopMachineError) {
     console.error("Slop Machine error:", error.status, error.message);
@@ -396,6 +417,10 @@ npm install @slopmachine/svelte @slopmachine/core
   aspectRatio="9:16"
 />
 
+<SlopAudio bucketId="bucket_audio_123" voice="Aoede" />
+
+<SlopVector bucketId="bucket_vector_456" variables={{ mascot: "owl" }} />
+
 <SlopText bucketId="bucket_copy_789" variables={{ city: "Tokyo" }} />
 ```
 
@@ -408,6 +433,8 @@ import {
   executePipeline,
   buildImageUrl,
   buildVideoUrl,
+  buildAudioUrl,
+  buildVectorUrl,
   buildPipelineUrl,
   uploadTempAttachment,
   rateResult,

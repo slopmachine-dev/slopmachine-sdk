@@ -14,7 +14,7 @@ Pipelines are identified by their `pipelineId`.
 - **Base URL**: `https://us-central1-slopmachine-12bfb.cloudfunctions.net/renderPipeline`
 - **Identification**: `pipelineId` passed in query parameters or request body.
 
-## Usage in Components (`SlopImage`, `SlopVideo`, `SlopText`)
+## Usage in Components (`SlopImage`, `SlopVideo`, `SlopAudio`, `SlopVector`, `SlopText`)
 
 The React and Svelte components seamlessly support Pipelines by providing the `pipelineId` and runtime `prompt`:
 
@@ -31,7 +31,7 @@ import { SlopImage } from "@slopmachine/react";
 />
 ```
 
-When `pipelineId` is passed to `<SlopImage>` or `<SlopVideo>`, the SDK automatically appends `redirect=true`, allowing the media tag to transparently redirect to the final rendered asset URL.
+When `pipelineId` is passed to `<SlopImage>`, `<SlopVideo>`, `<SlopAudio>`, or `<SlopVector>`, the SDK automatically appends `redirect=true`, allowing the media tag to transparently redirect to the final rendered asset URL.
 
 Pipelines support forwarding `version` (for git-tracked version pinning), `aspectRatio` (either a single aspect ratio string or a per-step `Record<stepId, AspectRatio>` map), `duration` (`number` or `Record<stepId, number>`), and `attachments` (`string[]` or `Record<stepId, string[]>`). Bucket-only options (`model` and `original`) aren't supported by the pipeline endpoint: they're left out of the request and the SDK logs a one-time console warning. The reverse also holds: per-step `Record<stepId, …>` maps (and `aspectRatio`/`duration` on `SlopText`) only apply to pipelines, so with `bucketId` they're left out of the request with a one-time console warning.
 

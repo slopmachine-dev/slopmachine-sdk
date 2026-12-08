@@ -64,7 +64,7 @@ internal func extractAPIErrorMessage(from data: Data, fallback: String) -> Strin
 /// with the message and HTTP `status`. Network-level and cancellation errors are rethrown as-is.
 ///
 /// - Parameters:
-///   - url: A URL produced by `buildImageUrl`, `buildVideoUrl`, or `buildTextUrl`.
+///   - url: A URL produced by `buildImageUrl`, `buildVideoUrl`, `buildAudioUrl`, `buildVectorUrl`, or `buildTextUrl`.
 ///   - session: The `URLSession` to use (defaults to `.shared`).
 public func checkRenderUrl(_ url: URL, session: URLSession = .shared) async throws {
     try Task.checkCancellation()
@@ -426,6 +426,49 @@ public func preloadText(
     session: URLSession = .shared
 ) async throws {
     let url = buildTextUrl(options)
+    let request = URLRequest(url: url, cachePolicy: .returnCacheDataElseLoad)
+    let (data, response) = try await session.data(for: request)
+    if let httpResponse = response as? HTTPURLResponse,
+       !(200..<300).contains(httpResponse.statusCode)
+    {
+        let fallback = httpStatusMessage(for: httpResponse)
+        let message = extractAPIErrorMessage(from: data, fallback: fallback)
+        throw SlopMachineError(message, status: httpResponse.statusCode)
+    }
+    let cachedResponse = CachedURLResponse(response: response, data: data)
+    (session.configuration.urlCache ?? URLCache.shared).storeCachedResponse(
+        cachedResponse,
+        for: URLRequest(url: url)
+    )
+}
+
+/// Preloads audio from Slop Machine by warming the backend generation cache and `AVURLAsset` playable metadata.
+///
+/// - Parameters:
+///   - options: Configuration options for the audio generation.
+///   - session: The `URLSession` to use (defaults to `.shared`).
+public func preloadAudio(
+    _ options: SlopAudioOptions,
+    session: URLSession = .shared
+) async throws {
+    let url = buildAudioUrl(options)
+    try await checkRenderUrl(url, session: session)
+    if session === URLSession.shared {
+        let asset = AVURLAsset(url: url)
+        _ = try? await asset.load(.isPlayable)
+    }
+}
+
+/// Preloads a vector or SVG animation from Slop Machine into `URLCache` so it renders immediately when displayed.
+///
+/// - Parameters:
+///   - options: Configuration options for the vector generation.
+///   - session: The `URLSession` to use (defaults to `.shared`).
+public func preloadVector(
+    _ options: SlopVectorOptions,
+    session: URLSession = .shared
+) async throws {
+    let url = buildVectorUrl(options)
     let request = URLRequest(url: url, cachePolicy: .returnCacheDataElseLoad)
     let (data, response) = try await session.data(for: request)
     if let httpResponse = response as? HTTPURLResponse,
