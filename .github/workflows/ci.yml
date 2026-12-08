@@ -36,6 +36,10 @@ jobs:
         if: github.event_name == 'pull_request' && github.actor != 'dependabot[bot]'
         run: npx changeset status --since=origin/${{ github.base_ref }}
 
+      # The Antigravity plugin carries a copy of skills/slopmachine and core's version.
+      - name: Check Antigravity plugin is in sync
+        run: npm run check:plugin
+
       - name: Build all workspace packages
         run: npm run build
 
