@@ -161,13 +161,16 @@ export const SlopAudio: React.FC<SlopAudioProps> = ({
     return () => clearTimeout(timer);
   }, [rawSrc]);
 
-  const [isLoading, setIsLoading] = useState(true);
+  const [isPending, setIsPending] = useState(true);
+  // With preload="none" the browser fetches nothing until play, so no load event
+  // would ever clear the loader (and its overlay would block the play button)
+  const isLoading = isPending && preload !== "none";
   const [error, setError] = useState<SlopMachineError | null>(null);
   const [currentSrc, setCurrentSrc] = useState(src);
   const audioRef = useRef<HTMLAudioElement>(null);
   if (src !== currentSrc) {
     setCurrentSrc(src);
-    setIsLoading(true);
+    setIsPending(true);
     setError(null);
   }
 
@@ -182,7 +185,7 @@ export const SlopAudio: React.FC<SlopAudioProps> = ({
     () =>
       createRenderUrlMonitor((err) => {
         console.error("SlopAudio error:", err.status ?? "", err.message);
-        setIsLoading(false);
+        setIsPending(false);
         setError(err);
         onGenerationErrorRef.current?.(err);
       }),
@@ -372,11 +375,11 @@ export const SlopAudio: React.FC<SlopAudioProps> = ({
             preload={preload}
             {...props}
             onLoadedMetadata={(e) => {
-              setIsLoading(false);
+              setIsPending(false);
               onLoadedMetadata?.(e);
             }}
             onLoadedData={(e) => {
-              setIsLoading(false);
+              setIsPending(false);
               onLoadedData?.(e);
             }}
             onError={(e) => {

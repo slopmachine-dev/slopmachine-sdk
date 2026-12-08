@@ -94,7 +94,10 @@
     ...restProps
   }: SlopAudioProps = $props();
 
-  let isLoading = $state(true);
+  let isPending = $state(true);
+  // With preload="none" the browser fetches nothing until play, so no load event
+  // would ever clear the loader (and its overlay would block the play button)
+  let isLoading = $derived(isPending && preload !== "none");
   let error = $state<SlopMachineError | null>(null);
 
   let computedSrc = $derived(
@@ -137,7 +140,7 @@
 
   $effect(() => {
     if (src !== prevSrc) {
-      isLoading = true;
+      isPending = true;
       error = null;
       prevSrc = src;
     }
@@ -146,7 +149,7 @@
   // Shares one URL check between the HEAD probe and the media element's error event
   const monitor = createRenderUrlMonitor((err) => {
     console.error("SlopAudio error:", err.status ?? "", err.message);
-    isLoading = false;
+    isPending = false;
     error = err;
     onGenerationError?.(err);
   });
@@ -158,12 +161,12 @@
   });
 
   function handleLoadedMetadata(e: Event) {
-    isLoading = false;
+    isPending = false;
     onloadedmetadata?.(e);
   }
 
   function handleLoadedData(e: Event) {
-    isLoading = false;
+    isPending = false;
     onloadeddata?.(e);
   }
 

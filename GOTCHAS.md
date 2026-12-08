@@ -195,3 +195,12 @@ When adding a new entry, use the following structure:
 - **Symptoms / Error:** `agy plugin validate --strict` passes, but `agy plugin install` fails with `failed to copy plugin: symlink …/plugins/slopmachine/skills points outside …/plugins/slopmachine`.
 - **Root Cause:** The installer copies the plugin folder and refuses symlinks that leave it; the validator does not check this. The plugin also can't live at the repo root, because the loader warns about the repo's own `AGENTS.md` (plugins only load rules from `rules/`), which fails `--strict`.
 - **Solution / Workaround:** Keep a real copy of the skill in `plugins/slopmachine/skills/slopmachine`. Edit `skills/slopmachine` only, then run `npm run sync-plugin` (also run by `npm run build` and `version-packages`, and checked in CI by `npm run check:plugin`), which copies the skill and sets the plugin version to `@slopmachine/core`'s.
+
+---
+
+### Builds fail with `ERR_REQUIRE_ESM` on an older Node
+
+- **Affected Area:** every `tsup` build (`packages/core`, `packages/react`, `packages/demo-shared`), root `npm run build` / `npm test`
+- **Symptoms / Error:** `npm run build:packages` fails in every workspace with `Error [ERR_REQUIRE_ESM]: require() of ES Module …/node_modules/cac/dist/index.js from …/node_modules/tsup/dist/… not supported`, and tests then fail because `dist/` is missing.
+- **Root Cause:** The toolchain assumes Node 24 (what CI runs). `tsup` `require()`s the ESM-only `cac`, which only works on Node versions with `require(esm)` support (22.12+). A shell that resolves an older Node first (e.g. an nvm default of 22.4) breaks every build. Running `npm ci` under that Node doesn't help.
+- **Solution / Workaround:** Use Node 24 (`node --version`), e.g. `nvm use 24` or put a Node 24 install first on `PATH`, then `npm ci` and `npm run build:packages` again.
