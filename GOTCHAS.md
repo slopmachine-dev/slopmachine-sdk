@@ -182,3 +182,9 @@ When adding a new entry, use the following structure:
 - **Solution / Workaround:** The root `package.json` lists `vite` as a devDependency, matching the workspaces' range, so the hoisted copy is always the current major. Bump it together with the workspace `vite` ranges, and check `npm ls vite` afterwards: only `vite@8.x` (plus VitePress's own Vite 5) should appear.
 
 ---
+
+### CLI sign-in tokens expire; agents should read them through `token`
+- **Issue / Pitfall:** An access token from `npx @slopmachine/core login`, pasted into `SLOPMACHINE_API_KEY`, stops working after 7 days. Refreshing it also revokes the previous access token, so refreshing on every call would break agents that are already running with the old one.
+- **Affected Area:** `packages/core` CLI (`src/cli.ts`).
+- **Root Cause:** Device-flow sign-in issues the same OAuth tokens as Slop Machine's browser connectors: a 7-day access token and a refresh token that rotates on every use.
+- **Solution / Workaround:** `login` stores the tokens in `~/.config/slopmachine/credentials.json` (0600) and `token` refreshes only when less than a day is left. Document `export SLOPMACHINE_API_KEY="$(npx @slopmachine/core token)"` rather than printing the token. CI should use a team service-account key (`--api-key` / `SLOPMACHINE_API_KEY`) instead.
