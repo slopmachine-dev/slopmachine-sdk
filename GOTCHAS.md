@@ -188,3 +188,10 @@ When adding a new entry, use the following structure:
 - **Affected Area:** `packages/core` CLI (`src/cli.ts`).
 - **Root Cause:** Device-flow sign-in issues the same OAuth tokens as Slop Machine's browser connectors: a 7-day access token and a refresh token that rotates on every use.
 - **Solution / Workaround:** `login` stores the tokens in `~/.config/slopmachine/credentials.json` (0600) and `token` refreshes only when less than a day is left. Document `export SLOPMACHINE_API_KEY="$(npx @slopmachine/core token)"` rather than printing the token. CI should use a team service-account key (`--api-key` / `SLOPMACHINE_API_KEY`) instead.
+
+### Antigravity plugin install fails on a symlinked skill
+
+- **Affected Area:** `plugins/slopmachine`, `skills/slopmachine`, `scripts/sync-plugin.mjs`
+- **Symptoms / Error:** `agy plugin validate --strict` passes, but `agy plugin install` fails with `failed to copy plugin: symlink …/plugins/slopmachine/skills points outside …/plugins/slopmachine`.
+- **Root Cause:** The installer copies the plugin folder and refuses symlinks that leave it; the validator does not check this. The plugin also can't live at the repo root, because the loader warns about the repo's own `AGENTS.md` (plugins only load rules from `rules/`), which fails `--strict`.
+- **Solution / Workaround:** Keep a real copy of the skill in `plugins/slopmachine/skills/slopmachine`. Edit `skills/slopmachine` only, then run `npm run sync-plugin` (also run by `npm run build` and `version-packages`, and checked in CI by `npm run check:plugin`), which copies the skill and sets the plugin version to `@slopmachine/core`'s.

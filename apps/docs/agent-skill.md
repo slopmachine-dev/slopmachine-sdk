@@ -108,6 +108,14 @@ Or in a project `.mcp.json` (Claude Code expands `${VAR}`):
 
 ### Antigravity (`agy`)
 
+The simplest route is the Slop Machine plugin, which bundles the remote MCP server and this skill. It signs in with OAuth the first time a tool runs, so no key is needed:
+
+```bash
+agy plugin install https://github.com/slopmachine-dev/slopmachine-sdk/tree/main/plugins/slopmachine
+```
+
+To add only the MCP server with a key instead:
+
 ```bash
 agy mcp add --transport http slopmachine "https://slopmachine.dev/api/mcp" \
   --header "Authorization: Bearer $SLOPMACHINE_API_KEY"

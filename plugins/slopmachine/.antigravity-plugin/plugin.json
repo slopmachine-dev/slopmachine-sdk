@@ -1,0 +1,27 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "slopmachine",
+  "displayName": "Slop Machine",
+  "version": "1.3.0",
+  "description": "Build and run multi-step AI media pipelines (image, video, audio, speech, music, text) in Slop Machine from your agent: manage workspaces, templates and buckets, execute runs, review results and track Fuel. Connects to the hosted Slop Machine MCP server with Google sign-in (OAuth); no API key needed.",
+  "logo": "assets/slopmachine-logo.png",
+  "author": {
+    "name": "Pixerate Limited",
+    "url": "https://slopmachine.dev"
+  },
+  "homepage": "https://slopmachine.dev",
+  "repository": "https://github.com/slopmachine-dev/slopmachine-sdk",
+  "license": "MIT",
+  "keywords": [
+    "slop machine",
+    "ai pipelines",
+    "image generation",
+    "video generation",
+    "mcp"
+  ],
+  "suggestedPrompts": [
+    "List my Slop Machine workspaces and how much Fuel I have left",
+    "Create a Slop Machine pipeline that turns a product description into a hero image",
+    "Show the latest results from my Slop Machine pipelines"
+  ]
+}

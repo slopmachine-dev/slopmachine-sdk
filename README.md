@@ -63,6 +63,12 @@ npx @slopmachine/core init
 
 `init` signs you in with the OAuth device flow (RFC 8628), so it works over SSH, in containers and on machines without a browser: it prints a link and a code, and you approve on any device. Then give your agent a token with `export SLOPMACHINE_API_KEY="$(npx @slopmachine/core token)"`, which refreshes the stored sign-in when it's close to expiring. Agents can also run the device flow themselves; see [skills/slopmachine/SKILL.md](skills/slopmachine/SKILL.md).
 
+Antigravity users can install the MCP server and the skill together as a plugin, which signs in with OAuth on first use (no key needed). See [plugins/slopmachine](plugins/slopmachine/README.md):
+
+```bash
+agy plugin install https://github.com/slopmachine-dev/slopmachine-sdk/tree/main/plugins/slopmachine
+```
+
 ## Quick Start
 
 ### React

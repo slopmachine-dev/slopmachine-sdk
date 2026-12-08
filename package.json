@@ -6,7 +6,9 @@
     "apps/*"
   ],
   "scripts": {
-    "sync-version": "node scripts/sync-version.mjs",
+    "sync-version": "node scripts/sync-version.mjs && node scripts/sync-plugin.mjs",
+    "sync-plugin": "node scripts/sync-plugin.mjs",
+    "check:plugin": "node scripts/sync-plugin.mjs --check",
     "build": "npm run sync-version && npm run build --workspaces --if-present",
     "build:packages": "npm run sync-version && npm run build --workspace=packages/demo-shared --workspace=packages/core --workspace=packages/react --workspace=packages/svelte --if-present",
     "dev": "npm run dev --workspaces --if-present",

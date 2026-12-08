@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "slopmachine": {
+      "url": "https://slopmachine.dev/api/mcp"
+    }
+  }
+}
