@@ -2,13 +2,14 @@
 // `src/bin.ts`, which calls `runCli()`. Nothing in this module runs on import,
 // and it isn't exported from the package (internal to the `slopmachine` bin).
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { execFile } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 export type AgentClient = "cursor" | "claude-code" | "antigravity" | "all";
 
-export type CliCommand = "init" | "login" | "help" | "version";
+export type CliCommand = "init" | "login" | "token" | "help" | "version";
 
 export interface CliOptions {
   command: CliCommand;
@@ -22,17 +23,37 @@ export interface CliOptions {
   cwd: string;
 }
 
-export interface HandshakeInitResponse {
+/** RFC 8628 grant type for the OAuth device authorization grant. */
+export const DEVICE_CODE_GRANT = "urn:ietf:params:oauth:grant-type:device_code";
+
+/** A started device sign-in (RFC 8628 §3.2), with the client it was started for. */
+export interface DeviceAuthorization {
+  clientId: string;
   deviceCode: string;
   userCode: string;
+  /** Validated canonical URL to open: `verification_uri_complete` when the server sends one. */
   verificationUri: string;
-  expiresAt: string;
+  /** Seconds until the device code expires. */
+  expiresIn: number;
+  /** Minimum seconds between token polls. */
+  interval: number;
 }
 
-export interface HandshakeRedeemResponse {
-  status: "pending" | "approved" | "redeemed" | "expired" | "denied";
-  rawKey?: string;
-  apiKeyId?: string;
+/** Tokens from the token endpoint. The access token is a Bearer token for `/api/mcp`. */
+export interface OAuthTokens {
+  accessToken: string;
+  refreshToken: string | null;
+  /** Seconds until the access token expires, or `null` when it does not. */
+  expiresIn: number | null;
+}
+
+/** What `login` stores in the user's config directory (mode 0600), never in the project. */
+export interface StoredCredentials {
+  clientId: string;
+  accessToken: string;
+  /** ISO time the access token expires, or `null`. */
+  accessTokenExpiresAt: string | null;
+  refreshToken: string | null;
 }
 
 export interface McpServerConfigEntry {
@@ -52,8 +73,11 @@ export interface CliDependencies {
   stderr?: (msg: string) => void;
   sleep?: (ms: number) => Promise<void>;
   openBrowser?: (url: string) => void;
+  /** Overrides the server's poll interval (tests). */
   pollIntervalMs?: number;
+  /** Overrides the device code lifetime used as the poll deadline (tests). */
   pollTimeoutMs?: number;
+  now?: () => Date;
   /** Overrides the bundled skill directory (tests). */
   sourceSkillDir?: string;
 }
@@ -69,6 +93,8 @@ export interface CliResult {
 export const SLOPMACHINE_ORIGIN = "https://slopmachine.dev";
 export const MCP_URL = `${SLOPMACHINE_ORIGIN}/api/mcp`;
 export const API_KEY_ENV_VAR = "SLOPMACHINE_API_KEY";
+/** Refresh the stored access token when it has less than this left (seconds). */
+const TOKEN_MIN_VALIDITY_SECONDS = 24 * 60 * 60;
 const MCP_SERVER_NAME = "slopmachine";
 const DEFAULT_AGENT_NAME = "Slop Machine CLI";
 const VALID_CLIENTS: readonly AgentClient[] = [
@@ -127,7 +153,7 @@ export function parseCliArgs(
     }
 
     if (!arg.startsWith("-")) {
-      if (!commandSet && (arg === "init" || arg === "login")) {
+      if (!commandSet && (arg === "init" || arg === "login" || arg === "token")) {
         options.command = arg;
         commandSet = true;
         continue;
@@ -135,7 +161,7 @@ export function parseCliArgs(
       throw new Error(
         commandSet
           ? `Unexpected argument "${arg}" (run with --help for usage).`
-          : `Unknown command "${arg}". Expected "init" or "login" (run with --help for usage).`,
+          : `Unknown command "${arg}". Expected "init", "login" or "token" (run with --help for usage).`,
       );
     }
 
@@ -192,22 +218,6 @@ export function parseCliArgs(
   return options;
 }
 
-async function readErrorDetail(response: Response): Promise<string> {
-  let detail = response.statusText;
-  try {
-    const errBody = await response.json();
-    if (errBody?.error) {
-      detail =
-        typeof errBody.error === "string"
-          ? errBody.error
-          : errBody.error.message || detail;
-    }
-  } catch {
-    // fall back to statusText
-  }
-  return detail;
-}
-
 /**
  * Checks that a verification URL supplied by the server points at the
  * canonical Slop Machine origin over HTTPS, and returns it normalised.
@@ -228,113 +238,317 @@ export function validateVerificationUri(uri: string): string {
   return parsed.href;
 }
 
-/**
- * Starts the device-code agent authentication handshake at `/api/auth/agent-handshake`.
- */
-export async function initiateAgentHandshake(options: {
-  agentName?: string;
-  clientSource?: string;
-  scopes?: string[];
-  fetchImpl?: typeof globalThis.fetch;
-}): Promise<HandshakeInitResponse> {
-  const fetchFn = options.fetchImpl || globalThis.fetch;
+async function readOAuthError(
+  response: Response,
+): Promise<{ error: string; description: string }> {
+  try {
+    const body = (await response.json()) as {
+      error?: unknown;
+      error_description?: unknown;
+    };
+    if (typeof body?.error === "string") {
+      return {
+        error: body.error,
+        description:
+          typeof body.error_description === "string"
+            ? body.error_description
+            : body.error,
+      };
+    }
+  } catch {
+    // fall through
+  }
+  return { error: "http_error", description: `HTTP ${response.status}` };
+}
 
-  const response = await fetchFn(
-    `${SLOPMACHINE_ORIGIN}/api/auth/agent-handshake`,
-    {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        agentName: options.agentName || DEFAULT_AGENT_NAME,
-        clientSource: options.clientSource || "cli",
-        scopes: options.scopes || ["mcp", "pipelines:read", "pipelines:write"],
-      }),
+function postForm(
+  fetchFn: typeof globalThis.fetch,
+  pathname: string,
+  params: Record<string, string>,
+): Promise<Response> {
+  return fetchFn(`${SLOPMACHINE_ORIGIN}${pathname}`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/x-www-form-urlencoded",
+      Accept: "application/json",
     },
-  );
+    body: new URLSearchParams(params).toString(),
+  });
+}
 
-  if (!response.ok) {
-    throw new Error(
-      `Failed to start Slop Machine handshake (${response.status}): ${await readErrorDetail(response)}`,
-    );
+function parseTokens(body: Record<string, unknown>): OAuthTokens {
+  if (typeof body.access_token !== "string" || !body.access_token) {
+    throw new Error("Invalid token response from server");
   }
-
-  const data = (await response.json()) as Partial<HandshakeInitResponse>;
-  if (!data.deviceCode || !data.userCode) {
-    throw new Error("Invalid handshake response from server");
-  }
-
-  const verificationUri = validateVerificationUri(
-    data.verificationUri ||
-      `${SLOPMACHINE_ORIGIN}/connect?code=${encodeURIComponent(data.userCode)}`,
-  );
-
   return {
-    deviceCode: data.deviceCode,
-    userCode: data.userCode,
-    verificationUri,
-    expiresAt:
-      data.expiresAt || new Date(Date.now() + 10 * 60 * 1000).toISOString(),
+    accessToken: body.access_token,
+    refreshToken:
+      typeof body.refresh_token === "string" ? body.refresh_token : null,
+    expiresIn: typeof body.expires_in === "number" ? body.expires_in : null,
   };
 }
 
 /**
- * Polls `/api/auth/agent-handshake/redeem` until the user approves the handshake in the browser.
+ * Registers a public OAuth client for the device authorization grant (RFC 7591).
+ * Device-only clients need no redirect URIs.
  */
-export async function pollAgentHandshake(options: {
+export async function registerDeviceClient(options: {
+  agentName?: string;
+  fetchImpl?: typeof globalThis.fetch;
+}): Promise<string> {
+  const fetchFn = options.fetchImpl || globalThis.fetch;
+  const response = await fetchFn(`${SLOPMACHINE_ORIGIN}/oauth/register`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify({
+      client_name: options.agentName || DEFAULT_AGENT_NAME,
+      grant_types: [DEVICE_CODE_GRANT, "refresh_token"],
+      token_endpoint_auth_method: "none",
+    }),
+  });
+  if (!response.ok) {
+    const { description } = await readOAuthError(response);
+    throw new Error(
+      `Failed to register with Slop Machine (${response.status}): ${description}`,
+    );
+  }
+  const body = (await response.json()) as { client_id?: unknown };
+  if (typeof body.client_id !== "string" || !body.client_id) {
+    throw new Error("Invalid registration response from server");
+  }
+  return body.client_id;
+}
+
+/**
+ * Starts the OAuth device authorization grant (RFC 8628): registers a client
+ * unless `clientId` is given, then asks `/oauth/device_authorization` for a
+ * device code and a user code.
+ */
+export async function startDeviceAuthorization(options: {
+  agentName?: string;
+  clientId?: string;
+  fetchImpl?: typeof globalThis.fetch;
+}): Promise<DeviceAuthorization> {
+  const fetchFn = options.fetchImpl || globalThis.fetch;
+  const clientId =
+    options.clientId ||
+    (await registerDeviceClient({ agentName: options.agentName, fetchImpl: fetchFn }));
+
+  const response = await postForm(fetchFn, "/oauth/device_authorization", {
+    client_id: clientId,
+  });
+  if (!response.ok) {
+    const { description } = await readOAuthError(response);
+    throw new Error(
+      `Failed to start Slop Machine sign-in (${response.status}): ${description}`,
+    );
+  }
+  const data = (await response.json()) as Record<string, unknown>;
+  if (
+    typeof data.device_code !== "string" ||
+    typeof data.user_code !== "string" ||
+    typeof data.verification_uri !== "string"
+  ) {
+    throw new Error("Invalid device authorization response from server");
+  }
+  const verificationUri = validateVerificationUri(
+    typeof data.verification_uri_complete === "string"
+      ? data.verification_uri_complete
+      : data.verification_uri,
+  );
+  return {
+    clientId,
+    deviceCode: data.device_code,
+    userCode: data.user_code,
+    verificationUri,
+    expiresIn: typeof data.expires_in === "number" ? data.expires_in : 600,
+    interval: typeof data.interval === "number" ? data.interval : 5,
+  };
+}
+
+/**
+ * Polls the token endpoint until the user approves the device sign-in in the
+ * browser (RFC 8628 §3.4–3.5): keeps polling on `authorization_pending`, adds
+ * 5 seconds on `slow_down`, and stops on `access_denied` or `expired_token`.
+ */
+export async function pollDeviceToken(options: {
+  clientId: string;
   deviceCode: string;
-  intervalMs?: number;
-  timeoutMs?: number;
+  /** Seconds between polls (from the device authorization response). */
+  interval?: number;
+  /** Seconds until the device code expires. */
+  expiresIn?: number;
   fetchImpl?: typeof globalThis.fetch;
   sleepImpl?: (ms: number) => Promise<void>;
-}): Promise<{ rawKey: string; apiKeyId?: string }> {
-  const intervalMs = options.intervalMs ?? 3000;
-  const timeoutMs = options.timeoutMs ?? 10 * 60 * 1000;
+  now?: () => number;
+}): Promise<OAuthTokens> {
   const fetchFn = options.fetchImpl || globalThis.fetch;
   const sleepFn =
     options.sleepImpl ||
     ((ms: number) => new Promise((resolve) => setTimeout(resolve, ms)));
+  const now = options.now || Date.now;
+  let interval = options.interval ?? 5;
+  const deadline = now() + (options.expiresIn ?? 600) * 1000;
 
-  const deadline = Date.now() + timeoutMs;
-
-  while (Date.now() < deadline) {
-    const response = await fetchFn(
-      `${SLOPMACHINE_ORIGIN}/api/auth/agent-handshake/redeem`,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ deviceCode: options.deviceCode }),
-      },
-    );
-
-    if (!response.ok) {
+  while (now() < deadline) {
+    await sleepFn(interval * 1000);
+    const response = await postForm(fetchFn, "/oauth/token", {
+      grant_type: DEVICE_CODE_GRANT,
+      client_id: options.clientId,
+      device_code: options.deviceCode,
+    });
+    if (response.ok) {
+      return parseTokens((await response.json()) as Record<string, unknown>);
+    }
+    const { error, description } = await readOAuthError(response);
+    if (error === "authorization_pending") continue;
+    if (error === "slow_down") {
+      interval += 5;
+      continue;
+    }
+    if (error === "access_denied") {
+      throw new Error("Sign-in was denied in the browser.");
+    }
+    if (error === "expired_token") {
       throw new Error(
-        `Handshake redemption failed (${response.status}): ${await readErrorDetail(response)}`,
+        "The sign-in code expired before it was approved. Run `npx @slopmachine/core login` again.",
       );
     }
-
-    const result = (await response.json()) as HandshakeRedeemResponse;
-
-    if (result.status === "approved" && result.rawKey) {
-      return { rawKey: result.rawKey, apiKeyId: result.apiKeyId };
-    }
-    if (result.status === "denied") {
-      throw new Error("Handshake was denied by the user.");
-    }
-    if (result.status === "expired") {
-      throw new Error(
-        "Handshake code expired before approval. Please run `npx @slopmachine/core init` again.",
-      );
-    }
-    if (result.status === "redeemed") {
-      throw new Error("Handshake code has already been redeemed.");
-    }
-
-    await sleepFn(intervalMs);
+    throw new Error(`Sign-in failed (${response.status}): ${description}`);
   }
 
   throw new Error(
-    "Timed out waiting for browser approval at /connect. Please try again.",
+    "Timed out waiting for browser approval. Run `npx @slopmachine/core login` again.",
   );
+}
+
+/** Exchanges a refresh token for new tokens. The previous access token stops working. */
+export async function refreshAccessToken(options: {
+  clientId: string;
+  refreshToken: string;
+  fetchImpl?: typeof globalThis.fetch;
+}): Promise<OAuthTokens> {
+  const fetchFn = options.fetchImpl || globalThis.fetch;
+  const response = await postForm(fetchFn, "/oauth/token", {
+    grant_type: "refresh_token",
+    client_id: options.clientId,
+    refresh_token: options.refreshToken,
+  });
+  if (!response.ok) {
+    const { error, description } = await readOAuthError(response);
+    if (error === "invalid_grant") {
+      throw new Error(
+        "Your Slop Machine sign-in has expired or was disconnected. Run `npx @slopmachine/core login` again.",
+      );
+    }
+    throw new Error(`Token refresh failed (${response.status}): ${description}`);
+  }
+  return parseTokens((await response.json()) as Record<string, unknown>);
+}
+
+/** `$XDG_CONFIG_HOME/slopmachine/credentials.json`, else `~/.config/slopmachine/credentials.json`. */
+export function credentialsPath(env: NodeJS.ProcessEnv = process.env): string {
+  const base =
+    env.XDG_CONFIG_HOME?.trim() ||
+    path.join(env.HOME?.trim() || os.homedir(), ".config");
+  return path.join(base, "slopmachine", "credentials.json");
+}
+
+export function readCredentials(
+  env: NodeJS.ProcessEnv = process.env,
+): StoredCredentials | null {
+  try {
+    const data = JSON.parse(fs.readFileSync(credentialsPath(env), "utf8"));
+    if (
+      data &&
+      typeof data.clientId === "string" &&
+      typeof data.accessToken === "string"
+    ) {
+      return {
+        clientId: data.clientId,
+        accessToken: data.accessToken,
+        accessTokenExpiresAt:
+          typeof data.accessTokenExpiresAt === "string"
+            ? data.accessTokenExpiresAt
+            : null,
+        refreshToken:
+          typeof data.refreshToken === "string" ? data.refreshToken : null,
+      };
+    }
+  } catch {
+    // missing or unreadable
+  }
+  return null;
+}
+
+/** Writes the credentials readable by the current user only (0600, directory 0700). */
+export function writeCredentials(
+  credentials: StoredCredentials,
+  env: NodeJS.ProcessEnv = process.env,
+): string {
+  const file = credentialsPath(env);
+  fs.mkdirSync(path.dirname(file), { recursive: true, mode: 0o700 });
+  fs.writeFileSync(file, JSON.stringify(credentials, null, 2) + "\n", {
+    encoding: "utf8",
+    mode: 0o600,
+  });
+  // `mode` only applies when the file is created.
+  fs.chmodSync(file, 0o600);
+  return file;
+}
+
+function toStored(
+  clientId: string,
+  tokens: OAuthTokens,
+  now: Date,
+  previousRefreshToken: string | null = null,
+): StoredCredentials {
+  return {
+    clientId,
+    accessToken: tokens.accessToken,
+    accessTokenExpiresAt:
+      tokens.expiresIn === null
+        ? null
+        : new Date(now.getTime() + tokens.expiresIn * 1000).toISOString(),
+    refreshToken: tokens.refreshToken ?? previousRefreshToken,
+  };
+}
+
+/**
+ * Returns a valid access token from the stored credentials, refreshing it
+ * (and saving the rotated tokens) when it has less than a day left.
+ */
+export async function getStoredAccessToken(options: {
+  env?: NodeJS.ProcessEnv;
+  fetchImpl?: typeof globalThis.fetch;
+  now?: () => Date;
+}): Promise<string> {
+  const env = options.env || process.env;
+  const now = (options.now || (() => new Date()))();
+  const stored = readCredentials(env);
+  if (!stored) {
+    throw new Error(
+      "Not signed in. Run `npx @slopmachine/core login` first.",
+    );
+  }
+  const expiresAt = stored.accessTokenExpiresAt
+    ? Date.parse(stored.accessTokenExpiresAt)
+    : Number.POSITIVE_INFINITY;
+  if (expiresAt - now.getTime() > TOKEN_MIN_VALIDITY_SECONDS * 1000) {
+    return stored.accessToken;
+  }
+  if (!stored.refreshToken) {
+    throw new Error(
+      "Your Slop Machine sign-in has expired. Run `npx @slopmachine/core login` again.",
+    );
+  }
+  const tokens = await refreshAccessToken({
+    clientId: stored.clientId,
+    refreshToken: stored.refreshToken,
+    fetchImpl: options.fetchImpl,
+  });
+  writeCredentials(toStored(stored.clientId, tokens, now, stored.refreshToken), env);
+  return tokens.accessToken;
 }
 
 /**
@@ -680,10 +894,18 @@ Slop Machine CLI (@slopmachine/core)
 Usage:
   npx @slopmachine/core init [options]
   npx @slopmachine/core login [options]
+  npx @slopmachine/core token
 
 Commands:
-  init                  Authenticate, configure MCP server, and install Agent Skill (default)
-  login                 Authenticate via /connect (or an API key) and configure MCP server
+  init                  Sign in, configure MCP server, and install Agent Skill (default)
+  login                 Sign in (or use an API key) and configure MCP server
+  token                 Print a valid access token from the stored sign-in, refreshing it
+                        when needed: export ${API_KEY_ENV_VAR}="$(npx @slopmachine/core token)"
+
+Sign-in uses the OAuth device flow, so it works over SSH and on machines without a browser:
+open the printed URL on any device, check the code and approve. The sign-in is stored in
+~/.config/slopmachine/credentials.json (readable only by you) and shows up under
+Account → Connected Apps & Keys, where you can disconnect it.
 
 Options:
   --api-key, -k <key>   Use an existing slop_live_... API key instead of browser login
@@ -694,7 +916,7 @@ Options:
                         installed in the project, and never replaces non-symlinks)
   --no-skill            Skip installing skills/slopmachine/SKILL.md
   --no-mcp              Skip writing MCP configuration files
-  --agent-name <name>   Display name shown on the /connect approval screen
+  --agent-name <name>   Name shown on the approval screen and in Connected Apps
   --help, -h            Show this help message
   --version, -v         Print CLI version
 
@@ -737,6 +959,20 @@ export async function runCli(
     return { exitCode: 0, mcpFilesWritten: [], skillPathsInstalled: [] };
   }
 
+  if (options.command === "token") {
+    try {
+      const token = await getStoredAccessToken({
+        env,
+        fetchImpl: deps.fetch,
+        now: deps.now,
+      });
+      stdout(token);
+      return { exitCode: 0, mcpFilesWritten: [], skillPathsInstalled: [] };
+    } catch (err) {
+      return fail(err);
+    }
+  }
+
   const installSkill = options.command === "init" && !options.skipSkill;
   const skillOptions: SkillInstallOptions = {
     client: options.client,
@@ -750,35 +986,48 @@ export async function runCli(
     if (installSkill) planSkillInstall(cwd, skillOptions);
 
     let apiKey = options.apiKey;
-    let mintedKey = false;
+    let signedIn = false;
 
     if (!apiKey && (!options.skipMcp || options.command === "login")) {
-      stdout("Initiating Slop Machine agent authentication handshake...");
-      const handshake = await initiateAgentHandshake({
+      stdout("Starting Slop Machine sign-in...");
+      const device = await startDeviceAuthorization({
         agentName: options.agentName,
-        clientSource: options.client || "cli",
         fetchImpl: deps.fetch,
       });
 
       stdout("");
-      stdout(`  Verification code: ${handshake.userCode}`);
-      stdout(`  Approve in browser: ${handshake.verificationUri}`);
+      stdout(`  Open:  ${device.verificationUri}`);
+      stdout(`  Code:  ${device.userCode}`);
       stdout("");
-      stdout("Waiting for approval...");
+      stdout(
+        "Sign in on any device, check the code matches, and approve. Waiting...",
+      );
 
-      openBrowser(handshake.verificationUri);
+      openBrowser(device.verificationUri);
 
-      const redeemed = await pollAgentHandshake({
-        deviceCode: handshake.deviceCode,
-        intervalMs: deps.pollIntervalMs,
-        timeoutMs: deps.pollTimeoutMs,
+      const tokens = await pollDeviceToken({
+        clientId: device.clientId,
+        deviceCode: device.deviceCode,
+        interval:
+          deps.pollIntervalMs !== undefined
+            ? deps.pollIntervalMs / 1000
+            : device.interval,
+        expiresIn:
+          deps.pollTimeoutMs !== undefined
+            ? deps.pollTimeoutMs / 1000
+            : device.expiresIn,
         fetchImpl: deps.fetch,
         sleepImpl: deps.sleep,
       });
 
-      apiKey = redeemed.rawKey;
-      mintedKey = true;
-      stdout("Authentication approved!");
+      const file = writeCredentials(
+        toStored(device.clientId, tokens, (deps.now || (() => new Date()))()),
+        env,
+      );
+      apiKey = tokens.accessToken;
+      signedIn = true;
+      stdout("Signed in!");
+      stdout(`Saved your sign-in to ${file} (readable only by you).`);
     }
 
     const mcpFilesWritten: string[] = [];
@@ -796,12 +1045,19 @@ export async function runCli(
       stdout(`  Antigravity:  ${commands.antigravity}`);
     }
 
-    if (mintedKey && apiKey) {
+    if (signedIn) {
       stdout("");
-      stdout("Your new Slop Machine API key (shown once, store it securely):");
-      stdout(`  ${apiKey}`);
-    }
-    if (apiKey && !options.skipMcp && !env[API_KEY_ENV_VAR]?.trim()) {
+      stdout(
+        `The MCP config reads your token from the ${API_KEY_ENV_VAR} environment variable; it isn't written to any project file.`,
+      );
+      stdout(
+        "Add this to the environment your agent runs in (e.g. your shell profile), then restart the agent:",
+      );
+      stdout(`  export ${API_KEY_ENV_VAR}="$(npx @slopmachine/core token)"`);
+      stdout(
+        "Access tokens last 7 days; `token` refreshes the stored sign-in when needed.",
+      );
+    } else if (apiKey && !options.skipMcp && !env[API_KEY_ENV_VAR]?.trim()) {
       stdout("");
       stdout(
         `The MCP config reads your key from the ${API_KEY_ENV_VAR} environment variable; it isn't written to any file.`,

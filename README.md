@@ -57,9 +57,11 @@ Give your coding agent (Claude Code, Cursor, Antigravity, Windsurf, Codex) end-t
 # Install the open-source Agent Skill (skills/slopmachine/SKILL.md)
 npx skills add slopmachine-dev/slopmachine-sdk
 
-# Or authenticate (/connect), configure MCP, and install the skill in one step
+# Or sign in, configure MCP, and install the skill in one step
 npx @slopmachine/core init
 ```
+
+`init` signs you in with the OAuth device flow (RFC 8628), so it works over SSH, in containers and on machines without a browser: it prints a link and a code, and you approve on any device. Then give your agent a token with `export SLOPMACHINE_API_KEY="$(npx @slopmachine/core token)"`, which refreshes the stored sign-in when it's close to expiring. Agents can also run the device flow themselves; see [skills/slopmachine/SKILL.md](skills/slopmachine/SKILL.md).
 
 ## Quick Start
 

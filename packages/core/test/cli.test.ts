@@ -7,15 +7,20 @@ import {
   buildMcpServerEntry,
   buildRegistrationCommands,
   configureWorkspaceMcp,
-  initiateAgentHandshake,
+  credentialsPath,
+  DEVICE_CODE_GRANT,
+  getStoredAccessToken,
   installSkillFiles,
   isInNpxCache,
   parseCliArgs,
-  pollAgentHandshake,
+  pollDeviceToken,
   readCliVersion,
+  readCredentials,
   resolveBundledSkillDir,
   runCli,
+  startDeviceAuthorization,
   validateVerificationUri,
+  writeCredentials,
 } from "../src/cli";
 
 function jsonResponse(body: unknown, status = 200): Response {
@@ -25,20 +30,66 @@ function jsonResponse(body: unknown, status = 200): Response {
   });
 }
 
-function handshakeFetch(verificationUri?: string) {
-  const urls: string[] = [];
-  const fn = vi.fn(async (url: string) => {
-    urls.push(url);
-    if (url.endsWith("/api/auth/agent-handshake")) {
+function oauthError(error: string, status = 400): Response {
+  return jsonResponse({ error, error_description: error }, status);
+}
+
+function formOf(init?: RequestInit): URLSearchParams {
+  return new URLSearchParams(String(init?.body ?? ""));
+}
+
+/**
+ * Fake Slop Machine OAuth server: registration, device authorization, and a
+ * token endpoint that answers `tokenResponses` in order (the last repeats).
+ */
+function deviceFetch(
+  options: {
+    verificationUriComplete?: string | null;
+    tokenResponses?: Array<() => Response>;
+  } = {},
+) {
+  const calls: Array<{ url: string; init?: RequestInit }> = [];
+  const tokenResponses = options.tokenResponses ?? [
+    () => oauthError("authorization_pending"),
+    () =>
+      jsonResponse({
+        access_token: "slop_live_oauth_access",
+        token_type: "Bearer",
+        expires_in: 604800,
+        refresh_token: "mcp_rt_refresh",
+      }),
+  ];
+  let tokenCalls = 0;
+  const fn = vi.fn(async (url: string, init?: RequestInit) => {
+    calls.push({ url, init });
+    if (url.endsWith("/oauth/register")) {
+      return jsonResponse({ client_id: "mcpc_cli" }, 201);
+    }
+    if (url.endsWith("/oauth/device_authorization")) {
       return jsonResponse({
-        deviceCode: "pix_dev_handshake",
-        userCode: "SLOP-7777",
-        ...(verificationUri !== undefined ? { verificationUri } : {}),
+        device_code: "mcp_dc_device",
+        user_code: "BCDF-GHJK",
+        verification_uri: "https://slopmachine.dev/device",
+        ...(options.verificationUriComplete === null
+          ? {}
+          : {
+              verification_uri_complete:
+                options.verificationUriComplete ??
+                "https://slopmachine.dev/device?user_code=BCDF-GHJK",
+            }),
+        expires_in: 600,
+        interval: 5,
       });
     }
-    return jsonResponse({ status: "approved", rawKey: "slop_live_from_connect" });
+    if (url.endsWith("/oauth/token")) {
+      const next =
+        tokenResponses[Math.min(tokenCalls, tokenResponses.length - 1)];
+      tokenCalls += 1;
+      return next();
+    }
+    return jsonResponse({ error: "not_found" }, 404);
   });
-  return { fn, urls };
+  return { fn, calls };
 }
 
 describe("Slop Machine CLI", () => {
@@ -104,6 +155,10 @@ describe("Slop Machine CLI", () => {
       expect(parsed.skipSkill).toBe(true);
     });
 
+    it("parses the token command", () => {
+      expect(parseCliArgs(["token"], tempDir, {}).command).toBe("token");
+    });
+
     it("reads SLOPMACHINE_API_KEY from environment when --api-key is omitted", () => {
       const parsed = parseCliArgs(["init"], tempDir, {
         SLOPMACHINE_API_KEY: "slop_live_from_env",
@@ -165,101 +220,229 @@ describe("Slop Machine CLI", () => {
     });
   });
 
-  describe("initiateAgentHandshake & pollAgentHandshake", () => {
-    it("only calls the canonical API and polls until approved", async () => {
-      let pollCount = 0;
-      const urls: string[] = [];
-      const fetchMock = vi.fn(async (url: string, init?: RequestInit) => {
-        urls.push(url);
-        if (url.endsWith("/api/auth/agent-handshake")) {
-          const body = JSON.parse(String(init?.body));
-          expect(body.agentName).toBe("Cursor Agent");
-          return jsonResponse({
-            deviceCode: "pix_dev_test123",
-            userCode: "SLOP-4829",
-            verificationUri: "https://slopmachine.dev/connect?code=SLOP-4829",
-            expiresAt: "2026-11-15T23:59:00.000Z",
-          });
-        }
-        if (url.endsWith("/api/auth/agent-handshake/redeem")) {
-          pollCount += 1;
-          if (pollCount < 2) return jsonResponse({ status: "pending" });
-          return jsonResponse({
-            status: "approved",
-            rawKey: "slop_live_minted_key_999",
-            apiKeyId: "key_999",
-          });
-        }
-        return jsonResponse({ error: "Not found" }, 404);
-      });
-
-      const hs = await initiateAgentHandshake({
+  describe("device authorization grant", () => {
+    it("registers a device-only client and starts sign-in on the canonical API", async () => {
+      const { fn, calls } = deviceFetch();
+      const device = await startDeviceAuthorization({
         agentName: "Cursor Agent",
-        fetchImpl: fetchMock as any,
+        fetchImpl: fn as any,
       });
-      expect(hs.userCode).toBe("SLOP-4829");
-      expect(hs.verificationUri).toBe(
-        "https://slopmachine.dev/connect?code=SLOP-4829",
-      );
-
-      const redeemed = await pollAgentHandshake({
-        deviceCode: hs.deviceCode,
-        intervalMs: 1,
-        fetchImpl: fetchMock as any,
-        sleepImpl: async () => {},
+      expect(device).toEqual({
+        clientId: "mcpc_cli",
+        deviceCode: "mcp_dc_device",
+        userCode: "BCDF-GHJK",
+        verificationUri: "https://slopmachine.dev/device?user_code=BCDF-GHJK",
+        expiresIn: 600,
+        interval: 5,
       });
-      expect(redeemed.rawKey).toBe("slop_live_minted_key_999");
-      expect(pollCount).toBe(2);
-      expect(urls).toEqual([
-        "https://slopmachine.dev/api/auth/agent-handshake",
-        "https://slopmachine.dev/api/auth/agent-handshake/redeem",
-        "https://slopmachine.dev/api/auth/agent-handshake/redeem",
+      expect(calls.map((c) => c.url)).toEqual([
+        "https://slopmachine.dev/oauth/register",
+        "https://slopmachine.dev/oauth/device_authorization",
       ]);
+      expect(JSON.parse(String(calls[0].init?.body))).toEqual({
+        client_name: "Cursor Agent",
+        grant_types: [DEVICE_CODE_GRANT, "refresh_token"],
+        token_endpoint_auth_method: "none",
+      });
+      expect(formOf(calls[1].init).get("client_id")).toBe("mcpc_cli");
     });
 
-    it("falls back to the canonical /connect URL when none is returned", async () => {
-      const { fn } = handshakeFetch();
-      const hs = await initiateAgentHandshake({ fetchImpl: fn as any });
-      expect(hs.verificationUri).toBe(
-        "https://slopmachine.dev/connect?code=SLOP-7777",
-      );
+    it("falls back to verification_uri when no complete URI is sent", async () => {
+      const { fn } = deviceFetch({ verificationUriComplete: null });
+      const device = await startDeviceAuthorization({ fetchImpl: fn as any });
+      expect(device.verificationUri).toBe("https://slopmachine.dev/device");
     });
 
     it.each([
-      "http://slopmachine.dev/connect?code=X",
-      "https://evil.example/connect",
-      "https://slopmachine.dev.evil.example/connect",
-      "https://slopmachine.dev:8443/connect",
+      "http://slopmachine.dev/device",
+      "https://evil.example/device",
+      "https://slopmachine.dev.evil.example/device",
+      "https://slopmachine.dev:8443/device",
       "file:///etc/passwd",
       "javascript:alert(1)",
       "not a url",
     ])("rejects server-supplied verification URL %s", async (uri) => {
-      const { fn } = handshakeFetch(uri);
+      const { fn } = deviceFetch({ verificationUriComplete: uri });
       await expect(
-        initiateAgentHandshake({ fetchImpl: fn as any }),
+        startDeviceAuthorization({ fetchImpl: fn as any }),
       ).rejects.toThrow(/verification URL/);
     });
 
-    it("throws when handshake is denied or expired", async () => {
-      const deniedFetch = vi.fn(async () => jsonResponse({ status: "denied" }));
-      await expect(
-        pollAgentHandshake({
-          deviceCode: "pix_dev_1",
-          fetchImpl: deniedFetch as any,
-          sleepImpl: async () => {},
-        }),
-      ).rejects.toThrow("Handshake was denied by the user.");
+    it("polls through authorization_pending and slow_down at the server's interval", async () => {
+      const sleeps: number[] = [];
+      const { fn, calls } = deviceFetch({
+        tokenResponses: [
+          () => oauthError("authorization_pending"),
+          () => oauthError("slow_down"),
+          () =>
+            jsonResponse({ access_token: "slop_live_tok", expires_in: 60 }),
+        ],
+      });
+      const tokens = await pollDeviceToken({
+        clientId: "mcpc_cli",
+        deviceCode: "mcp_dc_device",
+        interval: 5,
+        expiresIn: 600,
+        fetchImpl: fn as any,
+        sleepImpl: async (ms) => {
+          sleeps.push(ms);
+        },
+      });
+      expect(tokens).toEqual({
+        accessToken: "slop_live_tok",
+        refreshToken: null,
+        expiresIn: 60,
+      });
+      expect(sleeps).toEqual([5000, 5000, 10000]);
+      const form = formOf(calls[0].init);
+      expect(form.get("grant_type")).toBe(DEVICE_CODE_GRANT);
+      expect(form.get("device_code")).toBe("mcp_dc_device");
+      expect(form.get("client_id")).toBe("mcpc_cli");
+    });
 
-      const expiredFetch = vi.fn(async () =>
-        jsonResponse({ status: "expired" }),
-      );
+    it.each([
+      ["access_denied", /denied in the browser/],
+      ["expired_token", /expired before it was approved/],
+      ["invalid_grant", /Sign-in failed/],
+    ])("stops on %s", async (error, message) => {
+      const { fn } = deviceFetch({ tokenResponses: [() => oauthError(error)] });
       await expect(
-        pollAgentHandshake({
-          deviceCode: "pix_dev_2",
-          fetchImpl: expiredFetch as any,
+        pollDeviceToken({
+          clientId: "c",
+          deviceCode: "d",
+          fetchImpl: fn as any,
           sleepImpl: async () => {},
         }),
-      ).rejects.toThrow(/Handshake code expired/);
+      ).rejects.toThrow(message);
+    });
+
+    it("gives up when the device code expires", async () => {
+      let t = 0;
+      const { fn } = deviceFetch({
+        tokenResponses: [() => oauthError("authorization_pending")],
+      });
+      await expect(
+        pollDeviceToken({
+          clientId: "c",
+          deviceCode: "d",
+          interval: 5,
+          expiresIn: 12,
+          fetchImpl: fn as any,
+          sleepImpl: async (ms) => {
+            t += ms;
+          },
+          now: () => t,
+        }),
+      ).rejects.toThrow(/Timed out/);
+      expect(fn).toHaveBeenCalledTimes(3);
+    });
+  });
+
+  describe("stored credentials & token command", () => {
+    const env = () => ({ XDG_CONFIG_HOME: path.join(tempDir, "config") });
+    const now = new Date("2026-12-08T12:00:00.000Z");
+
+    it("stores credentials readable only by the user", () => {
+      const file = writeCredentials(
+        {
+          clientId: "mcpc_cli",
+          accessToken: "slop_live_a",
+          accessTokenExpiresAt: "2026-12-15T12:00:00.000Z",
+          refreshToken: "mcp_rt_a",
+        },
+        env(),
+      );
+      expect(file).toBe(path.join(tempDir, "config", "slopmachine", "credentials.json"));
+      expect(credentialsPath(env())).toBe(file);
+      if (process.platform !== "win32") {
+        expect(fs.statSync(file).mode & 0o777).toBe(0o600);
+      }
+      expect(readCredentials(env())?.refreshToken).toBe("mcp_rt_a");
+      expect(credentialsPath({ HOME: "/home/u" })).toBe(
+        "/home/u/.config/slopmachine/credentials.json",
+      );
+    });
+
+    it("returns the stored token while it has more than a day left", async () => {
+      writeCredentials(
+        {
+          clientId: "mcpc_cli",
+          accessToken: "slop_live_fresh",
+          accessTokenExpiresAt: "2026-12-10T12:00:00.000Z",
+          refreshToken: "mcp_rt_a",
+        },
+        env(),
+      );
+      const fetchMock = vi.fn();
+      const logs: string[] = [];
+      const res = await runCli(["token"], {
+        env: env(),
+        fetch: fetchMock as any,
+        now: () => now,
+        stdout: (m) => logs.push(m),
+      });
+      expect(res.exitCode).toBe(0);
+      expect(logs).toEqual(["slop_live_fresh"]);
+      expect(fetchMock).not.toHaveBeenCalled();
+    });
+
+    it("refreshes and saves rotated tokens when the access token is about to expire", async () => {
+      writeCredentials(
+        {
+          clientId: "mcpc_cli",
+          accessToken: "slop_live_old",
+          accessTokenExpiresAt: "2026-12-08T18:00:00.000Z",
+          refreshToken: "mcp_rt_old",
+        },
+        env(),
+      );
+      const fetchMock = vi.fn(async (_url: string, init?: RequestInit) => {
+        const form = formOf(init);
+        expect(form.get("grant_type")).toBe("refresh_token");
+        expect(form.get("refresh_token")).toBe("mcp_rt_old");
+        return jsonResponse({
+          access_token: "slop_live_new",
+          expires_in: 604800,
+          refresh_token: "mcp_rt_new",
+        });
+      });
+      const token = await getStoredAccessToken({
+        env: env(),
+        fetchImpl: fetchMock as any,
+        now: () => now,
+      });
+      expect(token).toBe("slop_live_new");
+      expect(readCredentials(env())).toEqual({
+        clientId: "mcpc_cli",
+        accessToken: "slop_live_new",
+        accessTokenExpiresAt: "2026-12-15T12:00:00.000Z",
+        refreshToken: "mcp_rt_new",
+      });
+    });
+
+    it("asks to sign in again when not signed in or the grant was revoked", async () => {
+      await expect(getStoredAccessToken({ env: env() })).rejects.toThrow(
+        /Not signed in/,
+      );
+      writeCredentials(
+        {
+          clientId: "mcpc_cli",
+          accessToken: "slop_live_old",
+          accessTokenExpiresAt: "2026-12-08T11:00:00.000Z",
+          refreshToken: "mcp_rt_old",
+        },
+        env(),
+      );
+      const logs: string[] = [];
+      const res = await runCli(["token"], {
+        env: env(),
+        fetch: (async () => oauthError("invalid_grant")) as any,
+        now: () => now,
+        stdout: (m) => logs.push(m),
+        stderr: (m) => logs.push(m),
+      });
+      expect(res.exitCode).toBe(1);
+      expect(logs.join("\n")).toMatch(/login` again/);
     });
   });
 
@@ -487,40 +670,48 @@ describe("Slop Machine CLI", () => {
       expect(logs.join("\n")).toContain("Slop Machine setup complete!");
     });
 
-    it("executes the full device-code handshake flow against the canonical API", async () => {
+    it("signs in with the device flow against the canonical API", async () => {
       const logs: string[] = [];
       const openedUrls: string[] = [];
-      const { fn, urls } = handshakeFetch(
-        "https://slopmachine.dev/connect?code=SLOP-7777",
-      );
+      const { fn, calls } = deviceFetch();
+      const env = { XDG_CONFIG_HOME: path.join(tempDir, "config") };
 
       const result = await runCli(["init"], {
         cwd: tempDir,
-        env: {},
+        env,
         fetch: fn as any,
         sleep: async () => {},
+        now: () => new Date("2026-12-08T12:00:00.000Z"),
         openBrowser: (url) => openedUrls.push(url),
         stdout: (msg) => logs.push(msg),
         stderr: (msg) => logs.push(msg),
       });
 
       expect(result.exitCode).toBe(0);
-      expect(result.apiKey).toBe("slop_live_from_connect");
-      expect(urls.every((u) => u.startsWith("https://slopmachine.dev/api/"))).toBe(
-        true,
-      );
+      expect(result.apiKey).toBe("slop_live_oauth_access");
+      expect(
+        calls.every((c) => c.url.startsWith("https://slopmachine.dev/oauth/")),
+      ).toBe(true);
       expect(openedUrls).toEqual([
-        "https://slopmachine.dev/connect?code=SLOP-7777",
+        "https://slopmachine.dev/device?user_code=BCDF-GHJK",
       ]);
+      expect(readCredentials(env)).toEqual({
+        clientId: "mcpc_cli",
+        accessToken: "slop_live_oauth_access",
+        accessTokenExpiresAt: "2026-12-15T12:00:00.000Z",
+        refreshToken: "mcp_rt_refresh",
+      });
       const mcpJson = fs.readFileSync(path.join(tempDir, ".mcp.json"), "utf8");
-      expect(mcpJson).not.toContain("slop_live_from_connect");
+      expect(mcpJson).not.toContain("slop_live_oauth_access");
       expect(mcpJson).toContain("${SLOPMACHINE_API_KEY}");
       const out = logs.join("\n");
-      expect(out).toContain("SLOPMACHINE_API_KEY");
-      // Shown once for the user to store, but never inside a registration command.
-      expect(logs.filter((l) => l.includes("slop_live_from_connect"))).toEqual([
-        "  slop_live_from_connect",
-      ]);
+      expect(out).toContain("BCDF-GHJK");
+      expect(out).toContain(
+          'export SLOPMACHINE_API_KEY="$(npx @slopmachine/core token)"',
+      );
+      // The token is stored for `token`, never printed.
+      expect(out).not.toContain("slop_live_oauth_access");
+      expect(out).not.toContain("mcp_rt_refresh");
       expect(
         fs.existsSync(
           path.join(tempDir, ".agents", "skills", "slopmachine", "SKILL.md"),
@@ -531,10 +722,12 @@ describe("Slop Machine CLI", () => {
     it("does not open an off-origin verification URL", async () => {
       const logs: string[] = [];
       const openedUrls: string[] = [];
-      const { fn } = handshakeFetch("https://evil.example/connect");
+      const { fn } = deviceFetch({
+        verificationUriComplete: "https://evil.example/device",
+      });
       const result = await runCli(["init"], {
         cwd: tempDir,
-        env: {},
+        env: { XDG_CONFIG_HOME: path.join(tempDir, "config") },
         fetch: fn as any,
         sleep: async () => {},
         openBrowser: (url) => openedUrls.push(url),

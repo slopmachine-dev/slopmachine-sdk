@@ -1,6 +1,6 @@
 ---
 name: slopmachine
-description: End-to-end guide for autonomous agents to authenticate with Slop Machine (remote MCP, device-code /connect handshake, WebMCP), manage workspaces (silos) and prompt templates, author and execute multi-step AI media pipelines (video, image, audio, speech, music, vector, animation, text, JSON), monitor fuel costs, and integrate @slopmachine/react, @slopmachine/svelte, and @slopmachine/core into applications without needing the web UI.
+description: End-to-end guide for autonomous agents to authenticate with Slop Machine (remote MCP, OAuth device-code sign-in, WebMCP), manage workspaces (silos) and prompt templates, author and execute multi-step AI media pipelines (video, image, audio, speech, music, vector, animation, text, JSON), monitor fuel costs, and integrate @slopmachine/react, @slopmachine/svelte, and @slopmachine/core into applications without needing the web UI.
 ---
 
 # Slop Machine Agent Skill
@@ -17,11 +17,12 @@ Slop Machine supports three authentication paths depending on whether the user a
 
 ### A. One-Line CLI Bootstrap (Recommended)
 
-Run the built-in CLI helper to authenticate (via device-code browser claim or `--api-key`), configure MCP for your agent host, and install this skill into the workspace:
+Run the built-in CLI helper to sign in (OAuth device code, which works over SSH and on machines without a browser, or `--api-key`), configure MCP for your agent host, and install this skill into the workspace:
 
 ```bash
-# Interactive device-code login + MCP config + skill install
+# Device-code sign-in + MCP config + skill install
 npx @slopmachine/core init
+export SLOPMACHINE_API_KEY="$(npx @slopmachine/core token)"   # prints a valid token, refreshing it when needed
 
 # Or use an existing API key non-interactively (read from the environment)
 export SLOPMACHINE_API_KEY=slop_live_YOUR_API_KEY
@@ -36,53 +37,49 @@ You can also install the skill directly via the `skills` CLI:
 npx skills add slopmachine-dev/slopmachine-sdk
 ```
 
-### B. Agent-Initiated Device-Code Signup / Login Handshake (`/connect`)
+### B. Agent-Initiated Sign-up / Sign-in (OAuth device authorization grant, RFC 8628)
 
-If the user does not have a Slop Machine account or API key yet, **initiate the device-code handshake on their behalf** instead of asking them to manually navigate account settings:
+If the user has no Slop Machine account or key yet, **start a device-code sign-in on their behalf** instead of asking them to find account settings. (`npx @slopmachine/core login` does exactly this.)
 
-1. **Start the handshake** (unauthenticated `POST`):
+1. **Register a client once** (unauthenticated, no redirect URIs needed):
    ```bash
-   curl -s -X POST https://slopmachine.dev/api/auth/agent-handshake \
+   curl -s -X POST https://slopmachine.dev/oauth/register \
      -H "Content-Type: application/json" \
-     -d '{
-       "agentName": "Coding Agent",
-       "clientSource": "cli",
-       "scopes": ["mcp", "pipelines:read", "pipelines:write"]
-     }'
+     -d '{"client_name":"Coding Agent","grant_types":["urn:ietf:params:oauth:grant-type:device_code","refresh_token"],"token_endpoint_auth_method":"none"}'
+   ```
+   Keep the returned `client_id`.
+
+2. **Get a device code**:
+   ```bash
+   curl -s -X POST https://slopmachine.dev/oauth/device_authorization -d "client_id=$CLIENT_ID"
    ```
    **Response:**
    ```json
    {
-     "deviceCode": "pix_dev_...",
-     "userCode": "SLOP-4829",
-     "verificationUri": "https://slopmachine.dev/connect?code=SLOP-4829",
-     "expiresAt": "2026-11-15T23:30:00.000Z"
+     "device_code": "mcp_dc_...",
+     "user_code": "BCDF-GHJK",
+     "verification_uri": "https://slopmachine.dev/device",
+     "verification_uri_complete": "https://slopmachine.dev/device?user_code=BCDF-GHJK",
+     "expires_in": 600,
+     "interval": 5
    }
    ```
 
-2. **Present the claim link to the user**:
-   Show the user `verificationUri` (`https://slopmachine.dev/connect?code=SLOP-4829`) and `userCode`. When the user opens the link and clicks **Approve & Connect Agent** (signing in with Google if needed), Slop Machine automatically provisions their user profile, default team workspace on the free plan (`200` Fuel / month), and mints a `slop_live_...` API key.
+3. **Show the user the link and code**. They open it on any device, sign in with Google (new accounts get a default team on the free plan with `200` Fuel / month), check the code matches and approve. Never ask the user to approve a code they didn't see you start.
 
-3. **Poll for redemption** every 3–5 seconds until approved:
+4. **Poll for the token** every `interval` seconds:
    ```bash
-   curl -s -X POST https://slopmachine.dev/api/auth/agent-handshake/redeem \
-     -H "Content-Type: application/json" \
-     -d '{"deviceCode": "pix_dev_..."}'
+   curl -s -X POST https://slopmachine.dev/oauth/token \
+     -d "grant_type=urn:ietf:params:oauth:grant-type:device_code" \
+     -d "client_id=$CLIENT_ID" -d "device_code=mcp_dc_..."
    ```
-   - While waiting: `{ "status": "pending" }`
-   - Once approved (returned **once**):
-     ```json
-     {
-       "status": "approved",
-       "rawKey": "slop_live_...",
-       "apiKeyId": "key_..."
-     }
-     ```
-   - Terminal states: `"expired"` or `"denied"` (start a new handshake if needed).
+   - While waiting: `{"error":"authorization_pending"}`. On `{"error":"slow_down"}`, add 5 seconds to the interval.
+   - Terminal errors: `access_denied` (the user declined) and `expired_token` (start again).
+   - On approval: `{"access_token":"...","token_type":"Bearer","expires_in":604800,"refresh_token":"mcp_rt_..."}`. Use `access_token` as the Bearer token for `/api/mcp`. It lasts 7 days; get a new one with `grant_type=refresh_token` (the refresh token rotates on every use). The connection appears under **Account → Connected Apps & Keys**, where the user can disconnect it.
 
 ### C. Remote MCP Server Configuration (`https://slopmachine.dev/api/mcp`)
 
-Slop Machine hosts a streamable HTTP MCP server at `https://slopmachine.dev/api/mcp`. Authenticate with `Authorization: Bearer slop_live_...` (or `x-api-key: slop_live_...`). Keep the key in the `SLOPMACHINE_API_KEY` environment variable and reference it, rather than pasting it into commands or project files.
+Slop Machine hosts a streamable HTTP MCP server at `https://slopmachine.dev/api/mcp`. Authenticate with `Authorization: Bearer <token>`: an OAuth access token from sign-in, or a `slop_live_...` API key (also accepted as `x-api-key`). MCP clients that support OAuth (Claude Code, Claude Desktop, Claude.ai, Cursor) can instead connect to the URL with no header and sign in through the browser. Keep the key or token in the `SLOPMACHINE_API_KEY` environment variable and reference it, rather than pasting it into commands or project files.
 
 - **Claude Code**:
   ```bash
