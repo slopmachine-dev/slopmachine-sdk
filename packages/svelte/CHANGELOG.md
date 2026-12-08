@@ -1,5 +1,17 @@
 # @slopmachine/svelte
 
+## 1.4.0
+
+### Minor Changes
+
+- be46d55: Add `SlopAudio` and `SlopVector` components, along with `buildAudioUrl`, `buildVectorUrl`, `preloadAudio`, and `preloadVector` helpers for audio, vector, and SVG animation buckets and pipelines.
+
+### Patch Changes
+
+- 0fd4cb3: `SlopAudio` no longer shows its loader forever (blocking the play button) when `preload="none"` is set.
+- Updated dependencies [be46d55]
+  - @slopmachine/core@1.4.0
+
 ## 1.3.0
 
 ### Patch Changes

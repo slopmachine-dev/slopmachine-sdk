@@ -64,7 +64,7 @@ export interface SlopAudioProps
  * />
  * ```
  *
- * @version 1.3.0
+ * @version 1.4.0
  */
 export const SlopAudio: React.FC<SlopAudioProps> = ({
   bucketId,

@@ -79,7 +79,7 @@ export interface SlopVideoProps
  * />
  * ```
  *
- * @version 1.3.0
+ * @version 1.4.0
  */
 export const SlopVideo: React.FC<SlopVideoProps> = ({
   bucketId,

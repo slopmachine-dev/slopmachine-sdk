@@ -1,5 +1,11 @@
 # @slopmachine/core
 
+## 1.4.0
+
+### Minor Changes
+
+- be46d55: Add `SlopAudio` and `SlopVector` components, along with `buildAudioUrl`, `buildVectorUrl`, `preloadAudio`, and `preloadVector` helpers for audio, vector, and SVG animation buckets and pipelines.
+
 ## 1.3.0
 
 ### Minor Changes
