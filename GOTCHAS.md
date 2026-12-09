@@ -204,3 +204,12 @@ When adding a new entry, use the following structure:
 - **Symptoms / Error:** `npm run build:packages` fails in every workspace with `Error [ERR_REQUIRE_ESM]: require() of ES Module …/node_modules/cac/dist/index.js from …/node_modules/tsup/dist/… not supported`, and tests then fail because `dist/` is missing.
 - **Root Cause:** The toolchain assumes Node 24 (what CI runs). `tsup` `require()`s the ESM-only `cac`, which only works on Node versions with `require(esm)` support (22.12+). A shell that resolves an older Node first (e.g. an nvm default of 22.4) breaks every build. Running `npm ci` under that Node doesn't help.
 - **Solution / Workaround:** Use Node 24 (`node --version`), e.g. `nvm use 24` or put a Node 24 install first on `PATH`, then `npm ci` and `npm run build:packages` again.
+
+---
+
+### MCP Registry publish fails or is skipped
+
+- **Affected Area:** `server.json`, `.github/workflows/mcp-registry.yml`
+- **Symptoms / Error:** A PR fails with `server.json changed but version … is already in the MCP Registry`. Or `mcp-publisher login dns` fails with an invalid key or seed length.
+- **Root Cause:** Published registry versions can't be changed, so any edit to `server.json` needs a new `version`. `mcp-publisher` reads the private key as 64-character hex (the Ed25519 seed), not PEM, and checks it against the `v=MCPv1; k=ed25519; p=…` TXT record at the apex of `slopmachine.dev`.
+- **Solution / Workaround:** Bump `version` in `server.json` with the change; the push to `main` then publishes it. For key errors, re-derive the hex from the PEM (`BUILDING.md` › MCP Registry), check `dig TXT slopmachine.dev @ns1.livedns.co.uk +short` shows the matching public key, and reset `MCP_PRIVATE_KEY` on the `mcp-registry-publish` environment.

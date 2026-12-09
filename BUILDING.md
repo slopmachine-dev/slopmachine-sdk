@@ -127,7 +127,22 @@ v=MCPv1; k=ed25519; p=<public key>
 
 Keep both key files out of the repo (store them in the team password manager).
 
-### Publish
+### Publish (automatic)
+
+`.github/workflows/mcp-registry.yml` keeps the registry in step with `server.json`:
+
+- **Pull requests** that touch `server.json` run `mcp-publisher validate`. They fail if `server.json` changed but its `version` is already published, so remember to bump it.
+- **Pushes to `main`** publish the version if the registry doesn't have it yet. The job runs in the `mcp-registry-publish` environment, which only `main` can deploy to. That environment holds `MCP_PRIVATE_KEY`, the hex key above. Run the workflow by hand (`workflow_dispatch`) to retry a failed publish.
+
+The workflow pins `mcp-publisher` (`MCP_PUBLISHER_VERSION`) and verifies its Sigstore signature before running it.
+
+To rotate the key: generate a new pair, add the new TXT record (keep the old one until the next publish works), then replace the secret:
+
+```bash
+gh secret set MCP_PRIVATE_KEY --env mcp-registry-publish < mcp-registry-key.hex
+```
+
+### Publish by hand
 
 ```bash
 mcp-publisher validate
