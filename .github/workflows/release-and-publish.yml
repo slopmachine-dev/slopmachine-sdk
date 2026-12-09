@@ -65,7 +65,7 @@ jobs:
       - name: Commit & push version bumps and changelogs
         if: steps.changeset_check.outputs.count > 0
         run: |
-          git add .changeset packages
+          git add .changeset packages plugins
           if git diff --cached --quiet; then
             echo "No version changes to commit"
           else
