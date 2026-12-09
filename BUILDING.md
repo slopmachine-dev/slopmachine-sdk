@@ -95,3 +95,43 @@ npm run version-packages
 # 2. Commit and push the version bump to main first, then build and publish
 npm run release
 ```
+
+## MCP Registry (`server.json`)
+
+`server.json` at the repo root lists the hosted MCP server (`https://slopmachine.dev/api/mcp`) in the [MCP Registry](https://registry.modelcontextprotocol.io) as `dev.slopmachine/slopmachine`. The `dev.slopmachine` namespace is proven by a DNS TXT record on `slopmachine.dev`, so the name matches the server's domain.
+
+Each published `version` is permanent: bump it before republishing (for example after changing the description or icon).
+
+### First publish (one-off setup)
+
+```bash
+brew install mcp-publisher openssl@3
+
+# Ed25519 key pair (macOS's LibreSSL can't generate Ed25519 keys, so use OpenSSL 3)
+OPENSSL=/opt/homebrew/opt/openssl@3/bin/openssl   # /usr/local/opt/openssl@3/bin/openssl on Intel
+$OPENSSL genpkey -algorithm Ed25519 -out mcp-registry-key.pem
+$OPENSSL pkey -in mcp-registry-key.pem -pubout -outform DER | tail -c 32 | base64
+```
+
+Add a TXT record at the apex of `slopmachine.dev` with the printed public key, and check it with `dig TXT slopmachine.dev +short`:
+
+```text
+v=MCPv1; k=ed25519; p=<public key>
+```
+
+`mcp-publisher` takes the private key as hex, not PEM. Derive the hex file once (readable only by you):
+
+```bash
+(umask 077; $OPENSSL pkey -in mcp-registry-key.pem -noout -text | sed -n '/priv:/,/pub:/p' | sed '1d;$d' | tr -d ' :\n' > mcp-registry-key.hex)
+```
+
+Keep both key files out of the repo (store them in the team password manager).
+
+### Publish
+
+```bash
+mcp-publisher validate
+mcp-publisher login dns --domain=slopmachine.dev --private-key-file=mcp-registry-key.hex
+mcp-publisher publish
+curl "https://registry.modelcontextprotocol.io/v0/servers?search=dev.slopmachine/slopmachine"
+```

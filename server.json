@@ -1,0 +1,25 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "dev.slopmachine/slopmachine",
+  "title": "Slop Machine",
+  "description": "Build and run multi-step AI media pipelines, manage workspaces and results, and track Fuel.",
+  "version": "1.0.0",
+  "websiteUrl": "https://docs.slopmachine.dev/agent-skill",
+  "repository": {
+    "url": "https://github.com/slopmachine-dev/slopmachine-sdk",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://slopmachine.dev/favicon-dark/android-chrome-512x512.png",
+      "sizes": ["512x512"],
+      "mimeType": "image/png"
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://slopmachine.dev/api/mcp"
+    }
+  ]
+}

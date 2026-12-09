@@ -26,3 +26,7 @@ apps/docs/.vitepress/cache
 *.xcworkspace
 
 
+
+# MCP Registry signing key (see BUILDING.md)
+*.pem
+mcp-registry-key.hex
