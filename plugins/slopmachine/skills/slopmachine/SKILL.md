@@ -148,8 +148,8 @@ Configured on `create_pipeline` or `update_pipeline`:
 ## 3. MCP Tools Reference
 
 ### Workspace & Account Tools
-- **`list_silos`**: Lists accessible workspaces (`id`, `title`, `description`).
-- **`create_silo`** *(when available)*: Creates a new workspace (`title`, `description`). Note: `create_pipeline` also auto-provisions an `"Agent Workspace"` silo if the user has none.
+- **`list_silos`**: Lists accessible workspaces (`id`, `title`).
+- **`create_silo`** *(when available)*: Creates a new workspace (`title`, `visibility?`, `teamId?`). Silos have no description; a `description` argument is ignored. Note: `create_pipeline` also auto-provisions an `"Agent Workspace"` silo if the user has none.
 - **`get_fuel_balance`** *(when available)*: Returns the active team's `fuelBalance`, `planId`, billing cycle info, step cost reference, and top-up URL (`https://slopmachine.dev/pricing`).
 
 ### Pipeline Lifecycle Tools
