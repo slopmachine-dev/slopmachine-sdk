@@ -213,3 +213,12 @@ When adding a new entry, use the following structure:
 - **Symptoms / Error:** A PR fails with `server.json changed but version … is already in the MCP Registry`. Or `mcp-publisher login dns` fails with an invalid key or seed length.
 - **Root Cause:** Published registry versions can't be changed, so any edit to `server.json` needs a new `version`. `mcp-publisher` reads the private key as 64-character hex (the Ed25519 seed), not PEM, and checks it against the `v=MCPv1; k=ed25519; p=…` TXT record at the apex of `slopmachine.dev`.
 - **Solution / Workaround:** Bump `version` in `server.json` with the change; the push to `main` then publishes it. For key errors, re-derive the hex from the PEM (`BUILDING.md` › MCP Registry), check `dig TXT slopmachine.dev @ns1.livedns.co.uk +short` shows the matching public key, and reset `MCP_PRIVATE_KEY` on the `mcp-registry-publish` environment.
+
+---
+
+### Swift CI job fails with "The job was not acquired by Runner"
+
+- **Affected Area:** `.github/workflows/ci.yml` › `Swift Package Tests (macOS)`
+- **Symptoms / Error:** After about 15 minutes the job fails with `The job was not acquired by Runner of type hosted even after multiple attempts`, with a note that macOS arm64 runners are short on capacity. No step ran.
+- **Root Cause:** GitHub's hosted macOS capacity, not the code.
+- **Solution / Workaround:** The job now runs only when `Package.swift`, `Package.resolved`, `packages/swift/**` or `ci.yml` change (the `changes` job decides this), so most PRs skip it. When it does run and isn't picked up, re-run the failed job (`gh run rerun <run-id> --failed`).
