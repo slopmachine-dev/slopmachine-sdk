@@ -1,0 +1,87 @@
+name: MCP Registry
+
+# Keeps the registry entry for dev.slopmachine/slopmachine in step with
+# server.json. PRs validate it and fail if server.json changes without a
+# version bump (published versions are immutable). Pushes to main publish
+# any version the registry doesn't have yet.
+on:
+  pull_request:
+    paths:
+      - server.json
+      - .github/workflows/mcp-registry.yml
+      - .github/actions/mcp-publisher/**
+  push:
+    branches: [main]
+    paths:
+      - server.json
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mcp-registry-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  MCP_PUBLISHER_VERSION: v1.8.23
+  REGISTRY: https://registry.modelcontextprotocol.io
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    outputs:
+      published: ${{ steps.state.outputs.published }}
+      version: ${{ steps.state.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: ./.github/actions/mcp-publisher
+        with:
+          version: ${{ env.MCP_PUBLISHER_VERSION }}
+      - name: Validate server.json
+        run: mcp-publisher validate
+      - name: Check whether this version is already published
+        id: state
+        run: |
+          set -euo pipefail
+          name=$(jq -r .name server.json)
+          version=$(jq -r .version server.json)
+          encoded=$(jq -rn --arg n "$name" '$n|@uri')
+          code=$(curl -s -o /dev/null -w '%{http_code}' "$REGISTRY/v0/servers/$encoded/versions/$version")
+          case "$code" in
+            200) published=true ;;
+            404) published=false ;;
+            *) echo "::error::Registry lookup returned HTTP $code"; exit 1 ;;
+          esac
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "published=$published" >> "$GITHUB_OUTPUT"
+          echo "$name@$version published: $published"
+      - name: Require a version bump when server.json changes
+        if: github.event_name == 'pull_request' && steps.state.outputs.published == 'true'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if ! git diff --quiet "$BASE_SHA" HEAD -- server.json; then
+            echo "::error file=server.json::server.json changed but version ${{ steps.state.outputs.version }} is already in the MCP Registry. Bump \"version\" (published versions can't be changed)."
+            exit 1
+          fi
+
+  publish:
+    needs: validate
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && needs.validate.outputs.published == 'false'
+    runs-on: ubuntu-latest
+    # MCP_PRIVATE_KEY lives on this environment, which only main can deploy to.
+    environment: mcp-registry-publish
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/mcp-publisher
+        with:
+          version: ${{ env.MCP_PUBLISHER_VERSION }}
+      - name: Log in with the slopmachine.dev DNS key
+        env:
+          MCP_PRIVATE_KEY: ${{ secrets.MCP_PRIVATE_KEY }}
+        run: mcp-publisher login dns --domain=slopmachine.dev
+      - name: Publish ${{ needs.validate.outputs.version }}
+        run: mcp-publisher publish
