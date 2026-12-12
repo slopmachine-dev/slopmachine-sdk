@@ -230,4 +230,13 @@ When adding a new entry, use the following structure:
 - **Affected Area:** `packages/core` (`hasExternalSvgResources`, `sanitizeSvgMarkup`, `prepareInlineSvgMarkup`), `packages/react` (`SlopVector.tsx`), `packages/svelte` (`SlopVector.svelte`), `packages/swift` (`SlopVector.swift`)
 - **Symptoms / Error:** Hybrid layered SVGs (with externalized Cloud Storage raster layers `<image href="https://...">` or Google Fonts `@import`) render only the `<text>` elements with blank/missing raster layers when displayed in `<img src="...">` or `<img src="data:image/svg+xml;base64,...">`.
 - **Root Cause:** Browsers and WebKit enforce a strict privacy/security sandbox on SVGs loaded as an `<img>` resource: external network subresources inside the SVG are never fetched.
-- **Solution / Workaround:** When an SVG contains external `https://` `<image>`/`<feImage>`/`@import` references, sanitize it (`sanitizeSvgMarkup` via lazy `DOMPurify(window)` in web SDKs, `sanitizeSvgMarkupForWebView` in Swift with `allowsContentJavaScript = false` and `https://slopmachine.dev` `baseURL`) and inject the `<svg>` inline into the DOM/`WKWebView`, falling back to `<img>` when CORS or non-SVG content prevents inline rendering.
+- **Solution / Workaround:** When an SVG contains external `https://` `<image>`/`<feImage>`/`@import` references, sanitize it (`sanitizeSvgMarkup` via lazy `DOMPurify(window)` in web SDKs, `sanitizeSvgMarkupForWebView` in Swift with `allowsContentJavaScript = false` and `https://slopmachine.dev` `baseURL`) and render it as a standalone document: a sandboxed `<iframe sandbox srcdoc>` built by `buildSandboxedSvgDocument` on the web, or the JS-disabled `WKWebView` in Swift. Fall back to `<img>` when CORS or non-SVG content prevents this.
+
+---
+
+### Never inject generated SVG markup straight into the host page
+
+- **Affected Area:** `packages/react` (`SlopVector.tsx`), `packages/svelte` (`SlopVector.svelte`), `packages/core` (`buildSandboxedSvgDocument`)
+- **Symptoms / Error:** With layered SVGs rendered via `innerHTML` / `{@html}`, a generated `<style>` (e.g. `.cls-1{fill:#fff}`, `text{...}`) restyles the rest of the page, and two vectors on one page that both use `id="clip0"` show the wrong clip paths, gradients or filters, because `url(#clip0)` resolves to the first match in the document.
+- **Root Cause:** Inline SVG shares the host document: its `<style>` rules are global and its `id`s share one namespace. Shadow DOM isn't enough, because Chrome ignores `@font-face` (from `@import`ed fonts) declared inside a shadow root.
+- **Solution / Workaround:** Render layered SVGs inside `<iframe sandbox="" srcdoc={buildSandboxedSvgDocument(svg)}>`. Give the iframe `color-scheme: normal`, or browsers paint an opaque backdrop behind it on dark-scheme pages, and `pointer-events: none` / `tabindex="-1"` so it behaves like an `<img>`. Put `role="img"` and `aria-label` on the wrapper and `aria-hidden` on the iframe.

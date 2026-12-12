@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { describe, expect, it } from "vitest";
 import {
+  buildSandboxedSvgDocument,
   hasExternalSvgResources,
   prepareInlineSvgMarkup,
   sanitizeSvgMarkup,
@@ -61,5 +62,16 @@ describe("layered SVG sanitization and external resource detection", () => {
     expect(prepared).toContain('preserveAspectRatio="xMidYMid slice"');
     expect(prepared).toContain('width="100%"');
     expect(prepared).toContain('height="100%"');
+  });
+
+  it("wraps sanitized layered SVGs in a standalone document for a sandboxed iframe", () => {
+    const raw = `<svg width="400" height="100"><style>.cls-1{fill:red}</style><image href="https://storage.googleapis.com/b/l.png" /><script>alert(1)</script></svg>`;
+    const doc = buildSandboxedSvgDocument(raw);
+    expect(doc.startsWith("<!DOCTYPE html>")).toBe(true);
+    expect(doc).toContain(".cls-1{fill:red}");
+    expect(doc).toContain('href="https://storage.googleapis.com/b/l.png"');
+    expect(doc).toContain('preserveAspectRatio="xMidYMid meet"');
+    expect(doc).not.toMatch(/<script/i);
+    expect(buildSandboxedSvgDocument("")).toBe("");
   });
 });

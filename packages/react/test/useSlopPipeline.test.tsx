@@ -492,7 +492,7 @@ describe("SlopAudio and SlopVector React components", () => {
     );
   });
 
-  it("supports panoramic ratios & NB3 options on SlopImage and renders layered SVGs inline on SlopVector", async () => {
+  it("supports panoramic ratios & NB3 options on SlopImage and renders layered SVGs in a sandboxed iframe on SlopVector", async () => {
     const layeredSvg = `<svg viewBox="0 0 1024 256">
       <image href="https://storage.googleapis.com/bucket/layer0.png" width="1024" height="256" />
       <text x="32" y="128">LAYERED</text>
@@ -555,15 +555,15 @@ describe("SlopAudio and SlopVector React components", () => {
       '[data-slop-layered-svg="true"]',
     );
     expect(inlineWrapper).not.toBeNull();
-    const inlineSvg = inlineWrapper?.querySelector("svg");
-    expect(inlineSvg?.getAttribute("preserveAspectRatio")).toBe(
-      "xMidYMid slice",
-    );
-    expect(inlineWrapper?.innerHTML).toContain(
-      "https://storage.googleapis.com/bucket/layer0.png",
-    );
-    expect(inlineWrapper?.innerHTML).toContain("LAYERED");
-    expect(inlineWrapper?.innerHTML).not.toContain("<script");
+    // Rendered in a sandboxed iframe so its styles and ids can't leak into the page
+    expect(inlineWrapper?.querySelector("svg")).toBeNull();
+    const frame = inlineWrapper?.querySelector("iframe");
+    expect(frame?.getAttribute("sandbox")).toBe("");
+    const srcdoc = frame?.getAttribute("srcdoc") ?? "";
+    expect(srcdoc).toContain('preserveAspectRatio="xMidYMid slice"');
+    expect(srcdoc).toContain("https://storage.googleapis.com/bucket/layer0.png");
+    expect(srcdoc).toContain("LAYERED");
+    expect(srcdoc).not.toContain("<script");
     expect(onVectorLoad).toHaveBeenCalledTimes(1);
   });
 });

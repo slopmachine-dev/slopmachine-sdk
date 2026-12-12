@@ -69,5 +69,6 @@ export {
   hasExternalSvgResources,
   sanitizeSvgMarkup,
   prepareInlineSvgMarkup,
+  buildSandboxedSvgDocument,
   SlopMachineError,
 } from "@slopmachine/core";

@@ -1390,34 +1390,6 @@ export interface SlopTextOptions {
    * A map is ignored with a console warning for buckets.
    */
   attachments?: string[] | Record<string, string[]>;
-  /**
-   * Output image resolution tier (`"512" | "1K" | "2K" | "4K" | "8K"`, buckets only).
-   */
-  imageSize?: ImageSize;
-  /**
-   * Background transparency mode (`"auto" | "transparent" | "opaque"`, buckets only).
-   */
-  background?: ImageBackgroundMode;
-  /**
-   * Model reasoning budget (`"minimal" | "medium" | "high"`, buckets only).
-   */
-  thinkingLevel?: ImageThinkingLevel;
-  /**
-   * Enable Google Image Search grounding (buckets only).
-   */
-  googleSearch?: boolean;
-  /**
-   * Exact `#RRGGBB` hex color directives (buckets only).
-   */
-  colors?: ImageColorDirective[];
-  /**
-   * Named font directives (buckets only).
-   */
-  fonts?: ImageFontDirective[];
-  /**
-   * Structured brand kit style directive (buckets only).
-   */
-  brandKit?: ImageBrandKitDirective;
 }
 
 /**
@@ -1569,34 +1541,6 @@ export interface SlopAudioOptions {
    * A map is ignored with a console warning for buckets.
    */
   attachments?: string[] | Record<string, string[]>;
-  /**
-   * Output image resolution tier (`"512" | "1K" | "2K" | "4K" | "8K"`, buckets only).
-   */
-  imageSize?: ImageSize;
-  /**
-   * Background transparency mode (`"auto" | "transparent" | "opaque"`, buckets only).
-   */
-  background?: ImageBackgroundMode;
-  /**
-   * Model reasoning budget (`"minimal" | "medium" | "high"`, buckets only).
-   */
-  thinkingLevel?: ImageThinkingLevel;
-  /**
-   * Enable Google Image Search grounding (buckets only).
-   */
-  googleSearch?: boolean;
-  /**
-   * Exact `#RRGGBB` hex color directives (buckets only).
-   */
-  colors?: ImageColorDirective[];
-  /**
-   * Named font directives (buckets only).
-   */
-  fonts?: ImageFontDirective[];
-  /**
-   * Structured brand kit style directive (buckets only).
-   */
-  brandKit?: ImageBrandKitDirective;
 }
 
 /**
@@ -1739,34 +1683,6 @@ export interface SlopVectorOptions {
    * A map is ignored with a console warning for buckets.
    */
   attachments?: string[] | Record<string, string[]>;
-  /**
-   * Output image resolution tier (`"512" | "1K" | "2K" | "4K" | "8K"`, buckets only).
-   */
-  imageSize?: ImageSize;
-  /**
-   * Background transparency mode (`"auto" | "transparent" | "opaque"`, buckets only).
-   */
-  background?: ImageBackgroundMode;
-  /**
-   * Model reasoning budget (`"minimal" | "medium" | "high"`, buckets only).
-   */
-  thinkingLevel?: ImageThinkingLevel;
-  /**
-   * Enable Google Image Search grounding (buckets only).
-   */
-  googleSearch?: boolean;
-  /**
-   * Exact `#RRGGBB` hex color directives (buckets only).
-   */
-  colors?: ImageColorDirective[];
-  /**
-   * Named font directives (buckets only).
-   */
-  fonts?: ImageFontDirective[];
-  /**
-   * Structured brand kit style directive (buckets only).
-   */
-  brandKit?: ImageBrandKitDirective;
 }
 
 /**
@@ -2049,6 +1965,30 @@ export function prepareInlineSvgMarkup(
     }
     return `<svg${attrs}>`;
   });
+}
+
+/**
+ * Wraps sanitized layered SVG markup (see `prepareInlineSvgMarkup`) in a standalone HTML
+ * document for a sandboxed `<iframe srcdoc>`.
+ *
+ * Rendering the SVG in its own document keeps its `<style>` rules, `@import` fonts and
+ * element `id`s (used by `url(#...)` clip paths, gradients and filters) from leaking into the
+ * host page or colliding with other SVGs on it, while still letting external
+ * `<image href="https://...">` layers load. Use it with an empty `sandbox` attribute so
+ * scripts stay disabled. Returns `""` when the markup is empty or cannot be sanitized.
+ */
+export function buildSandboxedSvgDocument(
+  rawSvg: string,
+  options?: { objectFit?: string },
+): string {
+  const markup = prepareInlineSvgMarkup(rawSvg, options);
+  if (!markup) return "";
+  return (
+    '<!DOCTYPE html><html><head><meta charset="utf-8">' +
+    "<style>html,body{margin:0;padding:0;width:100%;height:100%;" +
+    "overflow:hidden;background:transparent}</style></head>" +
+    `<body>${markup}</body></html>`
+  );
 }
 
 /**

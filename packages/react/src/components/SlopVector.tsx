@@ -5,8 +5,8 @@ import { twMerge } from "tailwind-merge";
 import {
   buildVectorUrl,
   createRenderUrlMonitor,
+  buildSandboxedSvgDocument,
   hasExternalSvgResources,
-  prepareInlineSvgMarkup,
   resolveAspectRatioDimensions,
   resolveCssAspectRatio,
   sanitizeSvgMarkup,
@@ -252,12 +252,12 @@ export const SlopVector: React.FC<SlopVectorProps> = ({
     return () => controller.abort();
   }, [src]);
 
-  const inlineSvgMarkup = useMemo(
+  const layeredSvgDocument = useMemo(
     () =>
       rawLayeredSvg
-        ? prepareInlineSvgMarkup(rawLayeredSvg, {
+        ? buildSandboxedSvgDocument(rawLayeredSvg, {
             objectFit: typeof objectFit === "string" ? objectFit : undefined,
-          })
+          }) || null
         : null,
     [rawLayeredSvg, objectFit],
   );
@@ -426,7 +426,7 @@ export const SlopVector: React.FC<SlopVectorProps> = ({
           )}
 
           {/* Vector */}
-          {inlineSvgMarkup ? (
+          {layeredSvgDocument ? (
             <div
               key={src}
               data-slop-layered-svg="true"
@@ -444,8 +444,25 @@ export const SlopVector: React.FC<SlopVectorProps> = ({
                 transition: "opacity 500ms",
                 opacity: isLoading || error ? 0 : 1,
               }}
-              dangerouslySetInnerHTML={{ __html: inlineSvgMarkup }}
-            />
+            >
+              {/* A sandboxed document keeps the SVG's styles and ids out of the host page */}
+              <iframe
+                sandbox=""
+                srcDoc={layeredSvgDocument}
+                title={alt || "Vector graphic"}
+                aria-hidden={true}
+                tabIndex={-1}
+                style={{
+                  display: "block",
+                  width: "100%",
+                  height: "100%",
+                  border: 0,
+                  pointerEvents: "none",
+                  colorScheme: "normal",
+                  background: "transparent",
+                }}
+              />
+            </div>
           ) : (
             <img
               key={src}

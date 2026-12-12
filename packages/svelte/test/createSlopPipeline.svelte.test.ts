@@ -277,7 +277,7 @@ describe("createSlopPipeline", () => {
     expect(signals[1].aborted).toBe(true);
   });
 
-  it("supports panoramic ratios, NB3 options on SlopImage, and inline layered SVGs on SlopVector", async () => {
+  it("supports panoramic ratios, NB3 options on SlopImage, and sandboxed layered SVGs on SlopVector", async () => {
     const layeredSvg = `<svg viewBox="0 0 2048 512">
       <image href="https://storage.googleapis.com/bucket/clean-plate.png" width="2048" height="512" />
       <text x="20" y="100">SVELTE LAYERED</text>
@@ -334,11 +334,15 @@ describe("createSlopPipeline", () => {
       '[data-slop-layered-svg="true"]',
     );
     expect(inlineWrapper).not.toBeNull();
-    expect(inlineWrapper?.innerHTML).toContain(
+    expect(inlineWrapper?.querySelector("svg")).toBeNull();
+    const frame = inlineWrapper?.querySelector("iframe");
+    expect(frame?.getAttribute("sandbox")).toBe("");
+    const srcdoc = frame?.getAttribute("srcdoc") ?? "";
+    expect(srcdoc).toContain(
       "https://storage.googleapis.com/bucket/clean-plate.png",
     );
-    expect(inlineWrapper?.innerHTML).toContain("SVELTE LAYERED");
-    expect(inlineWrapper?.innerHTML).not.toContain("<script");
+    expect(srcdoc).toContain("SVELTE LAYERED");
+    expect(srcdoc).not.toContain("<script");
 
     unmount(imgComp);
     unmount(vecComp);

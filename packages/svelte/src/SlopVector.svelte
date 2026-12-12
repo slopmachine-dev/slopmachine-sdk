@@ -21,8 +21,8 @@
   import {
     buildVectorUrl,
     createRenderUrlMonitor,
+    buildSandboxedSvgDocument,
     hasExternalSvgResources,
-    prepareInlineSvgMarkup,
     resolveAspectRatioDimensions,
     resolveCssAspectRatio,
     sanitizeSvgMarkup,
@@ -116,8 +116,10 @@
   let intrinsicDimensions = $derived(
     resolveAspectRatioDimensions(aspectRatio, "1:1"),
   );
-  let inlineSvgMarkup = $derived(
-    rawLayeredSvg ? prepareInlineSvgMarkup(rawLayeredSvg, { objectFit }) : null,
+  let layeredSvgDocument = $derived(
+    rawLayeredSvg
+      ? buildSandboxedSvgDocument(rawLayeredSvg, { objectFit }) || null
+      : null,
   );
 
   let computedSrc = $derived(
@@ -272,7 +274,7 @@
       <ErrorOverlay {error} {errorFallback} label="Failed to load vector" />
     {/if}
 
-    {#if inlineSvgMarkup}
+    {#if layeredSvgDocument}
       <div
         data-slop-layered-svg="true"
         class="slop-vector {vectorClass} {isLoading || error ? '' : 'loaded'}"
@@ -281,8 +283,15 @@
         aria-label={alt || undefined}
         aria-hidden={error || !alt ? true : restProps["aria-hidden"]}
       >
-        <!-- eslint-disable-next-line svelte/no-at-html-tags -->
-        {@html inlineSvgMarkup}
+        <!-- A sandboxed document keeps the SVG's styles and ids out of the host page -->
+        <iframe
+          class="slop-layered-svg-frame"
+          sandbox=""
+          srcdoc={layeredSvgDocument}
+          title={alt || "Vector graphic"}
+          aria-hidden="true"
+          tabindex="-1"
+        ></iframe>
       </div>
     {:else}
       <img
@@ -379,6 +388,18 @@
 
   .slop-vector.loaded {
     opacity: 1;
+  }
+
+  /* color-scheme: normal stops browsers painting an opaque backdrop behind the
+     frame when the host page uses a dark color scheme */
+  .slop-layered-svg-frame {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    pointer-events: none;
+    color-scheme: normal;
+    background: transparent;
   }
 
   @keyframes slop-shimmer {
