@@ -204,6 +204,64 @@ internal func serializeAttachments(_ attachments: [String]) -> String? {
     return "[\(attachments.map(encodeJSONStringLiteral).joined(separator: ","))]"
 }
 
+private func serializeColorDirective(_ color: ImageColorDirective) -> String {
+    var parts: [String] = ["\"hex\":\(encodeJSONStringLiteral(color.hex))"]
+    if let role = color.role {
+        parts.append("\"role\":\(encodeJSONStringLiteral(role))")
+    }
+    if let name = color.name {
+        parts.append("\"name\":\(encodeJSONStringLiteral(name))")
+    }
+    return "{\(parts.joined(separator: ","))}"
+}
+
+internal func serializeColorDirectives(_ colors: [ImageColorDirective]) -> String? {
+    guard !colors.isEmpty else { return nil }
+    return "[\(colors.map(serializeColorDirective).joined(separator: ","))]"
+}
+
+private func serializeFontDirective(_ font: ImageFontDirective) -> String {
+    var parts: [String] = ["\"family\":\(encodeJSONStringLiteral(font.family))"]
+    if let weight = font.weight {
+        switch weight {
+        case .int(let intVal):
+            parts.append("\"weight\":\(intVal)")
+        case .string(let strVal):
+            parts.append("\"weight\":\(encodeJSONStringLiteral(strVal))")
+        }
+    }
+    if let style = font.style {
+        parts.append("\"style\":\(encodeJSONStringLiteral(style.rawValue))")
+    }
+    if let role = font.role {
+        parts.append("\"role\":\(encodeJSONStringLiteral(role))")
+    }
+    return "{\(parts.joined(separator: ","))}"
+}
+
+internal func serializeFontDirectives(_ fonts: [ImageFontDirective]) -> String? {
+    guard !fonts.isEmpty else { return nil }
+    return "[\(fonts.map(serializeFontDirective).joined(separator: ","))]"
+}
+
+internal func serializeBrandKit(_ brandKit: ImageBrandKitDirective) -> String? {
+    var parts: [String] = []
+    if let name = brandKit.name {
+        parts.append("\"name\":\(encodeJSONStringLiteral(name))")
+    }
+    if let colors = brandKit.colors {
+        parts.append("\"colors\":[\(colors.map(serializeColorDirective).joined(separator: ","))]")
+    }
+    if let fonts = brandKit.fonts {
+        parts.append("\"fonts\":[\(fonts.map(serializeFontDirective).joined(separator: ","))]")
+    }
+    if let rules = brandKit.rules {
+        parts.append("\"rules\":[\(rules.map(encodeJSONStringLiteral).joined(separator: ","))]")
+    }
+    guard !parts.isEmpty else { return nil }
+    return "{\(parts.joined(separator: ","))}"
+}
+
 internal enum SlopQueryValue {
     case string(String?)
     case int(Int?)
@@ -314,6 +372,13 @@ public func buildImageUrlString(_ options: SlopImageOptions) -> String {
         tracker.warnOnceIfNeeded(key: "version", isSet: options.version != nil && options.version != 0)
         tracker.warnOnceIfNeeded(key: "original", isSet: options.original == true)
         tracker.warnOnceIfNeeded(key: "attachments", isSet: !(options.attachments?.isEmpty ?? true))
+        tracker.warnOnceIfNeeded(key: "imageSize", isSet: options.imageSize != nil)
+        tracker.warnOnceIfNeeded(key: "background", isSet: options.background != nil)
+        tracker.warnOnceIfNeeded(key: "thinkingLevel", isSet: options.thinkingLevel != nil)
+        tracker.warnOnceIfNeeded(key: "googleSearch", isSet: options.googleSearch == true)
+        tracker.warnOnceIfNeeded(key: "colors", isSet: !(options.colors?.isEmpty ?? true))
+        tracker.warnOnceIfNeeded(key: "fonts", isSet: !(options.fonts?.isEmpty ?? true))
+        tracker.warnOnceIfNeeded(key: "brandKit", isSet: options.brandKit.map { !$0.isEmpty } ?? false)
 
         let query = buildPipelineComponentQuery(
             pipelineId: pipelineId,
@@ -343,6 +408,13 @@ public func buildImageUrlString(_ options: SlopImageOptions) -> String {
             ("variables", .rawJSON(options.variables.flatMap(serializeVariables))),
             ("metadata", .rawJSON(options.metadata.flatMap(serializeMetadata))),
             ("attachments", .rawJSON(options.attachments.flatMap(serializeAttachments))),
+            ("imageSize", .string(options.imageSize?.rawValue)),
+            ("background", .string(options.background?.rawValue)),
+            ("thinkingLevel", .string(options.thinkingLevel?.rawValue)),
+            ("googleSearch", .bool(options.googleSearch)),
+            ("colors", .rawJSON(options.colors.flatMap(serializeColorDirectives))),
+            ("fonts", .rawJSON(options.fonts.flatMap(serializeFontDirectives))),
+            ("brandKit", .rawJSON(options.brandKit.flatMap(serializeBrandKit))),
         ])
     }
 

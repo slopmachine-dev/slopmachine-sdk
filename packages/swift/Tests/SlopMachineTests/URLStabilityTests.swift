@@ -448,7 +448,16 @@ struct URLStabilityTests {
 
     @Test("AspectRatio CGFloat helpers and markdown rendering")
     func aspectRatioAndMarkdownHelpers() {
+        #expect(ImageAspectRatio.allCases.count == 14)
         #expect(ImageAspectRatio.square.cgFloatRatio == 1.0)
+        #expect(ImageAspectRatio.portrait1x4.cgFloatRatio == CGFloat(1.0 / 4.0))
+        #expect(ImageAspectRatio.r1x4 == .portrait1x4)
+        #expect(ImageAspectRatio.portrait1x8.cgFloatRatio == CGFloat(1.0 / 8.0))
+        #expect(ImageAspectRatio.r1x8 == .portrait1x8)
+        #expect(ImageAspectRatio.panoramic4x1.cgFloatRatio == CGFloat(4.0))
+        #expect(ImageAspectRatio.r4x1 == .panoramic4x1)
+        #expect(ImageAspectRatio.panoramic8x1.cgFloatRatio == CGFloat(8.0))
+        #expect(ImageAspectRatio.r8x1 == .panoramic8x1)
         #expect(ImageAspectRatio.landscape16x9.cgFloatRatio == CGFloat(16.0 / 9.0))
         #expect(ImageAspectRatio.portrait9x16.cgFloatRatio == CGFloat(9.0 / 16.0))
         #expect(ImageAspectRatio.ultrawide21x9.cgFloatRatio == CGFloat(21.0 / 9.0))
@@ -560,5 +569,103 @@ struct URLStabilityTests {
             buildVectorUrl(SlopVectorOptions(pipelineId: "p1", prompt: "go")).absoluteString
                 == "\(api)/renderPipeline?pipelineId=p1&redirect=true&prompt=go"
         )
+    }
+
+    @Test("buildImageUrl supports panoramic ratios and NB3 options matching @slopmachine/core byte-for-byte")
+    func buildImageUrlNB3Parity() {
+        let url = buildImageUrlString(
+            SlopImageOptions(
+                bucketId: "b1",
+                aspectRatio: .panoramic8x1,
+                imageSize: .px512,
+                background: .transparent,
+                thinkingLevel: .high,
+                googleSearch: true,
+                colors: [
+                    ImageColorDirective(hex: "#FF5500", role: "accent", name: "Blaze"),
+                ],
+                fonts: [
+                    ImageFontDirective(
+                        family: "Rubik Wet Paint",
+                        weight: 700,
+                        style: .normal,
+                        role: "headline"
+                    ),
+                ],
+                brandKit: ImageBrandKitDirective(
+                    name: "Slop",
+                    colors: [ImageColorDirective(hex: "#111111", role: "background")],
+                    fonts: [ImageFontDirective(family: "Inter", weight: "bold", role: "body")],
+                    rules: ["high contrast"]
+                )
+            )
+        )
+        #expect(
+            url
+                == "\(api)/renderImage?bucketId=b1&aspectRatio=8%3A1&imageSize=512&background=transparent&thinkingLevel=high&googleSearch=true&colors=%5B%7B%22hex%22%3A%22%23FF5500%22%2C%22role%22%3A%22accent%22%2C%22name%22%3A%22Blaze%22%7D%5D&fonts=%5B%7B%22family%22%3A%22Rubik+Wet+Paint%22%2C%22weight%22%3A700%2C%22style%22%3A%22normal%22%2C%22role%22%3A%22headline%22%7D%5D&brandKit=%7B%22name%22%3A%22Slop%22%2C%22colors%22%3A%5B%7B%22hex%22%3A%22%23111111%22%2C%22role%22%3A%22background%22%7D%5D%2C%22fonts%22%3A%5B%7B%22family%22%3A%22Inter%22%2C%22weight%22%3A%22bold%22%2C%22role%22%3A%22body%22%7D%5D%2C%22rules%22%3A%5B%22high+contrast%22%5D%7D"
+        )
+    }
+
+    @Test("PipelineResult decodes NB3 image_layer_decomposition multi-output fields")
+    func pipelineLayerDecompositionDecoding() throws {
+        let json = """
+        {
+          "id": "res_decomp_1",
+          "pipelineId": "pipe_1",
+          "siloId": "silo_1",
+          "status": "completed",
+          "resultType": "image",
+          "url": "https://cdn/bg.png",
+          "stepResults": [
+            {
+              "stepId": "step_decomp",
+              "outputKey": "decomp",
+              "type": "image_layer_decomposition",
+              "outputUrl": "https://cdn/bg.png",
+              "backgroundUrl": "https://cdn/bg.png",
+              "layerUrls": ["https://cdn/l1.png", "https://cdn/l2.png"],
+              "layers": [
+                { "index": 0, "url": "https://cdn/bg.png", "isBackground": true, "width": 1024, "height": 256 },
+                { "index": 1, "url": "https://cdn/l1.png", "isBackground": false, "boundingBox": [10, 20, 300, 400] }
+              ]
+            }
+          ]
+        }
+        """
+        let decoded = try JSONDecoder().decode(PipelineResult.self, from: Data(json.utf8))
+        #expect(decoded.steps["decomp"]?.backgroundUrl == "https://cdn/bg.png")
+        #expect(decoded.steps["decomp"]?.layerUrls == ["https://cdn/l1.png", "https://cdn/l2.png"])
+        #expect(decoded.steps["step_decomp"]?.layers?.count == 2)
+        #expect(PipelineStepType.allCases.contains(.imageLayerDecomposition))
+        #expect(PipelineStepType.allCases.contains(.layeredSvg))
+        #expect(PipelineStepType.allCases.contains(.imageUpscale))
+        #expect(PipelineStepType.allCases.contains(.depthMap))
+        #expect(PipelineStepType.allCases.contains(.normalMap))
+    }
+
+    @Test("SlopVector inlines sanitized layered SVGs with external Cloud Storage images")
+    func slopVectorSandboxedLayeredSvgHtml() {
+        let layeredSvg = """
+        <svg width="2048" height="512">
+          <image href="https://storage.googleapis.com/slopmachine/clean-plate.png" x="0" y="0" width="2048" height="512" onload="alert(1)" />
+          <text x="40" y="200">HELLO</text>
+          <set attributeName="href" to="javascript:alert(2)" />
+          <script>alert(3)</script>
+          <foreignObject><div/></foreignObject>
+          <a href="javascript:alert(4)"><rect width="10" height="10"/></a>
+        </svg>
+        """
+        let fitHtml = buildSandboxedVectorHtml(data: Data(layeredSvg.utf8), contentMode: .fit)
+        #expect(fitHtml.contains("https://storage.googleapis.com/slopmachine/clean-plate.png"))
+        #expect(fitHtml.contains("HELLO"))
+        #expect(fitHtml.contains("viewBox=\"0 0 2048 512\""))
+        #expect(fitHtml.contains("preserveAspectRatio=\"xMidYMid meet\""))
+        #expect(!fitHtml.contains("<script"))
+        #expect(!fitHtml.contains("foreignObject"))
+        #expect(!fitHtml.contains("onload="))
+        #expect(!fitHtml.contains("javascript:"))
+
+        let fillHtml = buildSandboxedVectorHtml(data: Data(layeredSvg.utf8), contentMode: .fill)
+        #expect(fillHtml.contains("preserveAspectRatio=\"xMidYMid slice\""))
     }
 }

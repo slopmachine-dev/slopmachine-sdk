@@ -21,7 +21,11 @@
   import {
     buildVectorUrl,
     createRenderUrlMonitor,
+    buildSandboxedSvgDocument,
+    hasExternalSvgResources,
+    resolveAspectRatioDimensions,
     resolveCssAspectRatio,
+    sanitizeSvgMarkup,
     type AspectRatio,
     type ImageAspectRatio,
     type SlopMachineError,
@@ -105,8 +109,18 @@
 
   let isLoading = $state(true);
   let error = $state<SlopMachineError | null>(null);
+  let rawLayeredSvg = $state<string | null>(null);
+  let loadedSrc = $state<string | null>(null);
 
   let cssAspectRatio = $derived(resolveCssAspectRatio(aspectRatio, "1:1"));
+  let intrinsicDimensions = $derived(
+    resolveAspectRatioDimensions(aspectRatio, "1:1"),
+  );
+  let layeredSvgDocument = $derived(
+    rawLayeredSvg
+      ? buildSandboxedSvgDocument(rawLayeredSvg, { objectFit }) || null
+      : null,
+  );
 
   let computedSrc = $derived(
     buildVectorUrl({
@@ -146,6 +160,8 @@
     if (src !== prevSrc) {
       isLoading = true;
       error = null;
+      rawLayeredSvg = null;
+      loadedSrc = null;
       prevSrc = src;
     }
   });
@@ -164,9 +180,52 @@
     return () => monitor.stop();
   });
 
+  // Browsers block external <image href="https://..."> Cloud Storage raster layers
+  // inside <img>-loaded SVGs; detect layered SVGs and render them inline & sanitized.
+  $effect(() => {
+    const currentSrc = src;
+    if (!currentSrc || typeof window === "undefined") return;
+    const controller = new AbortController();
+    fetch(currentSrc, { signal: controller.signal })
+      .then(async (res) => {
+        if (!res.ok) return;
+        const contentType = (
+          res.headers.get("content-type") || ""
+        ).toLowerCase();
+        if (
+          contentType &&
+          !contentType.includes("svg") &&
+          !contentType.includes("xml") &&
+          !contentType.includes("text/")
+        ) {
+          return;
+        }
+        const text = await res.text();
+        if (controller.signal.aborted || !hasExternalSvgResources(text)) {
+          return;
+        }
+        if (!sanitizeSvgMarkup(text)) return;
+        untrack(() => {
+          rawLayeredSvg = text;
+          isLoading = false;
+          if (loadedSrc !== currentSrc) {
+            loadedSrc = currentSrc;
+            onload?.(new Event("load"));
+          }
+        });
+      })
+      .catch(() => {
+        // Ignore CORS/network/abort errors here; <img> and createRenderUrlMonitor handle them.
+      });
+    return () => controller.abort();
+  });
+
   function handleLoad(e: Event) {
     isLoading = false;
-    onload?.(e);
+    if (loadedSrc !== src) {
+      loadedSrc = src;
+      onload?.(e);
+    }
   }
 
   function handleError(e: Event) {
@@ -215,16 +274,39 @@
       <ErrorOverlay {error} {errorFallback} label="Failed to load vector" />
     {/if}
 
-    <img
-      src={src || undefined}
-      {alt}
-      style="object-fit: {objectFit};"
-      class="slop-vector {vectorClass} {isLoading || error ? '' : 'loaded'}"
-      {...restProps}
-      aria-hidden={error ? true : restProps["aria-hidden"]}
-      onload={handleLoad}
-      onerror={handleError}
-    />
+    {#if layeredSvgDocument}
+      <div
+        data-slop-layered-svg="true"
+        class="slop-vector {vectorClass} {isLoading || error ? '' : 'loaded'}"
+        {...restProps}
+        role={alt ? "img" : undefined}
+        aria-label={alt || undefined}
+        aria-hidden={error || !alt ? true : restProps["aria-hidden"]}
+      >
+        <!-- A sandboxed document keeps the SVG's styles and ids out of the host page -->
+        <iframe
+          class="slop-layered-svg-frame"
+          sandbox=""
+          srcdoc={layeredSvgDocument}
+          title={alt || "Vector graphic"}
+          aria-hidden="true"
+          tabindex="-1"
+        ></iframe>
+      </div>
+    {:else}
+      <img
+        src={src || undefined}
+        {alt}
+        style="object-fit: {objectFit};"
+        class="slop-vector {vectorClass} {isLoading || error ? '' : 'loaded'}"
+        {...restProps}
+        width={restProps.width ?? intrinsicDimensions.width}
+        height={restProps.height ?? intrinsicDimensions.height}
+        aria-hidden={error ? true : restProps["aria-hidden"]}
+        onload={handleLoad}
+        onerror={handleError}
+      />
+    {/if}
   </div>
 </div>
 
@@ -234,6 +316,8 @@
     overflow: hidden;
     width: 100%;
     height: 100%;
+    min-width: 0;
+    min-height: 0;
   }
 
   .loading-overlay,
@@ -304,6 +388,18 @@
 
   .slop-vector.loaded {
     opacity: 1;
+  }
+
+  /* color-scheme: normal stops browsers painting an opaque backdrop behind the
+     frame when the host page uses a dark color scheme */
+  .slop-layered-svg-frame {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    pointer-events: none;
+    color-scheme: normal;
+    background: transparent;
   }
 
   @keyframes slop-shimmer {

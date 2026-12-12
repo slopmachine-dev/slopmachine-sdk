@@ -440,10 +440,28 @@ describe("mapStepResults", () => {
         type: "image_generation",
         outputUrl: "https://cdn/poster.webp",
       },
+      {
+        stepId: "s3",
+        outputKey: "decomp",
+        type: "image_layer_decomposition",
+        outputUrl: "https://cdn/bg.png",
+        backgroundUrl: "https://cdn/bg.png",
+        layerUrls: ["https://cdn/layer1.png", "https://cdn/layer2.png"],
+        layers: [
+          { index: 0, url: "https://cdn/bg.png", isBackground: true },
+          { index: 1, url: "https://cdn/layer1.png", isBackground: false },
+          { index: 2, url: "https://cdn/layer2.png", isBackground: false },
+        ],
+      },
     ]);
     expect(steps.s1?.outputData).toEqual({ title: "Hi" });
     expect(steps.brief?.outputData).toEqual({ title: "Hi" });
     expect(steps.s2?.outputUrl).toBe("https://cdn/poster.webp");
+    expect(steps.decomp?.backgroundUrl).toBe("https://cdn/bg.png");
+    expect(steps.decomp?.layerUrls).toEqual([
+      "https://cdn/layer1.png",
+      "https://cdn/layer2.png",
+    ]);
   });
 
   it("returns an empty object for null or undefined input", () => {

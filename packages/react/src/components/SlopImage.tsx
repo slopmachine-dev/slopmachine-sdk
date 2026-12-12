@@ -5,6 +5,7 @@ import { twMerge } from "tailwind-merge";
 import {
   buildImageUrl,
   createRenderUrlMonitor,
+  resolveAspectRatioDimensions,
   resolveCssAspectRatio,
   type AspectRatio,
   type SlopMachineError,
@@ -26,6 +27,7 @@ export interface SlopImageProps
     Omit<SlopImageOptions, "aspectRatio"> {
   /**
    * The aspect ratio of the generated image (or a `Record<stepId, AspectRatio>` map for pipelines).
+   * Supports all 14 Nano Banana 3 ratios including panoramic (`"1:4"`, `"4:1"`, `"1:8"`, `"8:1"`).
    * Defaults to "1:1". With `pipelineId`, that default only sizes the layout box
    * and is not sent to the API. A step map sizes the box by its last value
    * (see `resolveCssAspectRatio`) and is ignored, with a warning, for buckets.
@@ -108,6 +110,13 @@ export const SlopImage: React.FC<SlopImageProps> = ({
   baseUrl,
   original,
   attachments,
+  imageSize,
+  background,
+  thinkingLevel,
+  googleSearch,
+  colors,
+  fonts,
+  brandKit,
   loader,
   errorFallback,
   onGenerationError,
@@ -123,6 +132,14 @@ export const SlopImage: React.FC<SlopImageProps> = ({
   const serializedVariables = JSON.stringify(variables);
   const serializedMetadata = JSON.stringify(metadata);
   const serializedAttachments = JSON.stringify(attachments);
+  const serializedColors = JSON.stringify(colors);
+  const serializedFonts = JSON.stringify(fonts);
+  const serializedBrandKit = JSON.stringify(brandKit);
+
+  const intrinsicDimensions = useMemo(
+    () => resolveAspectRatioDimensions(aspectRatio, "1:1"),
+    [serializedAspectRatio],
+  );
 
   // Construct API URL
   const rawSrc = useMemo(
@@ -142,6 +159,13 @@ export const SlopImage: React.FC<SlopImageProps> = ({
         baseUrl,
         original,
         attachments,
+        imageSize,
+        background,
+        thinkingLevel,
+        googleSearch,
+        colors,
+        fonts,
+        brandKit,
       }),
     [
       bucketId,
@@ -158,6 +182,13 @@ export const SlopImage: React.FC<SlopImageProps> = ({
       baseUrl,
       original,
       serializedAttachments,
+      imageSize,
+      background,
+      thinkingLevel,
+      googleSearch,
+      serializedColors,
+      serializedFonts,
+      serializedBrandKit,
     ],
   );
 
@@ -232,6 +263,8 @@ export const SlopImage: React.FC<SlopImageProps> = ({
             overflow: "hidden",
             width: "100%",
             height: "100%",
+            minWidth: 0,
+            minHeight: 0,
           }}
         >
           {/* Loading UI */}
@@ -370,6 +403,8 @@ export const SlopImage: React.FC<SlopImageProps> = ({
             src={src}
             alt={alt}
             {...props}
+            width={props.width ?? intrinsicDimensions.width}
+            height={props.height ?? intrinsicDimensions.height}
             onLoad={(e) => {
               setIsLoading(false);
               onLoad?.(e);

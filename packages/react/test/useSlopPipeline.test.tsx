@@ -491,4 +491,79 @@ describe("SlopAudio and SlopVector React components", () => {
       "Err: Voice unavailable",
     );
   });
+
+  it("supports panoramic ratios & NB3 options on SlopImage and renders layered SVGs in a sandboxed iframe on SlopVector", async () => {
+    const layeredSvg = `<svg viewBox="0 0 1024 256">
+      <image href="https://storage.googleapis.com/bucket/layer0.png" width="1024" height="256" />
+      <text x="32" y="128">LAYERED</text>
+      <script>alert(1)</script>
+    </svg>`;
+
+    mockFetch(async (url, init) => {
+      if (init?.method === "HEAD") return new Response(null, { status: 200 });
+      if (url.includes("bucketId=layered_vec")) {
+        return new Response(layeredSvg, {
+          status: 200,
+          headers: { "Content-Type": "image/svg+xml" },
+        });
+      }
+      return new Response(null, { status: 200 });
+    });
+
+    const onVectorLoad = vi.fn();
+
+    await act(async () => {
+      root.render(
+        <div>
+          <SlopImage
+            bucketId="nb3_banner"
+            aspectRatio="8:1"
+            imageSize="4K"
+            background="transparent"
+            thinkingLevel="high"
+            googleSearch={true}
+            colors={[{ hex: "#FF5500", role: "accent" }]}
+            fonts={[{ family: "Inter", weight: 700 }]}
+            brandKit={{ name: "Brand", rules: ["crisp lighting"] }}
+          />
+          <SlopVector
+            bucketId="layered_vec"
+            aspectRatio="4:1"
+            objectFit="cover"
+            onLoad={onVectorLoad}
+          />
+        </div>,
+      );
+      await new Promise((r) => setTimeout(r, 0));
+    });
+
+    const img = container.querySelector("img");
+    expect(img).not.toBeNull();
+    expect(img?.getAttribute("src")).toContain("aspectRatio=8%3A1");
+    expect(img?.getAttribute("src")).toContain("imageSize=4K");
+    expect(img?.getAttribute("src")).toContain("background=transparent");
+    expect(img?.getAttribute("src")).toContain("thinkingLevel=high");
+    expect(img?.getAttribute("src")).toContain("googleSearch=true");
+    expect(img?.getAttribute("width")).toBe("3072");
+    expect(img?.getAttribute("height")).toBe("384");
+    expect(img?.hasAttribute("imageSize")).toBe(false);
+    expect(img?.hasAttribute("colors")).toBe(false);
+    const imgWrapper = img?.closest(".slop-wrapper") as HTMLElement | null;
+    expect(imgWrapper?.style.aspectRatio).toBe("8 / 1");
+
+    const inlineWrapper = container.querySelector(
+      '[data-slop-layered-svg="true"]',
+    );
+    expect(inlineWrapper).not.toBeNull();
+    // Rendered in a sandboxed iframe so its styles and ids can't leak into the page
+    expect(inlineWrapper?.querySelector("svg")).toBeNull();
+    const frame = inlineWrapper?.querySelector("iframe");
+    expect(frame?.getAttribute("sandbox")).toBe("");
+    const srcdoc = frame?.getAttribute("srcdoc") ?? "";
+    expect(srcdoc).toContain('preserveAspectRatio="xMidYMid slice"');
+    expect(srcdoc).toContain("https://storage.googleapis.com/bucket/layer0.png");
+    expect(srcdoc).toContain("LAYERED");
+    expect(srcdoc).not.toContain("<script");
+    expect(onVectorLoad).toHaveBeenCalledTimes(1);
+  });
 });

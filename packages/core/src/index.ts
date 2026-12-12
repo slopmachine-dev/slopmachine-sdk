@@ -2,31 +2,362 @@ import DOMPurify from "dompurify";
 import { marked } from "marked";
 
 /**
+ * All 14 official Nano Banana 3 aspect ratios supported by the renderImage endpoint.
+ * Keep in sync with `AspectRatioSchema` in `@pixerate/schemas`.
+ */
+export const IMAGE_ASPECT_RATIOS = [
+  "1:1",
+  "1:4",
+  "1:8",
+  "2:3",
+  "3:2",
+  "3:4",
+  "4:1",
+  "4:3",
+  "4:5",
+  "5:4",
+  "8:1",
+  "9:16",
+  "16:9",
+  "21:9",
+] as const;
+
+/**
  * Aspect ratios supported by the renderImage endpoint.
  * Keep in sync with `AspectRatioSchema` in the backend's `@pixerate/schemas`.
  */
-export type ImageAspectRatio =
-  | "1:1"
-  | "2:3"
-  | "3:2"
-  | "3:4"
-  | "4:3"
-  | "4:5"
-  | "5:4"
-  | "9:16"
-  | "16:9"
-  | "21:9";
+export type ImageAspectRatio = (typeof IMAGE_ASPECT_RATIOS)[number];
+
+/**
+ * Aspect ratios supported by the renderVideo endpoint.
+ * Keep in sync with `VideoAspectRatioSchema` in `@pixerate/schemas`.
+ */
+export const VIDEO_ASPECT_RATIOS = ["9:16", "16:9"] as const;
 
 /**
  * Aspect ratios supported by the renderVideo endpoint.
  * Keep in sync with `VideoAspectRatioSchema` in the backend's `@pixerate/schemas`.
  */
-export type VideoAspectRatio = "9:16" | "16:9";
+export type VideoAspectRatio = (typeof VIDEO_ASPECT_RATIOS)[number];
 
 /**
  * Union of all supported media aspect ratios across image and video endpoints.
  */
 export type AspectRatio = ImageAspectRatio | VideoAspectRatio;
+
+/**
+ * Supported output image resolution tiers for Nano Banana 3 image steps and buckets.
+ */
+export const IMAGE_SIZES = ["512", "1K", "2K", "4K", "8K"] as const;
+
+/**
+ * Supported output image resolution tiers (`512` through `8K`).
+ */
+export type ImageSize = (typeof IMAGE_SIZES)[number];
+
+/**
+ * Supported target resolutions for `image_upscale` pipeline steps.
+ */
+export type ImageUpscaleTargetSize = "2K" | "4K" | "8K";
+
+/**
+ * Background transparency modes supported by Nano Banana 3 image generation.
+ */
+export type ImageBackgroundMode = "auto" | "transparent" | "opaque";
+
+/**
+ * Reasoning budget levels supported by Nano Banana 3 image models.
+ */
+export type ImageThinkingLevel = "minimal" | "medium" | "high";
+
+/**
+ * Font style directive for typography rendered inside generated images.
+ */
+export type ImageFontStyle = "normal" | "italic";
+
+/**
+ * Colormap presets for `depth_map` perception steps.
+ */
+export type DepthColormap =
+  | "grayscale"
+  | "inferno"
+  | "magma"
+  | "plasma"
+  | "viridis";
+
+/**
+ * Depth estimation mode for `depth_map` perception steps.
+ */
+export type DepthPerceptionMode = "relative" | "metric";
+
+/**
+ * Exact hex color directive for Nano Banana 3 image generation and editing.
+ */
+export interface ImageColorDirective {
+  /** Hex color value in `#RRGGBB` format. */
+  hex: string;
+  /** Optional semantic role (e.g. `"primary"`, `"background"`, `"accent"`). */
+  role?: string;
+  /** Optional human-readable color name. */
+  name?: string;
+}
+
+/**
+ * Named typography directive for Nano Banana 3 image generation and editing.
+ */
+export interface ImageFontDirective {
+  /** Exact typeface family name (e.g. `"Rubik Wet Paint"`, `"Inter"`). */
+  family: string;
+  /** Optional font weight (e.g. `700` or `"bold"`). */
+  weight?: string | number;
+  /** Optional font style (`"normal"` or `"italic"`). */
+  style?: ImageFontStyle;
+  /** Optional typography role (e.g. `"headline"`, `"body"`, `"badge"`). */
+  role?: string;
+}
+
+/**
+ * Structured brand kit style directive applied to image generation steps.
+ */
+export interface ImageBrandKitDirective {
+  /** Optional brand or campaign name. */
+  name?: string;
+  /** Brand palette color directives. */
+  colors?: ImageColorDirective[];
+  /** Brand typography directives. */
+  fonts?: ImageFontDirective[];
+  /** Additional art-direction rules (e.g. `"flat matte finish"`, `"high contrast"`). */
+  rules?: string[];
+}
+
+/**
+ * Normalized bounding box region for regional image transformations.
+ */
+export type BoundingBox =
+  | [ymin: number, xmin: number, ymax: number, xmax: number]
+  | { ymin: number; xmin: number; ymax: number; xmax: number }
+  | { x: number; y: number; width: number; height: number };
+
+/**
+ * Supported Slop Machine pipeline step type identifiers.
+ */
+export const PIPELINE_STEP_TYPES = [
+  "image_generation",
+  "image_transformation",
+  "background_removal",
+  "image_upscale",
+  "image_layer_decomposition",
+  "depth_map",
+  "normal_map",
+  "image_compositing",
+  "image_analysis",
+  "thumbnail_generation",
+  "vector",
+  "layered_svg",
+  "animation",
+  "flair_effect",
+  "video_generation",
+  "video_modification",
+  "video_upscale",
+  "video_compositing",
+  "video_transcoding",
+  "video_analysis",
+  "speech_generation",
+  "music_generation",
+  "audio_transcription",
+  "audio_processing",
+  "text_generation",
+  "text_modification",
+  "json_generation",
+  "code_generation",
+  "document_generation",
+  "instagram_publish",
+] as const;
+
+/**
+ * Union of all supported Slop Machine pipeline step types.
+ */
+export type PipelineStepType = (typeof PIPELINE_STEP_TYPES)[number];
+
+/**
+ * Shared Nano Banana 3 styling and generation directives for image pipeline steps.
+ */
+export interface ImageStepStyleOptions {
+  /** Output resolution tier (`"512" | "1K" | "2K" | "4K" | "8K"`). */
+  imageSize?: ImageSize;
+  /** Background mode (`"auto" | "transparent" | "opaque"`). */
+  background?: ImageBackgroundMode;
+  /** Model reasoning budget (`"minimal" | "medium" | "high"`). */
+  thinkingLevel?: ImageThinkingLevel;
+  /** Exact `#RRGGBB` color directives. */
+  colors?: ImageColorDirective[];
+  /** Named typography directives. */
+  fonts?: ImageFontDirective[];
+  /** Brand kit colors, fonts, and rules. */
+  brandKit?: ImageBrandKitDirective;
+  /** Enable Google Image Search grounding for real-world visual accuracy. */
+  googleSearch?: boolean;
+}
+
+/**
+ * Configuration options for `image_generation` pipeline steps.
+ */
+export interface ImageGenerationStepConfig extends ImageStepStyleOptions {
+  /** Generation prompt supporting `{variable}` placeholders and `{{template}}` fragments. */
+  prompt?: string;
+  /** Elements or artifacts to avoid. */
+  negativePrompt?: string;
+  /** Quality preset (`"fast"` or `"high"`). */
+  quality?: "fast" | "high";
+  /** Output aspect ratio across all 14 official NB3 ratios. */
+  aspectRatio?: ImageAspectRatio;
+}
+
+/**
+ * Configuration options for `image_transformation` pipeline steps.
+ */
+export interface ImageTransformationStepConfig extends ImageStepStyleOptions {
+  /** Editing or inpainting instruction prompt. */
+  prompt?: string;
+  /** Short description of requested changes. */
+  changes?: string;
+  /** Optional mask image URL or upstream step output reference for pixel-locked regional editing. */
+  mask?: string;
+  /** Optional foreground subject description to constrain transformation or isolation. */
+  subject?: string;
+  /** Optional bounding box for localized edits. */
+  boundingBox?: BoundingBox;
+  /** Output aspect ratio, or `"auto"` to preserve source image proportions. */
+  aspectRatio?: ImageAspectRatio | "auto";
+}
+
+/**
+ * Configuration options for `background_removal` pipeline steps.
+ */
+export interface BackgroundRemovalStepConfig {
+  /** Optional extra isolation instructions. */
+  prompt?: string;
+  /** Explicit subject description to isolate (e.g. `"the red sneaker"`). */
+  subject?: string;
+  /** Optional mask image URL or upstream step output reference. */
+  mask?: string;
+  /** When true, generates a matte and leaves original source RGB pixels untouched. */
+  preserveOriginalRgb?: boolean;
+  /** Alpha clamp floor (`0..254`). */
+  blackPoint?: number;
+  /** Alpha clamp ceiling (`1..255`). */
+  whitePoint?: number;
+}
+
+/**
+ * Configuration options for `image_upscale` pipeline steps.
+ */
+export interface ImageUpscaleStepConfig {
+  /** Target upscale tier (`"2K"`, `"4K"`, or `"8K"`). */
+  targetSize?: ImageUpscaleTargetSize;
+  /** Alias for `targetSize`. */
+  imageSize?: ImageUpscaleTargetSize;
+}
+
+/**
+ * Configuration options for `layered_svg` pipeline steps (`task: 'SVG_LAYERING'`).
+ */
+export interface LayeredSvgStepConfig extends ImageStepStyleOptions {
+  /** Prompt describing the poster, card, or graphic with editable SVG typography and raster layers. */
+  prompt?: string;
+  /** Output aspect ratio across all 14 official NB3 ratios. */
+  aspectRatio?: ImageAspectRatio;
+}
+
+/**
+ * Configuration options for `image_layer_decomposition` pipeline steps.
+ */
+export interface ImageLayerDecompositionStepConfig {
+  /** Optional scene/grouping hint (e.g. `"split character, props, and background clean plate"`). */
+  prompt?: string;
+  /** Target number of semantic layers (hint to the model). */
+  targetLayerCount?: number;
+  /** Reasoning budget (`"minimal" | "medium" | "high"`). */
+  thinkingLevel?: ImageThinkingLevel;
+  /** Alpha threshold (`0..254`) below which foreground fringe noise is zeroed. */
+  blackPoint?: number;
+  /** Preserves exact original pixels on unoccluded background areas via dilated foreground alpha masking. */
+  preserveUnoccludedBackground?: boolean;
+  /** Dilation radius in pixels around foreground layers where inpainted background is kept. */
+  backgroundMaskDilationPx?: number;
+}
+
+/**
+ * Configuration options for `depth_map` perception pipeline steps.
+ */
+export interface DepthMapStepConfig {
+  /** Optional additional steering instructions. */
+  prompt?: string;
+  /** `"relative"` monotonic grayscale or `"metric"` physical meters depth encoding. */
+  mode?: DepthPerceptionMode;
+  /** Maximum physical distance in meters when `mode === "metric"`. */
+  maxDepthMeters?: number;
+  /** Visualization colormap (`"grayscale" | "inferno" | "magma" | "plasma" | "viridis"`). */
+  colormap?: DepthColormap;
+  /** Flip depth polarity when true. */
+  invert?: boolean;
+  /** Reasoning budget (`"minimal" | "medium" | "high"`). */
+  thinkingLevel?: ImageThinkingLevel;
+}
+
+/**
+ * Configuration options for `normal_map` perception pipeline steps.
+ */
+export interface NormalMapStepConfig {
+  /** Optional additional steering instructions. */
+  prompt?: string;
+  /** Reasoning budget (`"minimal" | "medium" | "high"`). */
+  thinkingLevel?: ImageThinkingLevel;
+}
+
+/**
+ * Maps typed Nano Banana 3 pipeline step types to their step configuration schemas.
+ */
+export interface PipelineStepConfigMap {
+  image_generation: ImageGenerationStepConfig;
+  image_transformation: ImageTransformationStepConfig;
+  background_removal: BackgroundRemovalStepConfig;
+  image_upscale: ImageUpscaleStepConfig;
+  layered_svg: LayeredSvgStepConfig;
+  image_layer_decomposition: ImageLayerDecompositionStepConfig;
+  depth_map: DepthMapStepConfig;
+  normal_map: NormalMapStepConfig;
+}
+
+/**
+ * Definition of a single step within a Slop Machine pipeline.
+ */
+export interface PipelineStepInput<
+  TType extends PipelineStepType | (string & {}) = PipelineStepType | (string & {}),
+> {
+  /** Unique step identifier within the pipeline version. */
+  id?: string;
+  /** Human-readable display label. */
+  name?: string;
+  /** Pipeline step type identifier. */
+  type: TType;
+  /** Step-specific configuration dictionary. */
+  config?: TType extends keyof PipelineStepConfigMap
+    ? PipelineStepConfigMap[TType]
+    : Record<string, any>;
+  /** Output variable key exposed to downstream steps as `{outputKey}`. */
+  outputKey?: string;
+  /** Upstream variable key to read primary input from instead of the previous step. */
+  inputKey?: string;
+  /** Allow runtime `attachments` overrides for this step. */
+  allowRuntimeAttachments?: boolean;
+  /** Allow runtime `aspectRatio` overrides for this step. */
+  allowRuntimeAspectRatio?: boolean;
+  /** Allow runtime `duration` overrides for this step. */
+  allowRuntimeDuration?: boolean;
+  /** Enable audio generation/preservation on video or Flair effect steps. */
+  enableAudio?: boolean;
+}
 
 const API_URL = "https://us-central1-slopmachine-12bfb.cloudfunctions.net";
 
@@ -156,16 +487,67 @@ function warnIgnoredBucketOptions(
   }
 }
 
+export interface AspectRatioDimensions {
+  /** Canonical intrinsic pixel width matching the resolved aspect ratio. */
+  width: number;
+  /** Canonical intrinsic pixel height matching the resolved aspect ratio. */
+  height: number;
+  /** Numeric `width / height` ratio. */
+  ratio: number;
+}
+
+const CANONICAL_ASPECT_DIMENSIONS: Record<
+  ImageAspectRatio,
+  { width: number; height: number }
+> = {
+  "1:1": { width: 1024, height: 1024 },
+  "1:4": { width: 512, height: 2048 },
+  "1:8": { width: 384, height: 3072 },
+  "2:3": { width: 832, height: 1248 },
+  "3:2": { width: 1248, height: 832 },
+  "3:4": { width: 864, height: 1152 },
+  "4:1": { width: 2048, height: 512 },
+  "4:3": { width: 1152, height: 864 },
+  "4:5": { width: 896, height: 1120 },
+  "5:4": { width: 1120, height: 896 },
+  "8:1": { width: 3072, height: 384 },
+  "9:16": { width: 720, height: 1280 },
+  "16:9": { width: 1280, height: 720 },
+  "21:9": { width: 1344, height: 576 },
+};
+
+const VALID_ASPECT_RATIO_RE = /^(\d+(?:\.\d+)?):(\d+(?:\.\d+)?)$/;
+
+function pickAspectRatioString(
+  aspectRatio: AspectRatio | Record<string, AspectRatio> | null | undefined,
+  fallback: AspectRatio,
+): string {
+  let candidate: string = fallback;
+  if (typeof aspectRatio === "string" && aspectRatio.length > 0) {
+    candidate = aspectRatio;
+  } else if (isStepMap(aspectRatio)) {
+    const values = Object.values(aspectRatio).filter(
+      (v): v is AspectRatio => typeof v === "string" && v.length > 0,
+    );
+    if (values.length > 0) candidate = values[values.length - 1];
+  }
+  const match = VALID_ASPECT_RATIO_RE.exec(candidate.trim());
+  if (match && Number(match[1]) > 0 && Number(match[2]) > 0) {
+    return `${match[1]}:${match[2]}`;
+  }
+  return fallback;
+}
+
 /**
- * Resolves an `aspectRatio` option to a CSS `aspect-ratio` value (e.g. `"16/9"`)
+ * Resolves an `aspectRatio` option to a CSS `aspect-ratio` value (e.g. `"16/9"` or `"8/1"`)
  * for sizing a component's layout box before the media loads.
  *
  * Rule:
- * - A ratio string (e.g. `"16:9"`) is used as-is.
+ * - A ratio string (e.g. `"16:9"`, `"4:1"`, `"1:8"`) is used as-is.
  * - A per-step `Record<stepId, AspectRatio>` map uses its **last** non-empty
  *   value in `Object.values()` order (insertion order for non-numeric keys),
  *   on the assumption that the final step produces the rendered media.
- * - Anything else (unset, empty map) uses `fallback`.
+ * - Anything else (unset, empty map, non-`W:H` string) uses `fallback`.
  *
  * This only affects layout: it never changes what is sent to the API.
  *
@@ -177,26 +559,74 @@ export function resolveCssAspectRatio(
   aspectRatio: AspectRatio | Record<string, AspectRatio> | null | undefined,
   fallback: AspectRatio,
 ): string {
-  let ratio: string = fallback;
-  if (typeof aspectRatio === "string" && aspectRatio.length > 0) {
-    ratio = aspectRatio;
-  } else if (isStepMap(aspectRatio)) {
-    const values = Object.values(aspectRatio).filter(
-      (v): v is AspectRatio => typeof v === "string" && v.length > 0,
-    );
-    if (values.length > 0) ratio = values[values.length - 1];
+  return pickAspectRatioString(aspectRatio, fallback).replace(":", "/");
+}
+
+/**
+ * Resolves canonical intrinsic pixel dimensions (`width`, `height`, `ratio`) for an
+ * `aspectRatio` option across all 14 official Nano Banana 3 ratios (including `1:4`, `4:1`,
+ * `1:8`, `8:1`), so media elements reserve accurate intrinsic layout boxes without CLS.
+ *
+ * @param aspectRatio - The component's `aspectRatio` option.
+ * @param fallback - Fallback ratio when `aspectRatio` is unset or invalid.
+ * @returns Canonical `{ width, height, ratio }` matching the resolved aspect ratio.
+ */
+export function resolveAspectRatioDimensions(
+  aspectRatio: AspectRatio | Record<string, AspectRatio> | null | undefined,
+  fallback: AspectRatio,
+): AspectRatioDimensions {
+  const ratioString = pickAspectRatioString(aspectRatio, fallback);
+  const canonical = CANONICAL_ASPECT_DIMENSIONS[ratioString as ImageAspectRatio];
+  if (canonical) {
+    return {
+      width: canonical.width,
+      height: canonical.height,
+      ratio: canonical.width / canonical.height,
+    };
   }
-  return ratio.replace(":", "/");
+
+  const match = VALID_ASPECT_RATIO_RE.exec(ratioString);
+  const w = match ? Number(match[1]) : 1;
+  const h = match ? Number(match[2]) : 1;
+  const maxSide = Math.max(w, h);
+  return {
+    width: Math.max(1, Math.round(1024 * (w / maxSide))),
+    height: Math.max(1, Math.round(1024 * (h / maxSide))),
+    ratio: w / h,
+  };
+}
+
+export interface DecomposedLayerOutput {
+  /** Zero-based layer index (`0` for background clean plate, `1..N` for foreground layers). */
+  index?: number;
+  /** URL of the separated layer asset. */
+  url: string;
+  /** Whether this layer represents the clean-plate background (`Layer 0`). */
+  isBackground?: boolean;
+  /** Tight normalized `[ymin, xmin, ymax, xmax]` (0-1000) bounding box of the layer content. */
+  boundingBox?: [number, number, number, number] | null;
+  /** Pixel width of the decomposed layer. */
+  width?: number;
+  /** Pixel height of the decomposed layer. */
+  height?: number;
+  /** Optional model-generated description of the layer contents. */
+  description?: string;
 }
 
 export interface PipelineStepResult {
   stepId: string;
   stepName?: string;
   outputKey?: string;
-  type: string;
+  type: PipelineStepType | (string & {});
   outputUrl?: string;
   outputText?: string;
   outputData?: any;
+  /** Clean-plate background URL emitted by `image_layer_decomposition` steps (`{step.backgroundUrl}`). */
+  backgroundUrl?: string;
+  /** Ordered foreground/all layer URLs emitted by `image_layer_decomposition` steps (`{step.layerUrls}`). */
+  layerUrls?: string[];
+  /** Detailed layer metadata and URLs emitted by `image_layer_decomposition` steps (`{step.layers}`). */
+  layers?: DecomposedLayerOutput[];
   computeTimeMs?: number;
   fuelCost?: number;
   error?: string;
@@ -444,6 +874,34 @@ export interface SlopImageOptions {
    * A map is ignored with a console warning for buckets.
    */
   attachments?: string[] | Record<string, string[]>;
+  /**
+   * Output image resolution tier (`"512" | "1K" | "2K" | "4K" | "8K"`, buckets only).
+   */
+  imageSize?: ImageSize;
+  /**
+   * Background transparency mode (`"auto" | "transparent" | "opaque"`, buckets only).
+   */
+  background?: ImageBackgroundMode;
+  /**
+   * Model reasoning budget (`"minimal" | "medium" | "high"`, buckets only).
+   */
+  thinkingLevel?: ImageThinkingLevel;
+  /**
+   * Enable Google Image Search grounding (buckets only).
+   */
+  googleSearch?: boolean;
+  /**
+   * Exact `#RRGGBB` hex color directives (buckets only).
+   */
+  colors?: ImageColorDirective[];
+  /**
+   * Named font directives (buckets only).
+   */
+  fonts?: ImageFontDirective[];
+  /**
+   * Structured brand kit style directive (buckets only).
+   */
+  brandKit?: ImageBrandKitDirective;
 }
 
 /**
@@ -671,7 +1129,17 @@ export function buildImageUrl(options: SlopImageOptions): string {
   const { bucketId, pipelineId, resultId, baseUrl } = options;
 
   if (pipelineId) {
-    warnIgnoredPipelineOptions(options, ["model", "original"]);
+    warnIgnoredPipelineOptions(options, [
+      "model",
+      "original",
+      "imageSize",
+      "background",
+      "thinkingLevel",
+      "googleSearch",
+      "colors",
+      "fonts",
+      "brandKit",
+    ]);
     return `${endpoint("renderPipeline", baseUrl)}?${pipelineQuery(pipelineId, "redirect", options)}`;
   }
 
@@ -697,6 +1165,13 @@ export function buildImageUrl(options: SlopImageOptions): string {
         ["variables", options.variables],
         ["metadata", options.metadata],
         ["attachments", attachments],
+        ["imageSize", options.imageSize],
+        ["background", options.background],
+        ["thinkingLevel", options.thinkingLevel],
+        ["googleSearch", options.googleSearch],
+        ["colors", options.colors],
+        ["fonts", options.fonts],
+        ["brandKit", options.brandKit],
       ]);
   return `${endpoint("renderImage", baseUrl)}?${query}`;
 }
@@ -1301,6 +1776,7 @@ export function renderMarkdown(markdown: string): string {
 }
 
 let purifierInstance: ReturnType<typeof DOMPurify> | undefined;
+let svgPurifierInstance: ReturnType<typeof DOMPurify> | undefined;
 
 // Bind DOMPurify to `window` lazily: the default export is initialised at import
 // time and stays unsupported forever if no DOM existed yet (e.g. jsdom set up later).
@@ -1308,6 +1784,211 @@ function getPurifier() {
   if (typeof window === "undefined") return undefined;
   purifierInstance ??= DOMPurify(window);
   return purifierInstance.isSupported ? purifierInstance : undefined;
+}
+
+const SVG_ANIMATION_TAGS = new Set([
+  "animate",
+  "set",
+  "animatetransform",
+  "animatemotion",
+]);
+
+const SVG_SANITIZE_CONFIG = {
+  USE_PROFILES: { svg: true, svgFilters: true },
+  ADD_TAGS: [
+    "animate",
+    "set",
+    "animatetransform",
+    "animatemotion",
+    "mpath",
+    "style",
+    "image",
+    "feImage",
+  ],
+  ADD_ATTR: [
+    "href",
+    "xlink:href",
+    "preserveAspectRatio",
+    "attributeName",
+    "attributeType",
+    "values",
+    "dur",
+    "repeatCount",
+    "repeatDur",
+    "begin",
+    "end",
+    "keyTimes",
+    "keySplines",
+    "keyPoints",
+    "calcMode",
+    "from",
+    "to",
+    "by",
+    "additive",
+    "accumulate",
+    "restart",
+    "rotate",
+    "path",
+  ],
+  FORBID_TAGS: ["foreignObject", "script", "iframe", "object", "embed"],
+};
+
+const SAFE_SVG_DATA_IMAGE_RE =
+  /^data:image\/(?:png|jpeg|jpg|webp|gif);base64,[A-Za-z0-9+/=\s]+$/i;
+
+function isSafeSvgHref(rawHref: string): boolean {
+  const trimmed = rawHref.trim();
+  if (!trimmed) return false;
+  if (trimmed.startsWith("#")) return true;
+  if (/^https?:\/\//i.test(trimmed)) return true;
+  return SAFE_SVG_DATA_IMAGE_RE.test(trimmed);
+}
+
+function getSvgPurifier() {
+  if (typeof window === "undefined") return undefined;
+  if (!svgPurifierInstance) {
+    const instance = DOMPurify(window);
+    if (instance.isSupported) {
+      // Strip SMIL animation elements that mutate hrefs, styles, or event handler attributes.
+      instance.addHook("uponSanitizeElement", (node, data) => {
+        if (!SVG_ANIMATION_TAGS.has(data.tagName)) return;
+        const element = node as Element;
+        const target = (element.getAttribute?.("attributeName") ?? "")
+          .trim()
+          .toLowerCase();
+        if (
+          !target ||
+          target.includes("href") ||
+          target.startsWith("on") ||
+          target === "style"
+        ) {
+          element.remove();
+        }
+      });
+      instance.addHook("uponSanitizeAttribute", (_node, data) => {
+        const attrName = data.attrName?.toLowerCase();
+        if (attrName !== "href" && attrName !== "xlink:href") return;
+        if (!isSafeSvgHref(data.attrValue ?? "")) {
+          data.keepAttr = false;
+        }
+      });
+    }
+    svgPurifierInstance = instance;
+  }
+  return svgPurifierInstance.isSupported ? svgPurifierInstance : undefined;
+}
+
+const EXTERNAL_SVG_IMAGE_HREF_RE =
+  /<(?:image|feImage)\b[^>]*?\b(?:xlink:)?href\s*=\s*(?:["']\s*(?:https?:)?\/\/|(?:https?:)?\/\/)/i;
+const EXTERNAL_SVG_STYLE_IMPORT_RE =
+  /@import\s+(?:url\(\s*)?["']?\s*(?:https?:)?\/\//i;
+
+/**
+ * Returns `true` when an SVG document references external network subresources such as
+ * externalized `<image href="https://...">` Cloud Storage raster layers or CSS `@import` fonts,
+ * which browsers block when rendering the SVG inside an `<img>` tag.
+ */
+export function hasExternalSvgResources(rawSvg: string): boolean {
+  if (!rawSvg || !/<svg[\s>]/i.test(rawSvg)) return false;
+  return (
+    EXTERNAL_SVG_IMAGE_HREF_RE.test(rawSvg) ||
+    EXTERNAL_SVG_STYLE_IMPORT_RE.test(rawSvg)
+  );
+}
+
+/**
+ * Sanitizes SVG markup with DOMPurify's SVG profile so layered SVGs (containing external
+ * `<image href="https://...">` raster layers, `<style>` `@import` fonts, editable `<text>`,
+ * and safe SMIL animations) can be safely injected into the DOM without scripts, event handlers,
+ * `foreignObject`, or dangerous `href` / SMIL link-rewriting attacks.
+ *
+ * Returns `""` when no DOM is available (e.g. during SSR).
+ */
+export function sanitizeSvgMarkup(rawSvg: string): string {
+  if (!rawSvg) return "";
+  const purifier = getSvgPurifier();
+  if (!purifier) return "";
+  const sanitized = purifier.sanitize(rawSvg, SVG_SANITIZE_CONFIG);
+  return typeof sanitized === "string" ? sanitized : String(sanitized);
+}
+
+/**
+ * Maps a CSS `object-fit` value to the corresponding SVG `preserveAspectRatio` attribute.
+ */
+export function resolveSvgPreserveAspectRatio(objectFit?: string): string {
+  if (objectFit === "cover") return "xMidYMid slice";
+  if (objectFit === "fill") return "none";
+  return "xMidYMid meet";
+}
+
+function setOrReplaceSvgAttr(attrs: string, name: string, value: string): string {
+  const attrRe = new RegExp(`\\s${name}\\s*=\\s*(?:"[^"]*"|'[^']*'|[^\\s>]+)`, "gi");
+  const stripped = attrs.replace(attrRe, "");
+  return `${stripped} ${name}="${value}"`;
+}
+
+/**
+ * Sanitizes SVG markup and configures the root `<svg>` element with `viewBox` (when absent
+ * and numeric `width`/`height` are present), `preserveAspectRatio`, and responsive `100%` sizing
+ * for inline `<SlopVector />` rendering.
+ */
+export function prepareInlineSvgMarkup(
+  rawSvg: string,
+  options?: { objectFit?: string },
+): string {
+  const sanitized = sanitizeSvgMarkup(rawSvg).trim();
+  if (!sanitized) return "";
+
+  const preserveAspectRatio = resolveSvgPreserveAspectRatio(options?.objectFit);
+  return sanitized.replace(/<svg\b([^>]*)>/i, (_match, rawAttrs: string) => {
+    let attrs = rawAttrs;
+    if (!/\bviewBox\s*=/i.test(attrs)) {
+      const wMatch = /\bwidth\s*=\s*["']\s*([\d.]+)(?:px)?\s*["']/i.exec(attrs);
+      const hMatch = /\bheight\s*=\s*["']\s*([\d.]+)(?:px)?\s*["']/i.exec(attrs);
+      if (wMatch && hMatch && Number(wMatch[1]) > 0 && Number(hMatch[1]) > 0) {
+        attrs += ` viewBox="0 0 ${wMatch[1]} ${hMatch[1]}"`;
+      }
+    }
+    attrs = setOrReplaceSvgAttr(attrs, "preserveAspectRatio", preserveAspectRatio);
+    attrs = setOrReplaceSvgAttr(attrs, "width", "100%");
+    attrs = setOrReplaceSvgAttr(attrs, "height", "100%");
+    const styleMatch = /\sstyle\s*=\s*(["'])([\s\S]*?)\1/i.exec(attrs);
+    const baseStyle = "display: block; width: 100%; height: 100%;";
+    if (styleMatch) {
+      const existing = styleMatch[2].trim().replace(/;?$/, ";");
+      attrs = attrs.replace(
+        styleMatch[0],
+        ` style="${existing} ${baseStyle}"`,
+      );
+    } else {
+      attrs += ` style="${baseStyle}"`;
+    }
+    return `<svg${attrs}>`;
+  });
+}
+
+/**
+ * Wraps sanitized layered SVG markup (see `prepareInlineSvgMarkup`) in a standalone HTML
+ * document for a sandboxed `<iframe srcdoc>`.
+ *
+ * Rendering the SVG in its own document keeps its `<style>` rules, `@import` fonts and
+ * element `id`s (used by `url(#...)` clip paths, gradients and filters) from leaking into the
+ * host page or colliding with other SVGs on it, while still letting external
+ * `<image href="https://...">` layers load. Use it with an empty `sandbox` attribute so
+ * scripts stay disabled. Returns `""` when the markup is empty or cannot be sanitized.
+ */
+export function buildSandboxedSvgDocument(
+  rawSvg: string,
+  options?: { objectFit?: string },
+): string {
+  const markup = prepareInlineSvgMarkup(rawSvg, options);
+  if (!markup) return "";
+  return (
+    '<!DOCTYPE html><html><head><meta charset="utf-8">' +
+    "<style>html,body{margin:0;padding:0;width:100%;height:100%;" +
+    "overflow:hidden;background:transparent}</style></head>" +
+    `<body>${markup}</body></html>`
+  );
 }
 
 /**

@@ -6,7 +6,11 @@ import {
   buildTextUrl,
   buildVectorUrl,
   buildVideoUrl,
+  IMAGE_ASPECT_RATIOS,
+  IMAGE_SIZES,
   interpolatePrompt,
+  PIPELINE_STEP_TYPES,
+  resolveAspectRatioDimensions,
 } from "../src/index";
 
 const API = "https://us-central1-slopmachine-12bfb.cloudfunctions.net";
@@ -50,6 +54,61 @@ describe("buildImageUrl", () => {
       metadata: '{"userId":"u1"}',
       attachments: '["https://a.dev/x.png"]',
     });
+  });
+
+  it("supports all 14 official NB3 aspect ratios and NB3 image options, omitting unset/empty values", () => {
+    expect(IMAGE_ASPECT_RATIOS).toEqual([
+      "1:1",
+      "1:4",
+      "1:8",
+      "2:3",
+      "3:2",
+      "3:4",
+      "4:1",
+      "4:3",
+      "4:5",
+      "5:4",
+      "8:1",
+      "9:16",
+      "16:9",
+      "21:9",
+    ]);
+    expect(IMAGE_SIZES).toEqual(["512", "1K", "2K", "4K", "8K"]);
+    expect(PIPELINE_STEP_TYPES).toEqual(
+      expect.arrayContaining([
+        "image_upscale",
+        "layered_svg",
+        "image_layer_decomposition",
+        "depth_map",
+        "normal_map",
+      ]),
+    );
+
+    const panoUrl = parse(
+      buildImageUrl({
+        bucketId: "b1",
+        aspectRatio: "4:1",
+        imageSize: "8K",
+        background: "transparent",
+        thinkingLevel: "medium",
+        googleSearch: false,
+        colors: [],
+        fonts: [],
+        brandKit: {},
+      }),
+    );
+    expect(panoUrl.params).toEqual({
+      bucketId: "b1",
+      aspectRatio: "4:1",
+      imageSize: "8K",
+      background: "transparent",
+      thinkingLevel: "medium",
+    });
+
+    const dims8x1 = resolveAspectRatioDimensions("8:1", "1:1");
+    expect(dims8x1).toEqual({ width: 3072, height: 384, ratio: 8 });
+    const dims1x4 = resolveAspectRatioDimensions("1:4", "1:1");
+    expect(dims1x4).toEqual({ width: 512, height: 2048, ratio: 0.25 });
   });
 
   it("omits empty variables, metadata and attachments", () => {

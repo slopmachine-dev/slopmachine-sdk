@@ -279,4 +279,34 @@ describe("generated URLs are byte-for-byte stable", () => {
       `${API}/renderPipeline?pipelineId=p1&redirect=true&siloId=s1&prompt=go&version=3&aspectRatio=%7B%22step_1%22%3A%221%3A1%22%7D&duration=%7B%22step_1%22%3A4%7D&attachments=%7B%22step_1%22%3A%5B%22https%3A%2F%2Fa.dev%2Fx.png%22%5D%7D`,
     );
   });
+
+  it("buildImageUrl (bucket with panoramic ratio and NB3 options appended in canonical order)", () => {
+    expect(
+      buildImageUrl({
+        bucketId: "b1",
+        aspectRatio: "8:1",
+        imageSize: "512",
+        background: "transparent",
+        thinkingLevel: "high",
+        googleSearch: true,
+        colors: [{ hex: "#FF5500", role: "accent", name: "Blaze" }],
+        fonts: [
+          {
+            family: "Rubik Wet Paint",
+            weight: 700,
+            style: "normal",
+            role: "headline",
+          },
+        ],
+        brandKit: {
+          name: "Slop",
+          colors: [{ hex: "#111111", role: "background" }],
+          fonts: [{ family: "Inter", weight: "bold", role: "body" }],
+          rules: ["high contrast"],
+        },
+      }),
+    ).toBe(
+      `${API}/renderImage?bucketId=b1&aspectRatio=8%3A1&imageSize=512&background=transparent&thinkingLevel=high&googleSearch=true&colors=%5B%7B%22hex%22%3A%22%23FF5500%22%2C%22role%22%3A%22accent%22%2C%22name%22%3A%22Blaze%22%7D%5D&fonts=%5B%7B%22family%22%3A%22Rubik+Wet+Paint%22%2C%22weight%22%3A700%2C%22style%22%3A%22normal%22%2C%22role%22%3A%22headline%22%7D%5D&brandKit=%7B%22name%22%3A%22Slop%22%2C%22colors%22%3A%5B%7B%22hex%22%3A%22%23111111%22%2C%22role%22%3A%22background%22%7D%5D%2C%22fonts%22%3A%5B%7B%22family%22%3A%22Inter%22%2C%22weight%22%3A%22bold%22%2C%22role%22%3A%22body%22%7D%5D%2C%22rules%22%3A%5B%22high+contrast%22%5D%7D`,
+    );
+  });
 });

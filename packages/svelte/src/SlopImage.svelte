@@ -21,6 +21,7 @@
   import {
     buildImageUrl,
     createRenderUrlMonitor,
+    resolveAspectRatioDimensions,
     resolveCssAspectRatio,
     type AspectRatio,
     type SlopMachineError,
@@ -36,6 +37,7 @@
   > {
     /**
      * The aspect ratio of the generated image (or a `Record<stepId, AspectRatio>` map for pipelines).
+     * Supports all 14 Nano Banana 3 ratios including panoramic (`"1:4"`, `"4:1"`, `"1:8"`, `"8:1"`).
      * Defaults to "1:1". With `pipelineId`, that default only sizes the layout box
      * and is not sent to the API. A step map sizes the box by its last value
      * (see `resolveCssAspectRatio`) and is ignored, with a warning, for buckets.
@@ -94,6 +96,13 @@
     baseUrl = undefined,
     original = false,
     attachments = undefined,
+    imageSize = undefined,
+    background = undefined,
+    thinkingLevel = undefined,
+    googleSearch = undefined,
+    colors = undefined,
+    fonts = undefined,
+    brandKit = undefined,
     class: className = "",
     objectFit = "cover",
     imageClass = "",
@@ -109,6 +118,9 @@
   let error = $state<SlopMachineError | null>(null);
 
   let cssAspectRatio = $derived(resolveCssAspectRatio(aspectRatio, "1:1"));
+  let intrinsicDimensions = $derived(
+    resolveAspectRatioDimensions(aspectRatio, "1:1"),
+  );
 
   let computedSrc = $derived(
     buildImageUrl({
@@ -126,6 +138,13 @@
       baseUrl,
       original,
       attachments,
+      imageSize,
+      background,
+      thinkingLevel,
+      googleSearch,
+      colors,
+      fonts,
+      brandKit,
     }),
   );
   // Use the URL straight away (also when server-rendering); only later changes are debounced
@@ -223,6 +242,8 @@
       style="object-fit: {objectFit};"
       class="slop-image {imageClass} {isLoading || error ? '' : 'loaded'}"
       {...restProps}
+      width={restProps.width ?? intrinsicDimensions.width}
+      height={restProps.height ?? intrinsicDimensions.height}
       aria-hidden={error ? true : restProps["aria-hidden"]}
       onload={handleLoad}
       onerror={handleError}
@@ -236,6 +257,8 @@
     overflow: hidden;
     width: 100%;
     height: 100%;
+    min-width: 0;
+    min-height: 0;
   }
 
   .loading-overlay,

@@ -1,6 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { flushSync } from "svelte";
+import { flushSync, mount, unmount } from "svelte";
 import {
+  SlopImage,
+  SlopVector,
   createSlopPipeline,
   type SlopPipelineState,
   type SlopPipelineStore,
@@ -273,5 +275,77 @@ describe("createSlopPipeline", () => {
 
     cleanup();
     expect(signals[1].aborted).toBe(true);
+  });
+
+  it("supports panoramic ratios, NB3 options on SlopImage, and sandboxed layered SVGs on SlopVector", async () => {
+    const layeredSvg = `<svg viewBox="0 0 2048 512">
+      <image href="https://storage.googleapis.com/bucket/clean-plate.png" width="2048" height="512" />
+      <text x="20" y="100">SVELTE LAYERED</text>
+      <script>alert(1)</script>
+    </svg>`;
+
+    mockFetch(async (url, init) => {
+      if (init?.method === "HEAD") return new Response(null, { status: 200 });
+      if (url.includes("bucketId=layered_vec")) {
+        return new Response(layeredSvg, {
+          status: 200,
+          headers: { "Content-Type": "image/svg+xml" },
+        });
+      }
+      return new Response(null, { status: 200 });
+    });
+
+    const target = document.createElement("div");
+    document.body.appendChild(target);
+    const imgComp = mount(SlopImage, {
+      target,
+      props: {
+        bucketId: "nb3_banner",
+        aspectRatio: "1:8",
+        imageSize: "512",
+        background: "opaque",
+        thinkingLevel: "minimal",
+        googleSearch: true,
+        colors: [{ hex: "#00FFAA", role: "primary" }],
+      },
+    });
+    const vecComp = mount(SlopVector, {
+      target,
+      props: {
+        bucketId: "layered_vec",
+        aspectRatio: "4:1",
+        objectFit: "contain",
+      },
+    });
+
+    flushSync();
+    await flush();
+
+    const img = target.querySelector("img");
+    expect(img).not.toBeNull();
+    expect(img?.getAttribute("src")).toContain("aspectRatio=1%3A8");
+    expect(img?.getAttribute("src")).toContain("imageSize=512");
+    expect(img?.getAttribute("src")).toContain("background=opaque");
+    expect(img?.getAttribute("width")).toBe("384");
+    expect(img?.getAttribute("height")).toBe("3072");
+    expect(img?.hasAttribute("imageSize")).toBe(false);
+
+    const inlineWrapper = target.querySelector(
+      '[data-slop-layered-svg="true"]',
+    );
+    expect(inlineWrapper).not.toBeNull();
+    expect(inlineWrapper?.querySelector("svg")).toBeNull();
+    const frame = inlineWrapper?.querySelector("iframe");
+    expect(frame?.getAttribute("sandbox")).toBe("");
+    const srcdoc = frame?.getAttribute("srcdoc") ?? "";
+    expect(srcdoc).toContain(
+      "https://storage.googleapis.com/bucket/clean-plate.png",
+    );
+    expect(srcdoc).toContain("SVELTE LAYERED");
+    expect(srcdoc).not.toContain("<script");
+
+    unmount(imgComp);
+    unmount(vecComp);
+    target.remove();
   });
 });
