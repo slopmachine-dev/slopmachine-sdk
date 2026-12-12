@@ -109,7 +109,7 @@ When adding a new entry, use the following structure:
 - **Affected Area:** `packages/core` (`buildImageUrl`, `buildVideoUrl`, `buildTextUrl`, `buildPipelineUrl`, `toQuery`)
 - **Symptoms / Error:** After a harmless-looking refactor, every image and video re-downloads (and may re-request generation) for all users, even though the backend returns the same cached result.
 - **Root Cause:** Browsers and CDNs cache by the exact URL string. Reordering query parameters, changing how values are encoded, or adding a parameter with a default value produces a new URL for identical inputs.
-- **Solution / Workaround:** Keep the order of entries passed to `toQuery` as-is, and only add parameters that are omitted when unset. `packages/core/test/url-stability.test.ts` pins exact URL strings; if it fails, treat that as a cache-busting change, not a test to update.
+- **Solution / Workaround:** Keep the order of entries passed to `toQuery` as-is, and only add parameters that are omitted when unset. For new JSON-object parameters, pass the value through `canonicalJson` (sorted keys, undefined dropped) and emit the same alphabetical key order in Swift (as `colors`, `fonts` and `brandKit` do), so the key order a caller writes can't change the URL. `variables` and `metadata` predate this and still follow JS property order; sorting them now would change existing URLs. `packages/core/test/url-stability.test.ts` pins exact URL strings; if it fails, treat that as a cache-busting change, not a test to update.
 
 ---
 

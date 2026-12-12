@@ -368,6 +368,25 @@ function endpoint(name: string, baseUrl?: string): string {
 
 type QueryValue = string | number | boolean | object | null | undefined;
 
+// Returns a copy of a JSON value with object keys sorted and undefined entries
+// dropped, so the key order a caller writes never changes the URL. Array order
+// is kept because it is meaningful. Swift's serializers emit the same sorted
+// order (see SlopURLBuilder.swift).
+function canonicalJson<T>(value: T): T {
+  if (Array.isArray(value)) {
+    return value.map((item) => canonicalJson(item)) as T;
+  }
+  if (value !== null && typeof value === "object") {
+    const sorted: Record<string, unknown> = {};
+    for (const key of Object.keys(value).sort()) {
+      const entry = (value as Record<string, unknown>)[key];
+      if (entry !== undefined) sorted[key] = canonicalJson(entry);
+    }
+    return sorted as T;
+  }
+  return value;
+}
+
 // Serializes params in the given order, skipping empty values (undefined, null,
 // false, "", 0, and empty objects/arrays); objects are JSON-encoded. The order
 // is part of each URL's cache identity, so don't reorder entries in callers
@@ -1169,9 +1188,9 @@ export function buildImageUrl(options: SlopImageOptions): string {
         ["background", options.background],
         ["thinkingLevel", options.thinkingLevel],
         ["googleSearch", options.googleSearch],
-        ["colors", options.colors],
-        ["fonts", options.fonts],
-        ["brandKit", options.brandKit],
+        ["colors", canonicalJson(options.colors)],
+        ["fonts", canonicalJson(options.fonts)],
+        ["brandKit", canonicalJson(options.brandKit)],
       ]);
   return `${endpoint("renderImage", baseUrl)}?${query}`;
 }
