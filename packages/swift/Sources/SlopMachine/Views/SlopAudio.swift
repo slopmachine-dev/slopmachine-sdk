@@ -27,7 +27,7 @@ import SwiftUI
 /// }
 /// ```
 ///
-/// @version 1.4.0
+/// @version 1.5.0
 public struct SlopAudio<LoaderView: View, FailureView: View>: View {
     public let options: SlopAudioOptions
     public let autoPlay: Bool
