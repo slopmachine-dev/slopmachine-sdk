@@ -42,16 +42,20 @@ interface PipelineStepInput {
 ## 2. Supported Aspect Ratios & Durations
 
 ### Image Aspect Ratios (`ImageAspectRatio`)
-Supported on `image_generation`, `vector`, `animation`, and image-producing steps:
+Supported on `image_generation`, `image_transformation`, `vector`, `layered_svg`, `animation`, and image-producing steps:
 - `"1:1"` (default for images)
-- `"16:9"`
-- `"9:16"`
-- `"4:3"`
-- `"3:4"`
-- `"3:2"`
+- `"1:4"` (ultra-tall banner)
+- `"1:8"` (extreme vertical banner)
 - `"2:3"`
+- `"3:2"`
+- `"3:4"`
+- `"4:1"` (panoramic banner)
+- `"4:3"`
 - `"4:5"`
 - `"5:4"`
+- `"8:1"` (ultra-wide panoramic banner)
+- `"9:16"`
+- `"16:9"`
 - `"21:9"`
 
 ### Video Aspect Ratios (`VideoAspectRatio`)
@@ -161,7 +165,7 @@ Analyzes video frames/filmstrips and extracts a structured or narrative text des
 ### B. Image Services
 
 #### `image_generation`
-Generates high-quality images from text prompts and optional reference attachments.
+Generates high-quality images from text prompts and optional reference attachments (up to 14 reference images).
 - **Allowed Inputs**: `"none"`, `"text"`
 - **Default `outputKey`**: `"imageUrl"`
 - **Output Result Type**: `"image"`
@@ -171,10 +175,20 @@ Generates high-quality images from text prompts and optional reference attachmen
   {
     "prompt": "A neubrutalist poster for {eventName}, bold black outlines, vibrant primary colors",
     "aspectRatio": "1:1",
+    "imageSize": "2K",
+    "background": "auto",
+    "thinkingLevel": "medium",
+    "googleSearch": false,
+    "colors": [{ "hex": "#FF5500", "role": "accent" }],
+    "fonts": [{ "family": "Inter", "weight": 700, "role": "headline" }],
+    "brandKit": { "name": "Brand", "rules": ["crisp matte finish"] },
     "quality": "fast",
     "negativePrompt": "photorealistic, blurry"
   }
   ```
+  - `imageSize`: `"512"` | `"1K"` | `"2K"` | `"4K"` | `"8K"`
+  - `background`: `"auto"` | `"transparent"` | `"opaque"`
+  - `thinkingLevel`: `"minimal"` | `"medium"` | `"high"`
   - `quality`: `"fast"` (default) or `"high"`
 
 #### `image_transformation`
@@ -187,7 +201,12 @@ Edits, in-paints, restyles, or alters an upstream or attached image.
   ```json
   {
     "prompt": "Replace the background with a sunlit brutalist courtyard",
-    "aspectRatio": "16:9"
+    "mask": "{subjectMaskUrl}",
+    "subject": "the ceramic mug",
+    "aspectRatio": "16:9",
+    "imageSize": "2K",
+    "background": "auto",
+    "thinkingLevel": "medium"
   }
   ```
 
@@ -199,7 +218,70 @@ Removes the background from an upstream image and outputs a transparent PNG/WebP
 - **Fuel Cost**: `6` Fuel flat
 - **`config` Schema**:
   ```json
-  {}
+  {
+    "subject": "optional foreground subject description",
+    "mask": "optional mask URL"
+  }
+  ```
+
+#### `image_upscale`
+Upscales an upstream image to `2K`, `4K`, or `8K` without altering composition.
+- **Allowed Inputs**: `"image"`
+- **Default `outputKey`**: `"imageUrl"`
+- **Output Result Type**: `"image"`
+- **Fuel Cost**: `6` Fuel flat
+- **`config` Schema**:
+  ```json
+  {
+    "targetSize": "4K"
+  }
+  ```
+  - `targetSize` / `imageSize`: `"2K"` | `"4K"` | `"8K"`
+
+#### `image_layer_decomposition`
+Splits an upstream image into a clean-plate `Layer 0` background (`backgroundUrl`) plus ordered RGBA foreground layers (`layerUrls`, `layers`).
+- **Allowed Inputs**: `"image"`
+- **Default `outputKey`**: `"layers"` (`{step.backgroundUrl}`, `{step.layerUrls}`, `{step.layers}`)
+- **Output Result Type**: `"image"`
+- **Fuel Cost**: `6` Fuel flat
+- **`config` Schema**:
+  ```json
+  {
+    "prompt": "split foreground character, props, and clean-plate background",
+    "targetLayerCount": 3,
+    "thinkingLevel": "high",
+    "preserveUnoccludedBackground": true,
+    "backgroundMaskDilationPx": 8
+  }
+  ```
+
+#### `depth_map`
+Estimates a relative (`grayscale`) or physical-metric depth map from an upstream image for 2.5D parallax and video compositing.
+- **Allowed Inputs**: `"image"`
+- **Default `outputKey`**: `"depthMapUrl"`
+- **Output Result Type**: `"image"`
+- **Fuel Cost**: `6` Fuel flat
+- **`config` Schema**:
+  ```json
+  {
+    "mode": "relative",
+    "colormap": "grayscale",
+    "invert": false,
+    "thinkingLevel": "medium"
+  }
+  ```
+
+#### `normal_map`
+Estimates a tangent-space surface normal map from an upstream image for relighting and shader pipelines.
+- **Allowed Inputs**: `"image"`
+- **Default `outputKey`**: `"normalMapUrl"`
+- **Output Result Type**: `"image"`
+- **Fuel Cost**: `6` Fuel flat
+- **`config` Schema**:
+  ```json
+  {
+    "thinkingLevel": "medium"
+  }
   ```
 
 #### `image_compositing`
@@ -257,6 +339,23 @@ Generates clean, scalable SVG vector illustrations.
   {
     "prompt": "A flat neubrutalist mascot icon of a {mascotAnimal} wearing sunglasses",
     "aspectRatio": "1:1"
+  }
+  ```
+
+#### `layered_svg`
+Generates hybrid layered SVGs with separated raster/shadow `<image>` layers, Google Fonts `@import`, and editable `<text>` elements.
+- **Allowed Inputs**: `"none"`, `"text"`, `"image"`
+- **Default `outputKey`**: `"vectorUrl"`
+- **Output Result Type**: `"vector"`
+- **Fuel Cost**: `3` Fuel flat
+- **`config` Schema**:
+  ```json
+  {
+    "prompt": "Layered localized promo poster with headline {headline}",
+    "aspectRatio": "16:9",
+    "imageSize": "2K",
+    "colors": [{ "hex": "#FF5500", "role": "accent" }],
+    "fonts": [{ "family": "Inter", "weight": 700, "role": "headline" }]
   }
   ```
 

@@ -7,7 +7,7 @@ description: Documentation and API reference for the Swift / SwiftUI SlopVector 
 The `SlopMachine` Swift package provides `SlopVector` for rendering static SVG vectors and CSS/SMIL-animated SVGs in SwiftUI across iOS 17+, macOS 14+, and visionOS 1+.
 
 ::: info Platform Support Note
-On iOS, macOS, and visionOS, `SlopVector` renders SVG data (including CSS `@keyframes` and SMIL animations) inside a sandboxed, transparent `WKWebView` with JavaScript disabled (`allowsContentJavaScript = false`). On tvOS (where `WebKit` is unavailable), `SlopVector` falls back to `UIImage(data:)`, which does not decode raw `.svg` files.
+On iOS, macOS, and visionOS, `SlopVector` renders SVG data (including CSS `@keyframes`, SMIL animations, and hybrid layered SVGs with externalized `<image href="https://...">` Cloud Storage raster layers) as sanitized inline `<svg>` markup inside a sandboxed, transparent `WKWebView` with JavaScript disabled (`allowsContentJavaScript = false`). On tvOS (where `WebKit` is unavailable), `SlopVector` falls back to `UIImage(data:)`, which does not decode raw `.svg` files.
 :::
 
 ## Basic Usage

@@ -5,7 +5,11 @@ import { twMerge } from "tailwind-merge";
 import {
   buildVectorUrl,
   createRenderUrlMonitor,
+  hasExternalSvgResources,
+  prepareInlineSvgMarkup,
+  resolveAspectRatioDimensions,
   resolveCssAspectRatio,
+  sanitizeSvgMarkup,
   type AspectRatio,
   type ImageAspectRatio,
   type SlopMachineError,
@@ -120,6 +124,11 @@ export const SlopVector: React.FC<SlopVectorProps> = ({
   const serializedMetadata = JSON.stringify(metadata);
   const serializedAttachments = JSON.stringify(attachments);
 
+  const intrinsicDimensions = useMemo(
+    () => resolveAspectRatioDimensions(aspectRatio, "1:1"),
+    [serializedAspectRatio],
+  );
+
   // Construct API URL
   const rawSrc = useMemo(
     () =>
@@ -168,17 +177,22 @@ export const SlopVector: React.FC<SlopVectorProps> = ({
 
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<SlopMachineError | null>(null);
+  const [rawLayeredSvg, setRawLayeredSvg] = useState<string | null>(null);
   const [currentSrc, setCurrentSrc] = useState(src);
   if (src !== currentSrc) {
     setCurrentSrc(src);
     setIsLoading(true);
     setError(null);
+    setRawLayeredSvg(null);
   }
 
-  // Keep the latest callback without re-running effects when it changes identity
+  // Keep the latest callbacks without re-running effects when they change identity
   const onGenerationErrorRef = useRef(onGenerationError);
+  const onLoadRef = useRef(onLoad);
+  const loadedSrcRef = useRef<string | null>(null);
   useEffect(() => {
     onGenerationErrorRef.current = onGenerationError;
+    onLoadRef.current = onLoad;
   });
 
   // Shares one URL check between the HEAD probe and the media element's error event
@@ -198,6 +212,55 @@ export const SlopVector: React.FC<SlopVectorProps> = ({
     monitor.watch(src);
     return () => monitor.stop();
   }, [src, monitor]);
+
+  // Browsers block external <image href="https://..."> Cloud Storage raster layers
+  // inside <img>-loaded SVGs; detect layered SVGs and render them inline & sanitized.
+  useEffect(() => {
+    if (!src || typeof window === "undefined") return;
+    const controller = new AbortController();
+    fetch(src, { signal: controller.signal })
+      .then(async (res) => {
+        if (!res.ok) return;
+        const contentType = (
+          res.headers.get("content-type") || ""
+        ).toLowerCase();
+        if (
+          contentType &&
+          !contentType.includes("svg") &&
+          !contentType.includes("xml") &&
+          !contentType.includes("text/")
+        ) {
+          return;
+        }
+        const text = await res.text();
+        if (controller.signal.aborted || !hasExternalSvgResources(text)) {
+          return;
+        }
+        if (!sanitizeSvgMarkup(text)) return;
+        setRawLayeredSvg(text);
+        setIsLoading(false);
+        if (loadedSrcRef.current !== src) {
+          loadedSrcRef.current = src;
+          onLoadRef.current?.(
+            new Event("load") as unknown as React.SyntheticEvent<HTMLImageElement>,
+          );
+        }
+      })
+      .catch(() => {
+        // Ignore CORS/network/abort errors here; <img> and createRenderUrlMonitor handle them.
+      });
+    return () => controller.abort();
+  }, [src]);
+
+  const inlineSvgMarkup = useMemo(
+    () =>
+      rawLayeredSvg
+        ? prepareInlineSvgMarkup(rawLayeredSvg, {
+            objectFit: typeof objectFit === "string" ? objectFit : undefined,
+          })
+        : null,
+    [rawLayeredSvg, objectFit],
+  );
 
   return (
     <>
@@ -228,6 +291,8 @@ export const SlopVector: React.FC<SlopVectorProps> = ({
             overflow: "hidden",
             width: "100%",
             height: "100%",
+            minWidth: 0,
+            minHeight: 0,
           }}
         >
           {/* Loading UI */}
@@ -361,33 +426,60 @@ export const SlopVector: React.FC<SlopVectorProps> = ({
           )}
 
           {/* Vector */}
-          <img
-            key={src}
-            src={src}
-            alt={alt}
-            {...props}
-            onLoad={(e) => {
-              setIsLoading(false);
-              onLoad?.(e);
-            }}
-            onError={(e) => {
-              monitor.mediaFailed(src, "Failed to load vector");
-              onError?.(e);
-            }}
-            aria-hidden={error ? true : props["aria-hidden"]}
-            className={cn(
-              "h-full w-full transition-opacity duration-500",
-              isLoading || error ? "opacity-0" : "opacity-100",
-              vectorClassName,
-            )}
-            style={{
-              height: "100%",
-              width: "100%",
-              objectFit,
-              transition: "opacity 500ms",
-              opacity: isLoading || error ? 0 : 1,
-            }}
-          />
+          {inlineSvgMarkup ? (
+            <div
+              key={src}
+              data-slop-layered-svg="true"
+              role={alt ? "img" : undefined}
+              aria-label={alt || undefined}
+              aria-hidden={error || !alt ? true : props["aria-hidden"]}
+              className={cn(
+                "h-full w-full transition-opacity duration-500",
+                isLoading || error ? "opacity-0" : "opacity-100",
+                vectorClassName,
+              )}
+              style={{
+                height: "100%",
+                width: "100%",
+                transition: "opacity 500ms",
+                opacity: isLoading || error ? 0 : 1,
+              }}
+              dangerouslySetInnerHTML={{ __html: inlineSvgMarkup }}
+            />
+          ) : (
+            <img
+              key={src}
+              src={src}
+              alt={alt}
+              {...props}
+              width={props.width ?? intrinsicDimensions.width}
+              height={props.height ?? intrinsicDimensions.height}
+              onLoad={(e) => {
+                setIsLoading(false);
+                if (loadedSrcRef.current !== src) {
+                  loadedSrcRef.current = src;
+                  onLoad?.(e);
+                }
+              }}
+              onError={(e) => {
+                monitor.mediaFailed(src, "Failed to load vector");
+                onError?.(e);
+              }}
+              aria-hidden={error ? true : props["aria-hidden"]}
+              className={cn(
+                "h-full w-full transition-opacity duration-500",
+                isLoading || error ? "opacity-0" : "opacity-100",
+                vectorClassName,
+              )}
+              style={{
+                height: "100%",
+                width: "100%",
+                objectFit,
+                transition: "opacity 500ms",
+                opacity: isLoading || error ? 0 : 1,
+              }}
+            />
+          )}
         </div>
       </div>
     </>

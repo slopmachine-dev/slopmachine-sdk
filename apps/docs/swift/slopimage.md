@@ -135,7 +135,7 @@ Dynamic runtime prompt when targeting a `pipelineId`.
 
 ### `aspectRatio`
 **Type:** `ImageAspectRatio` (Default: `.square` / `"1:1"`)
-Supported cases: `.square` (`"1:1"`), `.portrait2x3` (`"2:3"`), `.landscape3x2` (`"3:2"`), `.portrait3x4` (`"3:4"`), `.landscape4x3` (`"4:3"`), `.portrait4x5` (`"4:5"`), `.landscape5x4` (`"5:4"`), `.portrait9x16` (`"9:16"`), `.landscape16x9` (`"16:9"`), `.ultrawide21x9` (`"21:9"`).
+Supported cases: `.square` (`"1:1"`), `.portrait1x4` (`"1:4"`), `.portrait1x8` (`"1:8"`), `.portrait2x3` (`"2:3"`), `.landscape3x2` (`"3:2"`), `.portrait3x4` (`"3:4"`), `.panoramic4x1` (`"4:1"`), `.landscape4x3` (`"4:3"`), `.portrait4x5` (`"4:5"`), `.landscape5x4` (`"5:4"`), `.panoramic8x1` (`"8:1"`), `.portrait9x16` (`"9:16"`), `.landscape16x9` (`"16:9"`), `.ultrawide21x9` (`"21:9"`).
 
 ### `variables`
 **Type:** `SlopVariables?`

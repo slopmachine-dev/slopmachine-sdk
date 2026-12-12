@@ -222,3 +222,12 @@ When adding a new entry, use the following structure:
 - **Symptoms / Error:** After about 15 minutes the job fails with `The job was not acquired by Runner of type hosted even after multiple attempts`, with a note that macOS arm64 runners are short on capacity. No step ran.
 - **Root Cause:** GitHub's hosted macOS capacity, not the code.
 - **Solution / Workaround:** The job now runs only when `Package.swift`, `Package.resolved`, `packages/swift/**` or `ci.yml` change (the `changes` job decides this), so most PRs skip it. When it does run and isn't picked up, re-run the failed job (`gh run rerun <run-id> --failed`).
+
+---
+
+### Browsers and `WKWebView` block external `<image href="https://...">` layers inside `<img>` tags
+
+- **Affected Area:** `packages/core` (`hasExternalSvgResources`, `sanitizeSvgMarkup`, `prepareInlineSvgMarkup`), `packages/react` (`SlopVector.tsx`), `packages/svelte` (`SlopVector.svelte`), `packages/swift` (`SlopVector.swift`)
+- **Symptoms / Error:** Hybrid layered SVGs (with externalized Cloud Storage raster layers `<image href="https://...">` or Google Fonts `@import`) render only the `<text>` elements with blank/missing raster layers when displayed in `<img src="...">` or `<img src="data:image/svg+xml;base64,...">`.
+- **Root Cause:** Browsers and WebKit enforce a strict privacy/security sandbox on SVGs loaded as an `<img>` resource: external network subresources inside the SVG are never fetched.
+- **Solution / Workaround:** When an SVG contains external `https://` `<image>`/`<feImage>`/`@import` references, sanitize it (`sanitizeSvgMarkup` via lazy `DOMPurify(window)` in web SDKs, `sanitizeSvgMarkupForWebView` in Swift with `allowsContentJavaScript = false` and `https://slopmachine.dev` `baseURL`) and inject the `<svg>` inline into the DOM/`WKWebView`, falling back to `<img>` when CORS or non-SVG content prevents inline rendering.

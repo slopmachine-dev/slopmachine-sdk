@@ -267,10 +267,41 @@ describe("resolveCssAspectRatio", () => {
   it("uses a ratio string, the last value of a step map, or the fallback", async () => {
     const { resolveCssAspectRatio } = await loadCore();
     expect(resolveCssAspectRatio("16:9", "1:1")).toBe("16/9");
+    expect(resolveCssAspectRatio("4:1", "1:1")).toBe("4/1");
+    expect(resolveCssAspectRatio("8:1", "1:1")).toBe("8/1");
+    expect(resolveCssAspectRatio("1:4", "1:1")).toBe("1/4");
+    expect(resolveCssAspectRatio("1:8", "1:1")).toBe("1/8");
     expect(resolveCssAspectRatio({ first: "1:1", last: "9:16" }, "16:9")).toBe(
       "9/16",
     );
     expect(resolveCssAspectRatio({}, "16:9")).toBe("16/9");
     expect(resolveCssAspectRatio(undefined, "1:1")).toBe("1/1");
+    expect(
+      resolveCssAspectRatio("auto" as unknown as "1:1", "16:9"),
+    ).toBe("16/9");
+  });
+
+  it("warns once when NB3 bucket-only image options are passed with pipelineId", async () => {
+    const core = await loadCore();
+    const url = core.buildImageUrl({
+      pipelineId: "p",
+      imageSize: "4K",
+      background: "transparent",
+      thinkingLevel: "high",
+      googleSearch: true,
+      colors: [{ hex: "#FF5500" }],
+      fonts: [{ family: "Inter" }],
+      brandKit: { name: "Brand" },
+    });
+    expect(url).toBe(`${PROD}/renderPipeline?pipelineId=p&redirect=true`);
+    expect(warn.mock.calls.map((c) => c[0])).toEqual([
+      '[slopmachine] "imageSize" is only supported for buckets (bucketId) and is ignored when pipelineId is set.',
+      '[slopmachine] "background" is only supported for buckets (bucketId) and is ignored when pipelineId is set.',
+      '[slopmachine] "thinkingLevel" is only supported for buckets (bucketId) and is ignored when pipelineId is set.',
+      '[slopmachine] "googleSearch" is only supported for buckets (bucketId) and is ignored when pipelineId is set.',
+      '[slopmachine] "colors" is only supported for buckets (bucketId) and is ignored when pipelineId is set.',
+      '[slopmachine] "fonts" is only supported for buckets (bucketId) and is ignored when pipelineId is set.',
+      '[slopmachine] "brandKit" is only supported for buckets (bucketId) and is ignored when pipelineId is set.',
+    ]);
   });
 });
