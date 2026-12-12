@@ -602,7 +602,7 @@ struct URLStabilityTests {
         )
         #expect(
             url
-                == "\(api)/renderImage?bucketId=b1&aspectRatio=8%3A1&imageSize=512&background=transparent&thinkingLevel=high&googleSearch=true&colors=%5B%7B%22hex%22%3A%22%23FF5500%22%2C%22role%22%3A%22accent%22%2C%22name%22%3A%22Blaze%22%7D%5D&fonts=%5B%7B%22family%22%3A%22Rubik+Wet+Paint%22%2C%22weight%22%3A700%2C%22style%22%3A%22normal%22%2C%22role%22%3A%22headline%22%7D%5D&brandKit=%7B%22name%22%3A%22Slop%22%2C%22colors%22%3A%5B%7B%22hex%22%3A%22%23111111%22%2C%22role%22%3A%22background%22%7D%5D%2C%22fonts%22%3A%5B%7B%22family%22%3A%22Inter%22%2C%22weight%22%3A%22bold%22%2C%22role%22%3A%22body%22%7D%5D%2C%22rules%22%3A%5B%22high+contrast%22%5D%7D"
+                == "\(api)/renderImage?bucketId=b1&aspectRatio=8%3A1&imageSize=512&background=transparent&thinkingLevel=high&googleSearch=true&colors=%5B%7B%22hex%22%3A%22%23FF5500%22%2C%22name%22%3A%22Blaze%22%2C%22role%22%3A%22accent%22%7D%5D&fonts=%5B%7B%22family%22%3A%22Rubik+Wet+Paint%22%2C%22role%22%3A%22headline%22%2C%22style%22%3A%22normal%22%2C%22weight%22%3A700%7D%5D&brandKit=%7B%22colors%22%3A%5B%7B%22hex%22%3A%22%23111111%22%2C%22role%22%3A%22background%22%7D%5D%2C%22fonts%22%3A%5B%7B%22family%22%3A%22Inter%22%2C%22role%22%3A%22body%22%2C%22weight%22%3A%22bold%22%7D%5D%2C%22name%22%3A%22Slop%22%2C%22rules%22%3A%5B%22high+contrast%22%5D%7D"
         )
     }
 

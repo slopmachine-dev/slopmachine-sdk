@@ -204,13 +204,17 @@ internal func serializeAttachments(_ attachments: [String]) -> String? {
     return "[\(attachments.map(encodeJSONStringLiteral).joined(separator: ","))]"
 }
 
+// Directive objects are emitted with their keys in sorted order, matching
+// `canonicalJson` in @slopmachine/core, so the order a caller writes keys in
+// never changes the URL. Keep each serializer's keys alphabetical.
+
 private func serializeColorDirective(_ color: ImageColorDirective) -> String {
     var parts: [String] = ["\"hex\":\(encodeJSONStringLiteral(color.hex))"]
-    if let role = color.role {
-        parts.append("\"role\":\(encodeJSONStringLiteral(role))")
-    }
     if let name = color.name {
         parts.append("\"name\":\(encodeJSONStringLiteral(name))")
+    }
+    if let role = color.role {
+        parts.append("\"role\":\(encodeJSONStringLiteral(role))")
     }
     return "{\(parts.joined(separator: ","))}"
 }
@@ -222,6 +226,12 @@ internal func serializeColorDirectives(_ colors: [ImageColorDirective]) -> Strin
 
 private func serializeFontDirective(_ font: ImageFontDirective) -> String {
     var parts: [String] = ["\"family\":\(encodeJSONStringLiteral(font.family))"]
+    if let role = font.role {
+        parts.append("\"role\":\(encodeJSONStringLiteral(role))")
+    }
+    if let style = font.style {
+        parts.append("\"style\":\(encodeJSONStringLiteral(style.rawValue))")
+    }
     if let weight = font.weight {
         switch weight {
         case .int(let intVal):
@@ -229,12 +239,6 @@ private func serializeFontDirective(_ font: ImageFontDirective) -> String {
         case .string(let strVal):
             parts.append("\"weight\":\(encodeJSONStringLiteral(strVal))")
         }
-    }
-    if let style = font.style {
-        parts.append("\"style\":\(encodeJSONStringLiteral(style.rawValue))")
-    }
-    if let role = font.role {
-        parts.append("\"role\":\(encodeJSONStringLiteral(role))")
     }
     return "{\(parts.joined(separator: ","))}"
 }
@@ -246,14 +250,14 @@ internal func serializeFontDirectives(_ fonts: [ImageFontDirective]) -> String? 
 
 internal func serializeBrandKit(_ brandKit: ImageBrandKitDirective) -> String? {
     var parts: [String] = []
-    if let name = brandKit.name {
-        parts.append("\"name\":\(encodeJSONStringLiteral(name))")
-    }
     if let colors = brandKit.colors {
         parts.append("\"colors\":[\(colors.map(serializeColorDirective).joined(separator: ","))]")
     }
     if let fonts = brandKit.fonts {
         parts.append("\"fonts\":[\(fonts.map(serializeFontDirective).joined(separator: ","))]")
+    }
+    if let name = brandKit.name {
+        parts.append("\"name\":\(encodeJSONStringLiteral(name))")
     }
     if let rules = brandKit.rules {
         parts.append("\"rules\":[\(rules.map(encodeJSONStringLiteral).joined(separator: ","))]")
