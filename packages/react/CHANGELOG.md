@@ -1,5 +1,12 @@
 # @slopmachine/react
 
+## 1.5.1
+
+### Patch Changes
+
+- Updated dependencies [c77af83]
+  - @slopmachine/core@1.5.1
+
 ## 1.5.0
 
 ### Minor Changes
