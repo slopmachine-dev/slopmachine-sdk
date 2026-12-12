@@ -267,7 +267,7 @@ private struct SlopSvgWebView: NSViewRepresentable {
 /// }
 /// ```
 ///
-/// @version 1.5.1
+/// @version 1.6.0
 public struct SlopVector<LoaderView: View, FailureView: View>: View {
     public let options: SlopVectorOptions
     public let alt: String

@@ -1,6 +1,6 @@
 {
   "name": "@slopmachine/core",
-  "version": "1.5.1",
+  "version": "1.6.0",
   "description": "The official Core / VanillaJS SDK for Slop Machine",
   "llms": "https://docs.slopmachine.dev/llms.txt",
   "llmsFull": "https://docs.slopmachine.dev/llms-full.txt",

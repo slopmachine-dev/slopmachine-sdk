@@ -1,5 +1,12 @@
 # @slopmachine/react
 
+## 1.6.0
+
+### Patch Changes
+
+- Updated dependencies [61bf7c6]
+  - @slopmachine/core@1.6.0
+
 ## 1.5.1
 
 ### Patch Changes
