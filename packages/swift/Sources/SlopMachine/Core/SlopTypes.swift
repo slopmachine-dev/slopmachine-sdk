@@ -637,13 +637,12 @@ public enum SlopVariableValue: Sendable, Codable, Equatable, Hashable,
 /// Deterministic collection of prompt variables (`[String: SlopVariableValue]`) that guarantees
 /// byte-stable JSON serialization for CDN and browser cache keys.
 ///
-/// - When initialized with a dictionary literal (e.g. `["theme": "dark", "n": 2]`) or an array of pairs,
-///   exact insertion order is preserved (matching JavaScript object property order).
-/// - When initialized from a standard Swift `[String: SlopVariableValue]` dictionary, keys are sorted
-///   lexicographically so Swift's per-process dictionary hash randomization never alters generated URLs.
-/// - In every case, integer-like keys (`"0"`, `"2"`, `"10"`, but not `"01"`) are moved first in ascending
-///   numeric order, exactly as JavaScript orders object keys, so `["b": 1, "2": 2, "1": 3]` serializes
-///   as `{"1":3,"2":2,"b":1}` just like `JSON.stringify` in `@slopmachine/core`.
+/// - Generated URLs never depend on the order keys are written in: URL serialization sorts keys
+///   (integer-like keys such as `"2"` and `"10"` first in numeric order, then the rest by UTF-16
+///   code units), exactly like `@slopmachine/core`, so `["b": 1, "2": 2, "1": 3]` and
+///   `["1": 3, "b": 1, "2": 2]` both serialize as `{"1":3,"2":2,"b":1}`.
+/// - The stored entries keep the order they were written in (sorted when initialized from a
+///   standard Swift `Dictionary`), which is what `interpolatePrompt` iterates over.
 public struct SlopVariables: Sendable, Equatable, Hashable, Codable, ExpressibleByDictionaryLiteral {
     /// A single key-value entry in `SlopVariables`.
     public struct Entry: Sendable, Equatable, Hashable {
@@ -823,10 +822,9 @@ public enum SlopJSONValue: Sendable, Equatable, Hashable, Codable,
     }
 }
 
-/// Deterministic JSON object used for `metadata` parameters, preserving insertion order for
-/// dictionary literals and sorting keys lexicographically when constructed from `[String: SlopJSONValue]`.
-/// Integer-like keys are always moved first in ascending numeric order, matching JavaScript's object
-/// key order (and therefore `JSON.stringify` in `@slopmachine/core`).
+/// Deterministic JSON object used for `metadata` parameters. In generated URLs its keys (at every
+/// depth) are sorted exactly like `@slopmachine/core`, so the order keys are written in never changes
+/// a URL. Request bodies keep the stored order.
 public struct SlopMetadata: Sendable, Equatable, Hashable, Codable, ExpressibleByDictionaryLiteral {
     /// A single key-value entry in `SlopMetadata`.
     public struct Entry: Sendable, Equatable, Hashable {

@@ -29,7 +29,7 @@ describe("generated URLs are byte-for-byte stable", () => {
         ...full,
       }),
     ).toBe(
-      `${API}/renderImage?bucketId=b1&aspectRatio=16%3A9&model=gemini-flash&version=2&original=true&variables=%7B%22theme%22%3A%22dark%22%2C%22n%22%3A2%7D&metadata=%7B%22userId%22%3A%22u1%22%7D&attachments=%5B%22https%3A%2F%2Fa.dev%2Fx.png%22%5D`,
+      `${API}/renderImage?bucketId=b1&aspectRatio=16%3A9&model=gemini-flash&version=2&original=true&variables=%7B%22n%22%3A2%2C%22theme%22%3A%22dark%22%7D&metadata=%7B%22userId%22%3A%22u1%22%7D&attachments=%5B%22https%3A%2F%2Fa.dev%2Fx.png%22%5D`,
     );
   });
 
@@ -50,7 +50,7 @@ describe("generated URLs are byte-for-byte stable", () => {
         metadata: full.metadata,
       }),
     ).toBe(
-      `${API}/renderPipeline?pipelineId=p1&redirect=true&siloId=s1&prompt=a+b&resultId=r1&variables=%7B%22theme%22%3A%22dark%22%2C%22n%22%3A2%7D&metadata=%7B%22userId%22%3A%22u1%22%7D`,
+      `${API}/renderPipeline?pipelineId=p1&redirect=true&siloId=s1&prompt=a+b&resultId=r1&variables=%7B%22n%22%3A2%2C%22theme%22%3A%22dark%22%7D&metadata=%7B%22userId%22%3A%22u1%22%7D`,
     );
   });
 
@@ -68,7 +68,7 @@ describe("generated URLs are byte-for-byte stable", () => {
         attachments: full.attachments,
       }),
     ).toBe(
-      `${API}/renderPipeline?pipelineId=p1&redirect=true&siloId=s1&prompt=a+b&variables=%7B%22theme%22%3A%22dark%22%2C%22n%22%3A2%7D&metadata=%7B%22userId%22%3A%22u1%22%7D&version=3&aspectRatio=16%3A9&duration=%7B%22step_video%22%3A6%7D&attachments=%5B%22https%3A%2F%2Fa.dev%2Fx.png%22%5D`,
+      `${API}/renderPipeline?pipelineId=p1&redirect=true&siloId=s1&prompt=a+b&variables=%7B%22n%22%3A2%2C%22theme%22%3A%22dark%22%7D&metadata=%7B%22userId%22%3A%22u1%22%7D&version=3&aspectRatio=16%3A9&duration=%7B%22step_video%22%3A6%7D&attachments=%5B%22https%3A%2F%2Fa.dev%2Fx.png%22%5D`,
     );
   });
 
@@ -83,7 +83,7 @@ describe("generated URLs are byte-for-byte stable", () => {
         ...full,
       }),
     ).toBe(
-      `${API}/renderVideo?bucketId=b1&aspectRatio=9%3A16&version=3&duration=6&original=true&variables=%7B%22theme%22%3A%22dark%22%2C%22n%22%3A2%7D&metadata=%7B%22userId%22%3A%22u1%22%7D&attachments=%5B%22https%3A%2F%2Fa.dev%2Fx.png%22%5D`,
+      `${API}/renderVideo?bucketId=b1&aspectRatio=9%3A16&version=3&duration=6&original=true&variables=%7B%22n%22%3A2%2C%22theme%22%3A%22dark%22%7D&metadata=%7B%22userId%22%3A%22u1%22%7D&attachments=%5B%22https%3A%2F%2Fa.dev%2Fx.png%22%5D`,
     );
   });
 
@@ -117,7 +117,7 @@ describe("generated URLs are byte-for-byte stable", () => {
         ...full,
       }),
     ).toBe(
-      `${API}/renderText?bucketId=b1&model=gemini-pro&version=1&variables=%7B%22theme%22%3A%22dark%22%2C%22n%22%3A2%7D&metadata=%7B%22userId%22%3A%22u1%22%7D&attachments=%5B%22https%3A%2F%2Fa.dev%2Fx.png%22%5D`,
+      `${API}/renderText?bucketId=b1&model=gemini-pro&version=1&variables=%7B%22n%22%3A2%2C%22theme%22%3A%22dark%22%7D&metadata=%7B%22userId%22%3A%22u1%22%7D&attachments=%5B%22https%3A%2F%2Fa.dev%2Fx.png%22%5D`,
     );
   });
 
@@ -199,7 +199,7 @@ describe("generated URLs are byte-for-byte stable", () => {
         ...full,
       }),
     ).toBe(
-      `${API}/renderAudio?bucketId=b1&audioSubtype=music&voice=Aoede&genre=synthwave&duration=15&negativePrompt=vocals&model=lyria&version=2&original=true&variables=%7B%22theme%22%3A%22dark%22%2C%22n%22%3A2%7D&metadata=%7B%22userId%22%3A%22u1%22%7D&attachments=%5B%22https%3A%2F%2Fa.dev%2Fx.png%22%5D`,
+      `${API}/renderAudio?bucketId=b1&audioSubtype=music&voice=Aoede&genre=synthwave&duration=15&negativePrompt=vocals&model=lyria&version=2&original=true&variables=%7B%22n%22%3A2%2C%22theme%22%3A%22dark%22%7D&metadata=%7B%22userId%22%3A%22u1%22%7D&attachments=%5B%22https%3A%2F%2Fa.dev%2Fx.png%22%5D`,
     );
   });
 
@@ -248,7 +248,7 @@ describe("generated URLs are byte-for-byte stable", () => {
         ...full,
       }),
     ).toBe(
-      `${API}/renderVector?bucketId=b1&aspectRatio=16%3A9&duration=4&model=gemini&version=2&original=true&variables=%7B%22theme%22%3A%22dark%22%2C%22n%22%3A2%7D&metadata=%7B%22userId%22%3A%22u1%22%7D&attachments=%5B%22https%3A%2F%2Fa.dev%2Fx.png%22%5D`,
+      `${API}/renderVector?bucketId=b1&aspectRatio=16%3A9&duration=4&model=gemini&version=2&original=true&variables=%7B%22n%22%3A2%2C%22theme%22%3A%22dark%22%7D&metadata=%7B%22userId%22%3A%22u1%22%7D&attachments=%5B%22https%3A%2F%2Fa.dev%2Fx.png%22%5D`,
     );
   });
 
@@ -333,6 +333,42 @@ describe("generated URLs are byte-for-byte stable", () => {
       }),
     ).toBe(
       buildImageUrl({ bucketId: "b1", colors: [{ hex: "#FF5500" }] }),
+    );
+  });
+
+  it("object params ignore key order at every depth, including step maps", () => {
+    const written = buildImageUrl({
+      bucketId: "b1",
+      variables: { theme: "dark", n: 2, "10": "x", "2": "y" },
+      metadata: { user: { name: "a", id: 1 }, tags: [{ b: 1, a: 2 }] },
+    });
+    const reordered = buildImageUrl({
+      bucketId: "b1",
+      variables: { "2": "y", n: 2, "10": "x", theme: "dark" },
+      metadata: { tags: [{ a: 2, b: 1 }], user: { id: 1, name: "a" } },
+    });
+    expect(reordered).toBe(written);
+    expect(written).toContain(
+      `variables=${encodeURIComponent('{"2":"y","10":"x","n":2,"theme":"dark"}')}`,
+    );
+
+    const pipelineA = buildImageUrl({
+      pipelineId: "p1",
+      aspectRatio: { s2: "16:9", s1: "1:1" },
+      duration: { s2: 4, s1: 8 },
+    });
+    const pipelineB = buildImageUrl({
+      pipelineId: "p1",
+      aspectRatio: { s1: "1:1", s2: "16:9" },
+      duration: { s1: 8, s2: 4 },
+    });
+    expect(pipelineA).toBe(pipelineB);
+  });
+
+  it("dates and other non-plain objects in metadata still serialize like JSON.stringify", () => {
+    const at = new Date("2026-01-02T03:04:05.000Z");
+    expect(buildImageUrl({ bucketId: "b1", metadata: { at } })).toContain(
+      `metadata=${encodeURIComponent('{"at":"2026-01-02T03:04:05.000Z"}')}`,
     );
   });
 });
