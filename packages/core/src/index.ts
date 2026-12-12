@@ -368,18 +368,19 @@ function endpoint(name: string, baseUrl?: string): string {
 
 type QueryValue = string | number | boolean | object | null | undefined;
 
-// Returns a copy of a JSON value with object keys sorted and undefined entries
-// dropped, so the key order a caller writes never changes the URL. Array order
-// is kept because it is meaningful. Swift's serializers emit the same sorted
-// order (see SlopURLBuilder.swift).
+// Returns a copy of a JSON value with the keys of every plain object sorted and
+// undefined entries dropped, so the order a caller writes keys in never changes
+// a URL. Array order is kept because it is meaningful; other objects (Date, or
+// anything with toJSON) are left for JSON.stringify. Swift sorts the same way
+// (`canonicalJSONOrder` in SlopURLBuilder.swift).
 function canonicalJson<T>(value: T): T {
   if (Array.isArray(value)) {
     return value.map((item) => canonicalJson(item)) as T;
   }
-  if (value !== null && typeof value === "object") {
+  if (isPlainObject(value)) {
     const sorted: Record<string, unknown> = {};
     for (const key of Object.keys(value).sort()) {
-      const entry = (value as Record<string, unknown>)[key];
+      const entry = value[key];
       if (entry !== undefined) sorted[key] = canonicalJson(entry);
     }
     return sorted as T;
@@ -387,16 +388,25 @@ function canonicalJson<T>(value: T): T {
   return value;
 }
 
+function isPlainObject(value: unknown): value is Record<string, unknown> {
+  if (value === null || typeof value !== "object") return false;
+  const proto = Object.getPrototypeOf(value);
+  return proto === Object.prototype || proto === null;
+}
+
 // Serializes params in the given order, skipping empty values (undefined, null,
-// false, "", 0, and empty objects/arrays); objects are JSON-encoded. The order
-// is part of each URL's cache identity, so don't reorder entries in callers
-// (see test/url-stability.test.ts).
+// false, "", 0, and empty objects/arrays); objects are JSON-encoded with their
+// keys sorted (see canonicalJson). The param order is part of each URL's cache
+// identity, so don't reorder entries in callers (see test/url-stability.test.ts).
 function toQuery(entries: Array<[string, QueryValue]>): string {
   const params = new URLSearchParams();
   for (const [key, value] of entries) {
     if (!value) continue;
     if (typeof value === "object") {
-      if (Object.keys(value).length > 0) params.set(key, JSON.stringify(value));
+      const canonical = canonicalJson(value);
+      if (Object.keys(canonical).length > 0) {
+        params.set(key, JSON.stringify(canonical));
+      }
     } else {
       params.set(key, String(value));
     }
@@ -1188,9 +1198,9 @@ export function buildImageUrl(options: SlopImageOptions): string {
         ["background", options.background],
         ["thinkingLevel", options.thinkingLevel],
         ["googleSearch", options.googleSearch],
-        ["colors", canonicalJson(options.colors)],
-        ["fonts", canonicalJson(options.fonts)],
-        ["brandKit", canonicalJson(options.brandKit)],
+        ["colors", options.colors],
+        ["fonts", options.fonts],
+        ["brandKit", options.brandKit],
       ]);
   return `${endpoint("renderImage", baseUrl)}?${query}`;
 }

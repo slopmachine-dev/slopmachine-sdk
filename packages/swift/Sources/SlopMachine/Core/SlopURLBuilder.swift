@@ -164,15 +164,27 @@ internal func serializeVariableValue(_ value: SlopVariableValue) -> String {
     }
 }
 
+/// Orders object entries the way `canonicalJson` in `@slopmachine/core` does before
+/// `JSON.stringify`: keys sorted by UTF-16 code units (JavaScript's default `sort()`), then
+/// integer-like keys moved first in ascending numeric order, as JavaScript objects enumerate them.
+/// The order callers write keys in therefore never changes a URL.
+internal func canonicalJSONOrder<T>(_ entries: [T], key: (T) -> String) -> [T] {
+    let sorted = entries.sorted { key($0).utf16.lexicographicallyPrecedes(key($1).utf16) }
+    return jsPropertyOrder(sorted, key: key)
+}
+
 internal func serializeVariables(_ variables: SlopVariables) -> String? {
     guard !variables.entries.isEmpty else { return nil }
-    let parts = variables.entries.map { entry in
+    let parts = canonicalJSONOrder(variables.entries, key: \.key).map { entry in
         "\(encodeJSONStringLiteral(entry.key)):\(serializeVariableValue(entry.value))"
     }
     return "{\(parts.joined(separator: ","))}"
 }
 
-internal func serializeJSONValue(_ value: SlopJSONValue) -> String {
+/// Serializes a JSON value exactly like `JSON.stringify`. With `canonical`, object keys are
+/// written in `canonicalJSONOrder` at every depth (used for URL parameters); otherwise they keep
+/// their insertion order (used for request bodies).
+internal func serializeJSONValue(_ value: SlopJSONValue, canonical: Bool = false) -> String {
     switch value {
     case .string(let s):
         return encodeJSONStringLiteral(s)
@@ -183,10 +195,11 @@ internal func serializeJSONValue(_ value: SlopJSONValue) -> String {
     case .bool(let b):
         return b ? "true" : "false"
     case .array(let items):
-        return "[\(items.map(serializeJSONValue).joined(separator: ","))]"
+        return "[\(items.map { serializeJSONValue($0, canonical: canonical) }.joined(separator: ","))]"
     case .object(let obj):
-        let parts = obj.entries.map { entry in
-            "\(encodeJSONStringLiteral(entry.key)):\(serializeJSONValue(entry.value))"
+        let entries = canonical ? canonicalJSONOrder(obj.entries, key: \.key) : obj.entries
+        let parts = entries.map { entry in
+            "\(encodeJSONStringLiteral(entry.key)):\(serializeJSONValue(entry.value, canonical: canonical))"
         }
         return "{\(parts.joined(separator: ","))}"
     case .null:
@@ -196,7 +209,7 @@ internal func serializeJSONValue(_ value: SlopJSONValue) -> String {
 
 internal func serializeMetadata(_ metadata: SlopMetadata) -> String? {
     guard !metadata.entries.isEmpty else { return nil }
-    return serializeJSONValue(.object(metadata))
+    return serializeJSONValue(.object(metadata), canonical: true)
 }
 
 internal func serializeAttachments(_ attachments: [String]) -> String? {
@@ -205,8 +218,8 @@ internal func serializeAttachments(_ attachments: [String]) -> String? {
 }
 
 // Directive objects are emitted with their keys in sorted order, matching
-// `canonicalJson` in @slopmachine/core, so the order a caller writes keys in
-// never changes the URL. Keep each serializer's keys alphabetical.
+// `canonicalJson` in @slopmachine/core (see `canonicalJSONOrder`). Keep each
+// serializer's keys alphabetical.
 
 private func serializeColorDirective(_ color: ImageColorDirective) -> String {
     var parts: [String] = ["\"hex\":\(encodeJSONStringLiteral(color.hex))"]

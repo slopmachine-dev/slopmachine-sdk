@@ -50,7 +50,7 @@ describe("buildImageUrl", () => {
       model: "gemini-flash",
       version: "2",
       original: "true",
-      variables: '{"theme":"dark","count":3}',
+      variables: '{"count":3,"theme":"dark"}',
       metadata: '{"userId":"u1"}',
       attachments: '["https://a.dev/x.png"]',
     });
