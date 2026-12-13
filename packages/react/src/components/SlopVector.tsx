@@ -89,7 +89,7 @@ export interface SlopVectorProps
  * />
  * ```
  *
- * @version 1.6.0
+ * @version 1.7.0
  */
 export const SlopVector: React.FC<SlopVectorProps> = ({
   bucketId,

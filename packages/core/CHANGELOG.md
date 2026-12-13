@@ -1,5 +1,11 @@
 # @slopmachine/core
 
+## 1.7.0
+
+### Minor Changes
+
+- 1d62600: Remove deprecated `thinkingLevel` (`ImageThinkingLevel`) option and `ImageGenerationStepConfig.quality` across Core, React, Svelte, Swift, docs, and plugin step references.
+
 ## 1.6.0
 
 ### Minor Changes

@@ -54,7 +54,7 @@ export interface SlopTextProps
  * />
  * ```
  *
- * @version 1.6.0
+ * @version 1.7.0
  */
 export const SlopText = React.forwardRef<HTMLDivElement, SlopTextProps>(
   (
