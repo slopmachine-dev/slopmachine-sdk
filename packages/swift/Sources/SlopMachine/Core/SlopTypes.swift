@@ -135,13 +135,6 @@ public enum ImageBackgroundMode: String, CaseIterable, Codable, Sendable, Hashab
     case opaque = "opaque"
 }
 
-/// Reasoning budget levels supported by Nano Banana 3 image models.
-public enum ImageThinkingLevel: String, CaseIterable, Codable, Sendable, Hashable {
-    case minimal = "minimal"
-    case medium = "medium"
-    case high = "high"
-}
-
 /// Font style directive for typography rendered inside generated images.
 public enum ImageFontStyle: String, CaseIterable, Codable, Sendable, Hashable {
     case normal = "normal"
@@ -310,11 +303,9 @@ public enum PipelineStepType: String, CaseIterable, Codable, Sendable, Hashable 
 public struct ImageGenerationStepConfig: Sendable, Codable, Equatable, Hashable {
     public var prompt: String?
     public var negativePrompt: String?
-    public var quality: String?
     public var aspectRatio: ImageAspectRatio?
     public var imageSize: ImageSize?
     public var background: ImageBackgroundMode?
-    public var thinkingLevel: ImageThinkingLevel?
     public var colors: [ImageColorDirective]?
     public var fonts: [ImageFontDirective]?
     public var brandKit: ImageBrandKitDirective?
@@ -323,11 +314,9 @@ public struct ImageGenerationStepConfig: Sendable, Codable, Equatable, Hashable 
     public init(
         prompt: String? = nil,
         negativePrompt: String? = nil,
-        quality: String? = nil,
         aspectRatio: ImageAspectRatio? = nil,
         imageSize: ImageSize? = nil,
         background: ImageBackgroundMode? = nil,
-        thinkingLevel: ImageThinkingLevel? = nil,
         colors: [ImageColorDirective]? = nil,
         fonts: [ImageFontDirective]? = nil,
         brandKit: ImageBrandKitDirective? = nil,
@@ -335,11 +324,9 @@ public struct ImageGenerationStepConfig: Sendable, Codable, Equatable, Hashable 
     ) {
         self.prompt = prompt
         self.negativePrompt = negativePrompt
-        self.quality = quality
         self.aspectRatio = aspectRatio
         self.imageSize = imageSize
         self.background = background
-        self.thinkingLevel = thinkingLevel
         self.colors = colors
         self.fonts = fonts
         self.brandKit = brandKit
@@ -356,7 +343,6 @@ public struct ImageTransformationStepConfig: Sendable, Codable, Equatable, Hasha
     public var aspectRatio: String?
     public var imageSize: ImageSize?
     public var background: ImageBackgroundMode?
-    public var thinkingLevel: ImageThinkingLevel?
     public var colors: [ImageColorDirective]?
     public var fonts: [ImageFontDirective]?
     public var brandKit: ImageBrandKitDirective?
@@ -370,7 +356,6 @@ public struct ImageTransformationStepConfig: Sendable, Codable, Equatable, Hasha
         aspectRatio: String? = nil,
         imageSize: ImageSize? = nil,
         background: ImageBackgroundMode? = nil,
-        thinkingLevel: ImageThinkingLevel? = nil,
         colors: [ImageColorDirective]? = nil,
         fonts: [ImageFontDirective]? = nil,
         brandKit: ImageBrandKitDirective? = nil,
@@ -383,7 +368,6 @@ public struct ImageTransformationStepConfig: Sendable, Codable, Equatable, Hasha
         self.aspectRatio = aspectRatio
         self.imageSize = imageSize
         self.background = background
-        self.thinkingLevel = thinkingLevel
         self.colors = colors
         self.fonts = fonts
         self.brandKit = brandKit
@@ -437,7 +421,6 @@ public struct LayeredSvgStepConfig: Sendable, Codable, Equatable, Hashable {
     public var aspectRatio: ImageAspectRatio?
     public var imageSize: ImageSize?
     public var background: ImageBackgroundMode?
-    public var thinkingLevel: ImageThinkingLevel?
     public var colors: [ImageColorDirective]?
     public var fonts: [ImageFontDirective]?
     public var brandKit: ImageBrandKitDirective?
@@ -448,7 +431,6 @@ public struct LayeredSvgStepConfig: Sendable, Codable, Equatable, Hashable {
         aspectRatio: ImageAspectRatio? = nil,
         imageSize: ImageSize? = nil,
         background: ImageBackgroundMode? = nil,
-        thinkingLevel: ImageThinkingLevel? = nil,
         colors: [ImageColorDirective]? = nil,
         fonts: [ImageFontDirective]? = nil,
         brandKit: ImageBrandKitDirective? = nil,
@@ -458,7 +440,6 @@ public struct LayeredSvgStepConfig: Sendable, Codable, Equatable, Hashable {
         self.aspectRatio = aspectRatio
         self.imageSize = imageSize
         self.background = background
-        self.thinkingLevel = thinkingLevel
         self.colors = colors
         self.fonts = fonts
         self.brandKit = brandKit
@@ -470,7 +451,6 @@ public struct LayeredSvgStepConfig: Sendable, Codable, Equatable, Hashable {
 public struct ImageLayerDecompositionStepConfig: Sendable, Codable, Equatable, Hashable {
     public var prompt: String?
     public var targetLayerCount: Int?
-    public var thinkingLevel: ImageThinkingLevel?
     public var blackPoint: Int?
     public var preserveUnoccludedBackground: Bool?
     public var backgroundMaskDilationPx: Int?
@@ -478,14 +458,12 @@ public struct ImageLayerDecompositionStepConfig: Sendable, Codable, Equatable, H
     public init(
         prompt: String? = nil,
         targetLayerCount: Int? = nil,
-        thinkingLevel: ImageThinkingLevel? = nil,
         blackPoint: Int? = nil,
         preserveUnoccludedBackground: Bool? = nil,
         backgroundMaskDilationPx: Int? = nil
     ) {
         self.prompt = prompt
         self.targetLayerCount = targetLayerCount
-        self.thinkingLevel = thinkingLevel
         self.blackPoint = blackPoint
         self.preserveUnoccludedBackground = preserveUnoccludedBackground
         self.backgroundMaskDilationPx = backgroundMaskDilationPx
@@ -499,33 +477,28 @@ public struct DepthMapStepConfig: Sendable, Codable, Equatable, Hashable {
     public var maxDepthMeters: Double?
     public var colormap: DepthColormap?
     public var invert: Bool?
-    public var thinkingLevel: ImageThinkingLevel?
 
     public init(
         prompt: String? = nil,
         mode: DepthPerceptionMode? = nil,
         maxDepthMeters: Double? = nil,
         colormap: DepthColormap? = nil,
-        invert: Bool? = nil,
-        thinkingLevel: ImageThinkingLevel? = nil
+        invert: Bool? = nil
     ) {
         self.prompt = prompt
         self.mode = mode
         self.maxDepthMeters = maxDepthMeters
         self.colormap = colormap
         self.invert = invert
-        self.thinkingLevel = thinkingLevel
     }
 }
 
 /// Step configuration for `normal_map` perception steps.
 public struct NormalMapStepConfig: Sendable, Codable, Equatable, Hashable {
     public var prompt: String?
-    public var thinkingLevel: ImageThinkingLevel?
 
-    public init(prompt: String? = nil, thinkingLevel: ImageThinkingLevel? = nil) {
+    public init(prompt: String? = nil) {
         self.prompt = prompt
-        self.thinkingLevel = thinkingLevel
     }
 }
 
@@ -962,9 +935,6 @@ public struct SlopImageOptions: Sendable, Equatable, Hashable {
     /// Background transparency mode (`"auto"`, `"transparent"`, or `"opaque"`, buckets only).
     public var background: ImageBackgroundMode?
 
-    /// Model reasoning budget (`"minimal"`, `"medium"`, or `"high"`, buckets only).
-    public var thinkingLevel: ImageThinkingLevel?
-
     /// Enable Google Image Search grounding (buckets only).
     public var googleSearch: Bool?
 
@@ -994,7 +964,6 @@ public struct SlopImageOptions: Sendable, Equatable, Hashable {
         attachments: [String]? = nil,
         imageSize: ImageSize? = nil,
         background: ImageBackgroundMode? = nil,
-        thinkingLevel: ImageThinkingLevel? = nil,
         googleSearch: Bool? = nil,
         colors: [ImageColorDirective]? = nil,
         fonts: [ImageFontDirective]? = nil,
@@ -1015,7 +984,6 @@ public struct SlopImageOptions: Sendable, Equatable, Hashable {
         self.attachments = attachments
         self.imageSize = imageSize
         self.background = background
-        self.thinkingLevel = thinkingLevel
         self.googleSearch = googleSearch
         self.colors = colors
         self.fonts = fonts

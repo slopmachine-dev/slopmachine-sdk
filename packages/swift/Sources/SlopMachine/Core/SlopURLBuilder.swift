@@ -391,7 +391,6 @@ public func buildImageUrlString(_ options: SlopImageOptions) -> String {
         tracker.warnOnceIfNeeded(key: "attachments", isSet: !(options.attachments?.isEmpty ?? true))
         tracker.warnOnceIfNeeded(key: "imageSize", isSet: options.imageSize != nil)
         tracker.warnOnceIfNeeded(key: "background", isSet: options.background != nil)
-        tracker.warnOnceIfNeeded(key: "thinkingLevel", isSet: options.thinkingLevel != nil)
         tracker.warnOnceIfNeeded(key: "googleSearch", isSet: options.googleSearch == true)
         tracker.warnOnceIfNeeded(key: "colors", isSet: !(options.colors?.isEmpty ?? true))
         tracker.warnOnceIfNeeded(key: "fonts", isSet: !(options.fonts?.isEmpty ?? true))
@@ -427,7 +426,6 @@ public func buildImageUrlString(_ options: SlopImageOptions) -> String {
             ("attachments", .rawJSON(options.attachments.flatMap(serializeAttachments))),
             ("imageSize", .string(options.imageSize?.rawValue)),
             ("background", .string(options.background?.rawValue)),
-            ("thinkingLevel", .string(options.thinkingLevel?.rawValue)),
             ("googleSearch", .bool(options.googleSearch)),
             ("colors", .rawJSON(options.colors.flatMap(serializeColorDirectives))),
             ("fonts", .rawJSON(options.fonts.flatMap(serializeFontDirectives))),

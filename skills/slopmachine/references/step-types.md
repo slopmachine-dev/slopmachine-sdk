@@ -177,19 +177,15 @@ Generates high-quality images from text prompts and optional reference attachmen
     "aspectRatio": "1:1",
     "imageSize": "2K",
     "background": "auto",
-    "thinkingLevel": "medium",
     "googleSearch": false,
     "colors": [{ "hex": "#FF5500", "role": "accent" }],
     "fonts": [{ "family": "Inter", "weight": 700, "role": "headline" }],
     "brandKit": { "name": "Brand", "rules": ["crisp matte finish"] },
-    "quality": "fast",
     "negativePrompt": "photorealistic, blurry"
   }
   ```
   - `imageSize`: `"512"` | `"1K"` | `"2K"` | `"4K"` | `"8K"`
   - `background`: `"auto"` | `"transparent"` | `"opaque"`
-  - `thinkingLevel`: `"minimal"` | `"medium"` | `"high"`
-  - `quality`: `"fast"` (default) or `"high"`
 
 #### `image_transformation`
 Edits, in-paints, restyles, or alters an upstream or attached image.
@@ -205,8 +201,7 @@ Edits, in-paints, restyles, or alters an upstream or attached image.
     "subject": "the ceramic mug",
     "aspectRatio": "16:9",
     "imageSize": "2K",
-    "background": "auto",
-    "thinkingLevel": "medium"
+    "background": "auto"
   }
   ```
 
@@ -249,7 +244,6 @@ Splits an upstream image into a clean-plate `Layer 0` background (`backgroundUrl
   {
     "prompt": "split foreground character, props, and clean-plate background",
     "targetLayerCount": 3,
-    "thinkingLevel": "high",
     "preserveUnoccludedBackground": true,
     "backgroundMaskDilationPx": 8
   }
@@ -266,8 +260,7 @@ Estimates a relative (`grayscale`) or physical-metric depth map from an upstream
   {
     "mode": "relative",
     "colormap": "grayscale",
-    "invert": false,
-    "thinkingLevel": "medium"
+    "invert": false
   }
   ```
 
@@ -280,7 +273,7 @@ Estimates a tangent-space surface normal map from an upstream image for relighti
 - **`config` Schema**:
   ```json
   {
-    "thinkingLevel": "medium"
+    "prompt": "optional camera-space surface guidance"
   }
   ```
 

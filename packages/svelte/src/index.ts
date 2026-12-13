@@ -29,7 +29,6 @@ export type {
   ImageLayerDecompositionStepConfig,
   ImageSize,
   ImageStepStyleOptions,
-  ImageThinkingLevel,
   ImageTransformationStepConfig,
   ImageUpscaleStepConfig,
   ImageUpscaleTargetSize,

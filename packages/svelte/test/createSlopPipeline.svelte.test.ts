@@ -304,7 +304,6 @@ describe("createSlopPipeline", () => {
         aspectRatio: "1:8",
         imageSize: "512",
         background: "opaque",
-        thinkingLevel: "minimal",
         googleSearch: true,
         colors: [{ hex: "#00FFAA", role: "primary" }],
       },
