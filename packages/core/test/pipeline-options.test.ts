@@ -287,7 +287,6 @@ describe("resolveCssAspectRatio", () => {
       pipelineId: "p",
       imageSize: "4K",
       background: "transparent",
-      thinkingLevel: "high",
       googleSearch: true,
       colors: [{ hex: "#FF5500" }],
       fonts: [{ family: "Inter" }],
@@ -297,7 +296,6 @@ describe("resolveCssAspectRatio", () => {
     expect(warn.mock.calls.map((c) => c[0])).toEqual([
       '[slopmachine] "imageSize" is only supported for buckets (bucketId) and is ignored when pipelineId is set.',
       '[slopmachine] "background" is only supported for buckets (bucketId) and is ignored when pipelineId is set.',
-      '[slopmachine] "thinkingLevel" is only supported for buckets (bucketId) and is ignored when pipelineId is set.',
       '[slopmachine] "googleSearch" is only supported for buckets (bucketId) and is ignored when pipelineId is set.',
       '[slopmachine] "colors" is only supported for buckets (bucketId) and is ignored when pipelineId is set.',
       '[slopmachine] "fonts" is only supported for buckets (bucketId) and is ignored when pipelineId is set.',

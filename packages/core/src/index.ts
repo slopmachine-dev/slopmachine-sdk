@@ -66,11 +66,6 @@ export type ImageUpscaleTargetSize = "2K" | "4K" | "8K";
 export type ImageBackgroundMode = "auto" | "transparent" | "opaque";
 
 /**
- * Reasoning budget levels supported by Nano Banana 3 image models.
- */
-export type ImageThinkingLevel = "minimal" | "medium" | "high";
-
-/**
  * Font style directive for typography rendered inside generated images.
  */
 export type ImageFontStyle = "normal" | "italic";
@@ -187,8 +182,6 @@ export interface ImageStepStyleOptions {
   imageSize?: ImageSize;
   /** Background mode (`"auto" | "transparent" | "opaque"`). */
   background?: ImageBackgroundMode;
-  /** Model reasoning budget (`"minimal" | "medium" | "high"`). */
-  thinkingLevel?: ImageThinkingLevel;
   /** Exact `#RRGGBB` color directives. */
   colors?: ImageColorDirective[];
   /** Named typography directives. */
@@ -207,8 +200,6 @@ export interface ImageGenerationStepConfig extends ImageStepStyleOptions {
   prompt?: string;
   /** Elements or artifacts to avoid. */
   negativePrompt?: string;
-  /** Quality preset (`"fast"` or `"high"`). */
-  quality?: "fast" | "high";
   /** Output aspect ratio across all 14 official NB3 ratios. */
   aspectRatio?: ImageAspectRatio;
 }
@@ -277,8 +268,6 @@ export interface ImageLayerDecompositionStepConfig {
   prompt?: string;
   /** Target number of semantic layers (hint to the model). */
   targetLayerCount?: number;
-  /** Reasoning budget (`"minimal" | "medium" | "high"`). */
-  thinkingLevel?: ImageThinkingLevel;
   /** Alpha threshold (`0..254`) below which foreground fringe noise is zeroed. */
   blackPoint?: number;
   /** Preserves exact original pixels on unoccluded background areas via dilated foreground alpha masking. */
@@ -301,8 +290,6 @@ export interface DepthMapStepConfig {
   colormap?: DepthColormap;
   /** Flip depth polarity when true. */
   invert?: boolean;
-  /** Reasoning budget (`"minimal" | "medium" | "high"`). */
-  thinkingLevel?: ImageThinkingLevel;
 }
 
 /**
@@ -311,8 +298,6 @@ export interface DepthMapStepConfig {
 export interface NormalMapStepConfig {
   /** Optional additional steering instructions. */
   prompt?: string;
-  /** Reasoning budget (`"minimal" | "medium" | "high"`). */
-  thinkingLevel?: ImageThinkingLevel;
 }
 
 /**
@@ -912,10 +897,6 @@ export interface SlopImageOptions {
    */
   background?: ImageBackgroundMode;
   /**
-   * Model reasoning budget (`"minimal" | "medium" | "high"`, buckets only).
-   */
-  thinkingLevel?: ImageThinkingLevel;
-  /**
    * Enable Google Image Search grounding (buckets only).
    */
   googleSearch?: boolean;
@@ -1163,7 +1144,6 @@ export function buildImageUrl(options: SlopImageOptions): string {
       "original",
       "imageSize",
       "background",
-      "thinkingLevel",
       "googleSearch",
       "colors",
       "fonts",
@@ -1196,7 +1176,6 @@ export function buildImageUrl(options: SlopImageOptions): string {
         ["attachments", attachments],
         ["imageSize", options.imageSize],
         ["background", options.background],
-        ["thinkingLevel", options.thinkingLevel],
         ["googleSearch", options.googleSearch],
         ["colors", options.colors],
         ["fonts", options.fonts],

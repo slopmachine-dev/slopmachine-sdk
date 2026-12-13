@@ -520,7 +520,6 @@ describe("SlopAudio and SlopVector React components", () => {
             aspectRatio="8:1"
             imageSize="4K"
             background="transparent"
-            thinkingLevel="high"
             googleSearch={true}
             colors={[{ hex: "#FF5500", role: "accent" }]}
             fonts={[{ family: "Inter", weight: 700 }]}
@@ -542,7 +541,6 @@ describe("SlopAudio and SlopVector React components", () => {
     expect(img?.getAttribute("src")).toContain("aspectRatio=8%3A1");
     expect(img?.getAttribute("src")).toContain("imageSize=4K");
     expect(img?.getAttribute("src")).toContain("background=transparent");
-    expect(img?.getAttribute("src")).toContain("thinkingLevel=high");
     expect(img?.getAttribute("src")).toContain("googleSearch=true");
     expect(img?.getAttribute("width")).toBe("3072");
     expect(img?.getAttribute("height")).toBe("384");

@@ -90,7 +90,6 @@ describe("buildImageUrl", () => {
         aspectRatio: "4:1",
         imageSize: "8K",
         background: "transparent",
-        thinkingLevel: "medium",
         googleSearch: false,
         colors: [],
         fonts: [],
@@ -102,7 +101,6 @@ describe("buildImageUrl", () => {
       aspectRatio: "4:1",
       imageSize: "8K",
       background: "transparent",
-      thinkingLevel: "medium",
     });
 
     const dims8x1 = resolveAspectRatioDimensions("8:1", "1:1");
