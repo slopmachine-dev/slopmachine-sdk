@@ -34,15 +34,15 @@
     "url": "git+https://github.com/slopmachine-dev/slopmachine-sdk.git"
   },
   "devDependencies": {
-    "@types/node": "^26.6.11",
-    "jsdom": "^31.0.1",
+    "@types/node": "^26.6.12",
+    "jsdom": "^31.2.0",
     "tsup": "^9.0.0",
     "typescript": "~6.0.3",
     "vitest": "^5.1.2"
   },
   "dependencies": {
     "dompurify": "^3.5.1",
-    "marked": "^18.4.0"
+    "marked": "^18.4.1"
   },
   "license": "MIT",
   "files": [
