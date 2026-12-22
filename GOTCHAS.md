@@ -240,3 +240,12 @@ When adding a new entry, use the following structure:
 - **Symptoms / Error:** With layered SVGs rendered via `innerHTML` / `{@html}`, a generated `<style>` (e.g. `.cls-1{fill:#fff}`, `text{...}`) restyles the rest of the page, and two vectors on one page that both use `id="clip0"` show the wrong clip paths, gradients or filters, because `url(#clip0)` resolves to the first match in the document.
 - **Root Cause:** Inline SVG shares the host document: its `<style>` rules are global and its `id`s share one namespace. Shadow DOM isn't enough, because Chrome ignores `@font-face` (from `@import`ed fonts) declared inside a shadow root.
 - **Solution / Workaround:** Render layered SVGs inside `<iframe sandbox="" srcdoc={buildSandboxedSvgDocument(svg)}>`. Give the iframe `color-scheme: normal`, or browsers paint an opaque backdrop behind it on dark-scheme pages, and `pointer-events: none` / `tabindex="-1"` so it behaves like an `<img>`. Put `role="img"` and `aria-label` on the wrapper and `aria-hidden` on the iframe.
+
+---
+
+### `svelte-check` fails with `SvelteCheckTs7Error: No Svelte file is part of the TypeScript program`
+
+- **Affected Area:** `packages/svelte`, `apps/demo-svelte`
+- **Symptoms / Error:** After moving to TypeScript 7, `svelte-check` reports the error above, plus `TS2307: Cannot find module './SlopImage.svelte'`.
+- **Root Cause:** TypeScript 7 reads `.svelte` files only through a content mapper registered in the tsconfig.
+- **Solution / Workaround:** Install `@sveltejs/ts-content-mapper` as a dev dependency and add `"contentMappers": [{ "package": "@sveltejs/ts-content-mapper", "include": ["src/**/*"] }]` at the top level of the tsconfig that includes the Svelte files. The root `typescript` stays on 6.0 because `typescript-eslint` doesn't support 7 yet.
