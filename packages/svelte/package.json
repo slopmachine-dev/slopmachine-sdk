@@ -36,6 +36,7 @@
   },
   "devDependencies": {
     "@sveltejs/package": "^3.0.3",
+    "@sveltejs/ts-content-mapper": "^0.2.2",
     "@sveltejs/vite-plugin-svelte": "^7.3.3",
     "jsdom": "^31.3.0",
     "svelte": "^5.61.1",
