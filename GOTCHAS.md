@@ -249,3 +249,12 @@ When adding a new entry, use the following structure:
 - **Symptoms / Error:** After moving to TypeScript 7, `svelte-check` reports the error above, plus `TS2307: Cannot find module './SlopImage.svelte'`.
 - **Root Cause:** TypeScript 7 reads `.svelte` files only through a content mapper registered in the tsconfig.
 - **Solution / Workaround:** Install `@sveltejs/ts-content-mapper` as a dev dependency and add `"contentMappers": [{ "package": "@sveltejs/ts-content-mapper", "include": ["src/**/*"] }]` at the top level of the tsconfig that includes the Svelte files. The root `typescript` stays on 6.0 because `typescript-eslint` doesn't support 7 yet.
+
+---
+
+### VitePress 1 holds `vite` at a vulnerable 5.x version
+
+- **Affected Area:** `apps/docs`, root `package.json` (`overrides`)
+- **Symptoms / Error:** Dependabot fails with `security_update_not_possible` for `vite` ("The latest possible version that can be installed is 5.4.21"), and `npm audit` reports `vite` and `esbuild` under `node_modules/vitepress`.
+- **Root Cause:** `vitepress@1.6.4` depends on `vite@^5.4.14`, and the security fixes only exist from `vite` 6.4.6. VitePress 2, which uses `vite` 8, is still in alpha.
+- **Solution / Workaround:** The root `overrides` entry gives VitePress alone `vite@^6.4.6`, which its `@vitejs/plugin-vue` 5 supports. VitePress 1 doesn't officially support `vite` 6, so run `npm run docs:build` after bumping either one. Remove the override once the docs move to a stable VitePress 2.
