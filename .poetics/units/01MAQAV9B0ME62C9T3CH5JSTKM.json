@@ -1,0 +1,32 @@
+{
+  "uid": "01MAQAV9B0ME62C9T3CH5JSTKM",
+  "kind": "component",
+  "framework": "svelte",
+  "name": "separator",
+  "location": {
+    "file": "apps/demo-svelte/src/lib/components/ui/separator/separator.svelte",
+    "export": "default"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:ef3310ca5c89bf4b5efd12918f95394b62dbb6051d103a7c16b2ed1697b30a95",
+      "interfaceHash": "b3:0db9369e909c847739c02802db85035afce6330d897456bc67a2df900facec36",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "align svelte demo",
+      "commit": "af13d912ee4b5ac75691ec146f16cb92df228847",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "medium",
+        "sources": [
+          "commit"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ]
+}

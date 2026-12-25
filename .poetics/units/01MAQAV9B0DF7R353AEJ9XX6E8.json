@@ -1,0 +1,35 @@
+{
+  "uid": "01MAQAV9B0DF7R353AEJ9XX6E8",
+  "kind": "type",
+  "framework": "none",
+  "name": "PipelineStepResult",
+  "location": {
+    "file": "packages/core/src/index.ts"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:c4153bd4f1d6045b71ff81b1bfecfb0e8d9009e22fa3660c829f386cac6e59ef",
+      "interfaceHash": "b3:e95046216ccfe364c602b24efcb2cb2f88c2bbe53d29b3d67adc054bf9459d31",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "add pipelines support to core, react, and svelte packages",
+      "deps": {
+        "01MAQAV9B0R2P8R5MEH4946DFC": "b3:003c1d178b5b014043ac5cf30515e2ff580316e1a3252143f4c1366c51862786",
+        "01MAQAV9B02DJW39EYBZ7MR2SH": "b3:aaf85da056539ff33aa5c6741654c937b58253cb6ffeb98843f81e64d03f797e"
+      },
+      "commit": "f90bdb2ec4002906db3e1f5b9d185de433fd85e8",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "medium",
+        "sources": [
+          "commit"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ]
+}

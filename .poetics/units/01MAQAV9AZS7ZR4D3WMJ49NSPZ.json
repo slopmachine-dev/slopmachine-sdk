@@ -1,0 +1,31 @@
+{
+  "uid": "01MAQAV9AZS7ZR4D3WMJ49NSPZ",
+  "kind": "function",
+  "framework": "none",
+  "name": "highlightCode",
+  "location": {
+    "file": "apps/demo-react/src/components/ui/code-block.tsx"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:f617c951c3afbdb3b312963e6d687fe3626f2ba6a456edd765136d8e8189bb38",
+      "interfaceHash": "b3:0458cceb5b2c51ceb91cd5b623f194c94e791c09794f974afd03425552e81b84",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "various improvements and fixes",
+      "commit": "3e2ceb60e3f8e8c423bae08240375f9fc207a7f1",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "medium",
+        "sources": [
+          "commit"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ]
+}

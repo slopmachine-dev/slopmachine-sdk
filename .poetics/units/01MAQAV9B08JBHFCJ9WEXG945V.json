@@ -1,0 +1,54 @@
+{
+  "uid": "01MAQAV9B08JBHFCJ9WEXG945V",
+  "kind": "function",
+  "framework": "none",
+  "name": "fetchRenderedText",
+  "location": {
+    "file": "packages/core/src/index.ts"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:baa955829e5f3eb1965f25b9e6a6440a4be88bd8e0178864a6b6d4da92f80d45",
+      "interfaceHash": "b3:20849c985f4604c43ef17b98090da6f3c39cb962bf606cf91d0b3067efe33999",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Fetches generated text from a URL produced by `buildTextUrl`.\n\nBypasses the HTTP cache, so remounting always shows the latest result.\n\nComponent polish (React and Svelte):",
+      "links": [
+        {
+          "kind": "changeset",
+          "ref": ".changeset/component-polish.md"
+        },
+        {
+          "kind": "github-pr",
+          "ref": "#49"
+        }
+      ],
+      "commit": "56eaf03cb19200357ed86a239c3bd8b2e51956b2",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "changeset",
+          "commit",
+          "comment",
+          "test"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Fetches generated text from a URL produced by `buildTextUrl`.\n\nBypasses the HTTP cache, so remounting always shows the latest result.",
+  "docsAgainst": "b3:baa955829e5f3eb1965f25b9e6a6440a4be88bd8e0178864a6b6d4da92f80d45",
+  "tests": [
+    {
+      "file": "packages/core/test/network.test.ts",
+      "via": "static"
+    }
+  ]
+}

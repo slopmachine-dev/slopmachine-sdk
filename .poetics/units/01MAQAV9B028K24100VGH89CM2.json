@@ -1,0 +1,43 @@
+{
+  "uid": "01MAQAV9B028K24100VGH89CM2",
+  "kind": "function",
+  "framework": "none",
+  "name": "registerDeviceClient",
+  "location": {
+    "file": "packages/core/src/cli.ts"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:94d77efa140d0624878d3c8e90bf9c22d2033d57906ae1d61e4be007afce3e5d",
+      "interfaceHash": "b3:b10bb688e0ff2022b161a32fefd5633b040f43fc33fc4b201f71b3852c29b589",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Registers a public OAuth client for the device authorization grant (RFC 7591).\nDevice-only clients need no redirect URIs.\n\nCLI sign-in now uses the OAuth device authorization grant (RFC 8628) instead of the `/api/auth/agent-handshake` endpoints, which the server never shipped, so `npx @slopmachine/core init` / `login` works again, including over SSH and on machines without a browser. The CLI prints `https://slopmachine.dev/device` and a code, polls `/oauth/token`, and stores the sign-in (access and rotating refresh token) in `~/.config/slopmachine/credentials.json` (mode 0600). The new `npx @slopmachine/core token` command prints a valid access token and refreshes it when it is within a day of expiry: `export SLOPMACHINE_API_KEY=\"$(npx @slopmachine/core token)\"`. The Agent Skill and docs now describe the device flow for agents.",
+      "links": [
+        {
+          "kind": "changeset",
+          "ref": ".changeset/cli-device-authorization-grant.md"
+        }
+      ],
+      "commit": "a0401d1897cd7053e46ee3c327aa885426eff6c4",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "changeset",
+          "commit",
+          "comment"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Registers a public OAuth client for the device authorization grant (RFC 7591).\nDevice-only clients need no redirect URIs.",
+  "docsAgainst": "b3:94d77efa140d0624878d3c8e90bf9c22d2033d57906ae1d61e4be007afce3e5d"
+}

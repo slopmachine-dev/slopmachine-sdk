@@ -1,0 +1,32 @@
+{
+  "uid": "01MAQAV9AZZNRYGK7N0EWBFED8",
+  "kind": "function",
+  "framework": "none",
+  "name": "highlightCode",
+  "location": {
+    "file": "apps/demo-svelte/src/lib/components/ui/code-block/CodeBlock.svelte"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:3ab1f6f45b43383e60f32565db81e3bfa7251e2892150cd63d1034b1e28d9199",
+      "interfaceHash": "b3:e50730bce93d6ff8188104ff214b86fca0a1ac1b86f3b7799e0052af3dad28be",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "align svelte demo",
+      "commit": "af13d912ee4b5ac75691ec146f16cb92df228847",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "medium",
+        "sources": [
+          "commit"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "owner": "01MAQAV9AZ91791NKCGQQMMAJY"
+}

@@ -1,0 +1,55 @@
+{
+  "uid": "01MAQAV9B0BFJJX7T7DQJYC0P1",
+  "kind": "function",
+  "framework": "none",
+  "name": "startDeviceAuthorization",
+  "location": {
+    "file": "packages/core/src/cli.ts"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:c7f946bf1339c2316e03d1b50ffc2e4ed43272622b106b892a551511ba46f298",
+      "interfaceHash": "b3:b5f6eab02ab907f8f208f2a5d178eaaf2ed37ef7fa0a1d3349e9be5d14cf54c8",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Starts the OAuth device authorization grant (RFC 8628): registers a client\nunless `clientId` is given, then asks `/oauth/device_authorization` for a\ndevice code and a user code.\n\nCLI sign-in now uses the OAuth device authorization grant (RFC 8628) instead of the `/api/auth/agent-handshake` endpoints, which the server never shipped, so `npx @slopmachine/core init` / `login` works again, including over SSH and on machines without a browser. The CLI prints `https://slopmachine.dev/device` and a code, polls `/oauth/token`, and stores the sign-in (access and rotating refresh token) in `~/.config/slopmachine/credentials.json` (mode 0600). The new `npx @slopmachine/core token` command prints a valid access token and refreshes it when it is within a day of expiry: `export SLOPMACHINE_API_KEY=\"$(npx @slopmachine/core token)\"`. The Agent Skill and docs now describe the device flow for agents.",
+      "deps": {
+        "01MAQAV9B0SQ6RJ1SZJ5XT4558": "b3:986b3649b74840d7ebfa98173627afab002c8cc05faeb5f0916fd4c1d0c08867",
+        "01MAQAV9B028K24100VGH89CM2": "b3:94d77efa140d0624878d3c8e90bf9c22d2033d57906ae1d61e4be007afce3e5d",
+        "01MAQAV9B0EC1AXCKRX3K19APG": "b3:8b41aff57c127d535b2e3fe892ce191a5e0093103da5251512c298ef3287d27e"
+      },
+      "links": [
+        {
+          "kind": "changeset",
+          "ref": ".changeset/cli-device-authorization-grant.md"
+        }
+      ],
+      "commit": "a0401d1897cd7053e46ee3c327aa885426eff6c4",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "changeset",
+          "commit",
+          "comment",
+          "test"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Starts the OAuth device authorization grant (RFC 8628): registers a client\nunless `clientId` is given, then asks `/oauth/device_authorization` for a\ndevice code and a user code.",
+  "docsAgainst": "b3:c7f946bf1339c2316e03d1b50ffc2e4ed43272622b106b892a551511ba46f298",
+  "tests": [
+    {
+      "file": "packages/core/test/cli.test.ts",
+      "via": "static"
+    }
+  ]
+}

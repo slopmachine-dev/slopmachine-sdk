@@ -1,0 +1,54 @@
+{
+  "uid": "01MAQAV9B02NQWG93Q8SH2NX6E",
+  "kind": "function",
+  "framework": "none",
+  "name": "isInNpxCache",
+  "location": {
+    "file": "packages/core/src/cli.ts"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:3493995b8797eff366f9a3661e74d912f498b0b17c346c2be3f3b2cee9c841c8",
+      "interfaceHash": "b3:b9bc935ac2d1d4597c0f7ba6f41d4edf33491d22b85aa909e3662aa1cdc99bbf",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "True when `p` is inside npm's temporary `npx` cache (`~/.npm/_npx/...`).\n\nAdd open-source Slop Machine Agent Skill (`skills/slopmachine/SKILL.md` and `references/step-types.md`), a `slopmachine` CLI onboarding helper (`npx @slopmachine/core init` / `login`), and Agent Skill & MCP documentation. The CLI always talks to `https://slopmachine.dev`, writes MCP config that reads the key from the `SLOPMACHINE_API_KEY` environment variable instead of storing it, and is only available as a bin (not an import path).",
+      "links": [
+        {
+          "kind": "changeset",
+          "ref": ".changeset/open-source-agent-skill.md"
+        },
+        {
+          "kind": "github-pr",
+          "ref": "#84"
+        }
+      ],
+      "commit": "886444c382fd2fb0fa0102713aecb3c9fcc35839",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "changeset",
+          "commit",
+          "comment",
+          "test"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "True when `p` is inside npm's temporary `npx` cache (`~/.npm/_npx/...`).",
+  "docsAgainst": "b3:3493995b8797eff366f9a3661e74d912f498b0b17c346c2be3f3b2cee9c841c8",
+  "tests": [
+    {
+      "file": "packages/core/test/cli.test.ts",
+      "via": "static"
+    }
+  ]
+}

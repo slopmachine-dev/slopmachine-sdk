@@ -1,0 +1,32 @@
+{
+  "uid": "01MAQAV9B0KFM9ZKWWRNE2XJYM",
+  "kind": "component",
+  "framework": "svelte",
+  "name": "select-group-heading",
+  "location": {
+    "file": "apps/demo-svelte/src/lib/components/ui/select/select-group-heading.svelte",
+    "export": "default"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:a35e8b2e5047587c34dded7e21b080c339a36fe3921c101b1646b9920a1331f0",
+      "interfaceHash": "b3:e660c813cb983d3a65f0054dffad7ad25c0090982c3cf3fa893bde0b7014b3bf",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "align svelte demo",
+      "commit": "af13d912ee4b5ac75691ec146f16cb92df228847",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "medium",
+        "sources": [
+          "commit"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ]
+}

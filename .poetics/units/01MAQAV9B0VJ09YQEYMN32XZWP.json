@@ -1,0 +1,40 @@
+{
+  "uid": "01MAQAV9B0VJ09YQEYMN32XZWP",
+  "kind": "type",
+  "framework": "none",
+  "name": "CliCommand",
+  "location": {
+    "file": "packages/core/src/cli.ts"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:39a1535787a984c4514c94082560ba0446c2a559e7d84c8758fe02b2d459ceec",
+      "interfaceHash": "b3:e4005edcf35f91b90b47d3c5be0016718bebde1aa9834864064684ed48a17f36",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "CLI sign-in now uses the OAuth device authorization grant (RFC 8628) instead of the `/api/auth/agent-handshake` endpoints, which the server never shipped, so `npx @slopmachine/core init` / `login` works again, including over SSH and on machines without a browser. The CLI prints `https://slopmachine.dev/device` and a code, polls `/oauth/token`, and stores the sign-in (access and rotating refresh token) in `~/.config/slopmachine/credentials.json` (mode 0600). The new `npx @slopmachine/core token` command prints a valid access token and refreshes it when it is within a day of expiry: `export SLOPMACHINE_API_KEY=\"$(npx @slopmachine/core token)\"`. The Agent Skill and docs now describe the device flow for agents.",
+      "links": [
+        {
+          "kind": "changeset",
+          "ref": ".changeset/cli-device-authorization-grant.md"
+        }
+      ],
+      "commit": "a0401d1897cd7053e46ee3c327aa885426eff6c4",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "medium",
+        "sources": [
+          "changeset",
+          "commit"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ]
+}

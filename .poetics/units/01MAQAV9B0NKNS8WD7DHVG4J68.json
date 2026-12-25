@@ -1,0 +1,37 @@
+{
+  "uid": "01MAQAV9B0NKNS8WD7DHVG4J68",
+  "kind": "type",
+  "framework": "none",
+  "name": "SlopImageProps",
+  "location": {
+    "file": "packages/react/src/components/SlopImage.tsx"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:497d6036c1c2a76e59aae464037eb7ae5bafffff616588285049a0eb76ffd7b3",
+      "interfaceHash": "b3:b81222709aab0a5f7185c613964fa74d37670e7021a6ba60727f5b534a11a19c",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "intellisense update",
+      "deps": {
+        "01MAQAV9B0FDM9R9GY7D67QSRX": "b3:9fbbf186d8c8a75f906da9e2263e1eb92f8ee8810209c7aab3e00082acb67636",
+        "01MAQAV9B05PHG5N9BG6W2SHGZ": "b3:f0d68f147ae44bd32af400d33e08f250867f887528dcab78b6855f1264ec7351",
+        "01MAQAV9B0CC6X3K1ETC7VSMDY": "b3:c86948e8c88064f513e38e1daa51860aab93308bdd10ed481e273457575e9642",
+        "01MAQAV9B0SX2QK8AMEEYCYWQM": "b3:b46eff2e8f983b5722e8e7641d41bf2ba68ec828707f716a6ddbe8af958567b6"
+      },
+      "commit": "7070915d76e869db155eca8d8b93b2a311b24e72",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "medium",
+        "sources": [
+          "commit"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ]
+}

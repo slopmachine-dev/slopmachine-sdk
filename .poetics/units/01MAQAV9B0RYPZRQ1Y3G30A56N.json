@@ -1,0 +1,60 @@
+{
+  "uid": "01MAQAV9B0RYPZRQ1Y3G30A56N",
+  "kind": "function",
+  "framework": "none",
+  "name": "buildTextUrl",
+  "location": {
+    "file": "packages/core/src/index.ts"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:13e1cde5d15e1b7a5ee4b32bdcba9faeda2f0a22bcccad6e6cdd7f0a318d94f9",
+      "interfaceHash": "b3:64809b79d794a7a90a6f39d3995998986e577ec1f6edb9a99130ad9df82e4d6e",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "Builds a URL to render or retrieve text from Slop Machine.\n\nSupports both standard Buckets (via `bucketId`) and multi-step Pipelines (via `pipelineId`).\n\nadd sloptext components",
+      "deps": {
+        "01MAQAV9B0DRCWJS8ASTPZ3E1P": "b3:7c679084e53d72ac1946235136d9022deb01e41bdb3ff4214178312cdcd4f4e7",
+        "01MAQAV9B0AZ127227J32PMXWB": "b3:120920a3c42ec0a53cfab7985f2fe1264e361a59b075bdd17122d08975def59b"
+      },
+      "links": [
+        {
+          "kind": "doc",
+          "ref": "packages/core/README.md"
+        }
+      ],
+      "commit": "d7bf6f39c33afc8103d2a252969f393bb1ae499a",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment",
+          "test",
+          "doc"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Builds a URL to render or retrieve text from Slop Machine.\n\nSupports both standard Buckets (via `bucketId`) and multi-step Pipelines (via `pipelineId`).",
+  "docsAgainst": "b3:13e1cde5d15e1b7a5ee4b32bdcba9faeda2f0a22bcccad6e6cdd7f0a318d94f9",
+  "tests": [
+    {
+      "file": "packages/core/test/pipeline-options.test.ts",
+      "via": "static"
+    },
+    {
+      "file": "packages/core/test/url-stability.test.ts",
+      "via": "static"
+    },
+    {
+      "file": "packages/core/test/urls.test.ts",
+      "via": "static"
+    }
+  ]
+}

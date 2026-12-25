@@ -1,0 +1,31 @@
+{
+  "uid": "01MAQAV9AZHT0X43WHBYYS038K",
+  "kind": "component",
+  "framework": "react",
+  "name": "SelectTrigger",
+  "location": {
+    "file": "apps/demo-react/src/components/ui/select.tsx"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:df22ba49bdb2b9efede9404f7ff9bad0a27974366167f08586a2504de56facd4",
+      "interfaceHash": "b3:820038ee2179866ec28baeb18e79a6ed5abf4e7a99bbc55a3b2a5c3f2faaefa8",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "various improvements and fixes",
+      "commit": "3e2ceb60e3f8e8c423bae08240375f9fc207a7f1",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "medium",
+        "sources": [
+          "commit"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ]
+}

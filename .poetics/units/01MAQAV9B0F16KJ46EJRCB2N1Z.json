@@ -1,0 +1,31 @@
+{
+  "uid": "01MAQAV9B0F16KJ46EJRCB2N1Z",
+  "kind": "function",
+  "framework": "none",
+  "name": "generateCodeLocation",
+  "location": {
+    "file": "packages/demo-shared/src/utils.ts"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:01595d6266903d8c302d1adf18c172d9dad3e208104f5bc6f58b0429f8255a6d",
+      "interfaceHash": "b3:7be772f672e5c74f539ce7767b09ae270e60bf8117e0b651ec60993f57e6b4bf",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "update demo",
+      "commit": "0109b37af42f63492627038ea29388d741e869b0",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "medium",
+        "sources": [
+          "commit"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ]
+}

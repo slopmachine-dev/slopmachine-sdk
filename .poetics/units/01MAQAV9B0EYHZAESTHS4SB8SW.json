@@ -1,0 +1,31 @@
+{
+  "uid": "01MAQAV9B0EYHZAESTHS4SB8SW",
+  "kind": "function",
+  "framework": "none",
+  "name": "generateCodeLanguage",
+  "location": {
+    "file": "packages/demo-shared/src/utils.ts"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:1c8eadcc2c04e8c7969328c92bb61ea888985b15dcc943bfa9ec67db07a76a30",
+      "interfaceHash": "b3:2330f05aa85af625a9234f513ae46f695c3c312d4f0d4f488862295b747be46f",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "add language option to text examples",
+      "commit": "790cbf4a826bf2a6edac7c0dffeb43c49d200912",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "medium",
+        "sources": [
+          "commit"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ]
+}

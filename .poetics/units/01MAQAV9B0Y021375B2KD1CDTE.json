@@ -1,0 +1,41 @@
+{
+  "uid": "01MAQAV9B0Y021375B2KD1CDTE",
+  "kind": "type",
+  "framework": "none",
+  "name": "VideoAspectRatio",
+  "location": {
+    "file": "packages/core/src/index.ts"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:15d7719217e56520efb9721c130b19c470f059b919aae7e678ad990bd77c100e",
+      "interfaceHash": "b3:28ea986d0e2fb2f80234bf2ef6e005e60e4ff9dacdcea231a2c4b3289428b132",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "Aspect ratios supported by the renderVideo endpoint.\nKeep in sync with `VideoAspectRatioSchema` in the backend's `@pixerate/schemas`.\n\nSupport all 14 Nano Banana 3 image aspect ratios (`1:4`, `4:1`, `1:8`, `8:1`), intrinsic `SlopImage` / `SlopVector` layout sizing, NB3 image generation and pipeline step types/options (`ImageSize` `512`–`8K`, `colors`, `fonts`, `brandKit`, `background`, `thinkingLevel`, `googleSearch`, `mask`, `subject`, `image_upscale`, `layered_svg`, `image_layer_decomposition` multi-output `backgroundUrl`/`layerUrls`, `depth_map`, `normal_map`), and sanitized inline `<SlopVector />` rendering for layered SVGs with externalized Cloud Storage `<image>` layers.",
+      "links": [
+        {
+          "kind": "changeset",
+          "ref": ".changeset/nb3-panoramic-and-image-options.md"
+        }
+      ],
+      "commit": "eb57d9d45bdf5094c1aafb34167c9dfe1ca01c7d",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "changeset",
+          "commit",
+          "comment"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Aspect ratios supported by the renderVideo endpoint.\nKeep in sync with `VideoAspectRatioSchema` in the backend's `@pixerate/schemas`.",
+  "docsAgainst": "b3:15d7719217e56520efb9721c130b19c470f059b919aae7e678ad990bd77c100e"
+}

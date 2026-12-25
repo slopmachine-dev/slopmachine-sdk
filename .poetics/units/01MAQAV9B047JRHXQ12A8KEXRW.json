@@ -1,0 +1,35 @@
+{
+  "uid": "01MAQAV9B047JRHXQ12A8KEXRW",
+  "kind": "type",
+  "framework": "none",
+  "name": "SlopVideoOptions",
+  "location": {
+    "file": "packages/core/src/index.ts"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:0a27ceb2cb657187182459b6dd1a49898cb5002bd641fe8254a3193c30adb48c",
+      "interfaceHash": "b3:186120d478a297d3beb02f7d7e4f46b7b1bd0aea9f24f614e755b7e9a918484d",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "add SlopVideo",
+      "deps": {
+        "01MAQAV9B0FDM9R9GY7D67QSRX": "b3:9fbbf186d8c8a75f906da9e2263e1eb92f8ee8810209c7aab3e00082acb67636",
+        "01MAQAV9B0Y021375B2KD1CDTE": "b3:15d7719217e56520efb9721c130b19c470f059b919aae7e678ad990bd77c100e"
+      },
+      "commit": "38bc1aca5f087048a1d92e35a0a1aba06f3a0064",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "medium",
+        "sources": [
+          "commit"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ]
+}

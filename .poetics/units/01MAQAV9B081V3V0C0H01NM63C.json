@@ -1,0 +1,31 @@
+{
+  "uid": "01MAQAV9B081V3V0C0H01NM63C",
+  "kind": "type",
+  "framework": "none",
+  "name": "WithoutChildren",
+  "location": {
+    "file": "apps/demo-svelte/src/lib/utils.ts"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:49b33c96705c9f4de8fdc2e7be688729937a72f39519b7c16c6d8190e1f9eb0a",
+      "interfaceHash": "b3:fb1596da80140ae1ed369cdbae70b89f24c036d18aca0f6d89d5af4d7d92aac2",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "align svelte demo",
+      "commit": "af13d912ee4b5ac75691ec146f16cb92df228847",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "medium",
+        "sources": [
+          "commit"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "uid": "01MAQAV9B0DRCWJS8ASTPZ3E1P",
+  "kind": "type",
+  "framework": "none",
+  "name": "PipelineQueryOptions",
+  "location": {
+    "file": "packages/core/src/index.ts"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:7c679084e53d72ac1946235136d9022deb01e41bdb3ff4214178312cdcd4f4e7",
+      "interfaceHash": "b3:275dc6c329bbaa38434997ecd87db0bd31ed1f97f9e6d14a2ef7abecf43c59ec",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Forward `version`, `aspectRatio`, `duration`, and `attachments` in `pipelineId` mode (`buildImageUrl`, `buildVideoUrl`, `buildTextUrl`, `buildPipelineUrl`, and `executePipeline`), stop warning on those supported pipeline options in `warnIgnoredPipelineOptions`, enrich `PipelineResult` with `steps` (`mapStepResults`) keyed by `stepId` and `outputKey`, and add `useSlopPipeline` (React) and `createSlopPipeline` (Svelte) for declarative multi-output pipeline consumption, both with `refetch(overrideOptions)` for one-off overrides.",
+      "deps": {
+        "01MAQAV9B0FDM9R9GY7D67QSRX": "b3:9fbbf186d8c8a75f906da9e2263e1eb92f8ee8810209c7aab3e00082acb67636"
+      },
+      "links": [
+        {
+          "kind": "changeset",
+          "ref": ".changeset/pipeline-options-and-multi-output-hooks.md"
+        },
+        {
+          "kind": "github-pr",
+          "ref": "#97"
+        }
+      ],
+      "commit": "1bb13535a75d31e313e6bbb8f2f11ba7f4e5c33c",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "medium",
+        "sources": [
+          "changeset",
+          "commit"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ]
+}

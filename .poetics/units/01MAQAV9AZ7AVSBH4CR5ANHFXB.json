@@ -1,0 +1,35 @@
+{
+  "uid": "01MAQAV9AZ7AVSBH4CR5ANHFXB",
+  "kind": "component",
+  "framework": "react",
+  "name": "SelectContent",
+  "location": {
+    "file": "apps/demo-react/src/components/ui/select.tsx"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:9b4cb0743bc7827e5bca4999d3c5545a2294835eead9823cb88f97156da36078",
+      "interfaceHash": "b3:e465af66beb7fc26da4b471b94413245a6a1fa2c3470efd8d48feefbb298a6e5",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "various improvements and fixes",
+      "deps": {
+        "01MAQAV9AZ8P3WKEFFHQ4XM6C1": "b3:e02fc4a06272c86b4a86aa7a7115787df0c34af4045aab65fc44e6f350acbc16",
+        "01MAQAV9AZFH3T4SAVRC1HP8EV": "b3:30d3d9c4deaa0effd371926b32130962da44db936934c5a2ad955cc539efb3a7"
+      },
+      "commit": "3e2ceb60e3f8e8c423bae08240375f9fc207a7f1",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "medium",
+        "sources": [
+          "commit"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ]
+}

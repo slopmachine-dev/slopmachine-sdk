@@ -1,0 +1,31 @@
+{
+  "uid": "01MAQAV9B0D94XN51S0DYSE8JY",
+  "kind": "type",
+  "framework": "none",
+  "name": "WithElementRef",
+  "location": {
+    "file": "apps/demo-svelte/src/lib/utils.ts"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:16d7c6e6c9d1433e75fb620d838dfade5e97c50af1e4f2ade31b3a5d50cf0ee9",
+      "interfaceHash": "b3:4845f30b359188cb10fa475704092a0a4fe8cb641bd09b008efeae2d36ea0b30",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "align svelte demo",
+      "commit": "af13d912ee4b5ac75691ec146f16cb92df228847",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "medium",
+        "sources": [
+          "commit"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ]
+}

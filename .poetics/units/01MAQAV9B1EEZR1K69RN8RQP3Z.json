@@ -1,0 +1,67 @@
+{
+  "uid": "01MAQAV9B1EEZR1K69RN8RQP3Z",
+  "kind": "hook",
+  "framework": "svelte",
+  "name": "createSlopPipeline",
+  "location": {
+    "file": "packages/svelte/src/createSlopPipeline.svelte.ts"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:245c8d1a9facbad7d5fbde4750f0a2f914bfeef28b9c4c74e85cfc75c8393736",
+      "interfaceHash": "b3:07d0ea017581dc476b1e6943e78c575be422743429dc3e84dca0ff6efe123ac5",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Svelte 5 rune and store helper for executing a multi-step Slop Machine pipeline\nand consuming its outputs across multiple steps.\n\nAccepts either a plain `CreateSlopPipelineOptions` object or a reactive getter\nfunction `() => CreateSlopPipelineOptions` that re-executes when reactive\ndependencies change.\n\nForward `version`, `aspectRatio`, `duration`, and `attachments` in `pipelineId` mode (`buildImageUrl`, `buildVideoUrl`, `buildTextUrl`, `buildPipelineUrl`, and `executePipeline`), stop warning on those supported pipeline options in `warnIgnoredPipelineOptions`, enrich `PipelineResult` with `steps` (`mapStepResults`) keyed by `stepId` and `outputKey`, and add `useSlopPipeline` (React) and `createSlopPipeline` (Svelte) for declarative multi-output pipeline consumption, both with `refetch(overrideOptions)` for one-off overrides.",
+      "deps": {
+        "01MAQAV9B0R015H9Y1SE4NPHTA": "b3:cfaac77f03a52eae63bf06d923a357a77ae4fb53270d4bccec807a85d743f332",
+        "01MAQAV9B0DF7R353AEJ9XX6E8": "b3:c4153bd4f1d6045b71ff81b1bfecfb0e8d9009e22fa3660c829f386cac6e59ef",
+        "01MAQAV9B0SX6E3S6NQJH21KES": "b3:e31a978598d7f31f643fa41aac03410c87492a937cf7ba40445c1a7fd73a7880",
+        "01MAQAV9B0K8V22RE38PN6S6RM": "b3:109508c22bd8afc205c4c6ed53ee5a95da2e77345444efa2416ed8c57187e71d",
+        "01MAQAV9B1Z33EBA0R6X4F92CN": "b3:6996c49b97709b2e36c5cb218eea3440f597f5976bd1181208a5e330c3c9a384",
+        "01MAQAV9B14JBZSA8HNZGM2WP1": "b3:5e9b04a1a0106a46231838984c620e195aa0a69e24c09376e1d34e9649ee79d4",
+        "01MAQAV9B1VKS3WAVNQB5RNYT8": "b3:0cbf38ccc4d4fa0c8ab9d6685c8c2cf43708e0e4ed811728cabca021cc1e6c2d"
+      },
+      "links": [
+        {
+          "kind": "changeset",
+          "ref": ".changeset/pipeline-options-and-multi-output-hooks.md"
+        },
+        {
+          "kind": "github-pr",
+          "ref": "#97"
+        }
+      ],
+      "commit": "1bb13535a75d31e313e6bbb8f2f11ba7f4e5c33c",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "changeset",
+          "commit",
+          "comment",
+          "test"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Svelte 5 rune and store helper for executing a multi-step Slop Machine pipeline\nand consuming its outputs across multiple steps.\n\nAccepts either a plain `CreateSlopPipelineOptions` object or a reactive getter\nfunction `() => CreateSlopPipelineOptions` that re-executes when reactive\ndependencies change.",
+  "docsAgainst": "b3:245c8d1a9facbad7d5fbde4750f0a2f914bfeef28b9c4c74e85cfc75c8393736",
+  "tests": [
+    {
+      "file": "packages/svelte/test/createSlopPipeline.ssr.test.ts",
+      "via": "static"
+    },
+    {
+      "file": "packages/svelte/test/createSlopPipeline.svelte.test.ts",
+      "via": "static"
+    }
+  ]
+}

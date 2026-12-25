@@ -1,0 +1,34 @@
+{
+  "uid": "01MAQAV9B0AZ127227J32PMXWB",
+  "kind": "type",
+  "framework": "none",
+  "name": "SlopTextOptions",
+  "location": {
+    "file": "packages/core/src/index.ts"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:120920a3c42ec0a53cfab7985f2fe1264e361a59b075bdd17122d08975def59b",
+      "interfaceHash": "b3:6e163e0227da14fe61229c225c5a330ddfd0af8831aa88bc5e5ae8ed9bb0893b",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "add sloptext components",
+      "deps": {
+        "01MAQAV9B0FDM9R9GY7D67QSRX": "b3:9fbbf186d8c8a75f906da9e2263e1eb92f8ee8810209c7aab3e00082acb67636"
+      },
+      "commit": "d7bf6f39c33afc8103d2a252969f393bb1ae499a",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "medium",
+        "sources": [
+          "commit"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ]
+}

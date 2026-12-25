@@ -1,0 +1,51 @@
+{
+  "uid": "01MAQAV9B0C438EJFTS4HWC6XB",
+  "kind": "function",
+  "framework": "none",
+  "name": "readCredentials",
+  "location": {
+    "file": "packages/core/src/cli.ts"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:3977f225da969ffca42b069c67839683ec62ec4a321c6f502f69a12729e32a81",
+      "interfaceHash": "b3:015abf9a898a3a1361c43b6428670655ece9d805230aa1d490837d55b18d4f64",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "CLI sign-in now uses the OAuth device authorization grant (RFC 8628) instead of the `/api/auth/agent-handshake` endpoints, which the server never shipped, so `npx @slopmachine/core init` / `login` works again, including over SSH and on machines without a browser. The CLI prints `https://slopmachine.dev/device` and a code, polls `/oauth/token`, and stores the sign-in (access and rotating refresh token) in `~/.config/slopmachine/credentials.json` (mode 0600). The new `npx @slopmachine/core token` command prints a valid access token and refreshes it when it is within a day of expiry: `export SLOPMACHINE_API_KEY=\"$(npx @slopmachine/core token)\"`. The Agent Skill and docs now describe the device flow for agents.",
+      "deps": {
+        "01MAQAV9B0YMAWRK4TD1ZRRZZX": "b3:cf4f7f0f9826b1319726afd881974f322924ea5021ceb9969e150b80a37acb07",
+        "01MAQAV9B0VY1X7SQKEC0Q9S3N": "b3:0435e8bceee13056d5a544cd9a92ca2adc7bb04c0f3e61ca36168b6f4cc1b5ea"
+      },
+      "links": [
+        {
+          "kind": "changeset",
+          "ref": ".changeset/cli-device-authorization-grant.md"
+        }
+      ],
+      "commit": "a0401d1897cd7053e46ee3c327aa885426eff6c4",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "medium",
+        "sources": [
+          "changeset",
+          "commit",
+          "test"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "tests": [
+    {
+      "file": "packages/core/test/cli.test.ts",
+      "via": "static"
+    }
+  ]
+}

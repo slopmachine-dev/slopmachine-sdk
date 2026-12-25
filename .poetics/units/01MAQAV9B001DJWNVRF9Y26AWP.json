@@ -1,0 +1,60 @@
+{
+  "uid": "01MAQAV9B001DJWNVRF9Y26AWP",
+  "kind": "function",
+  "framework": "none",
+  "name": "buildImageUrl",
+  "location": {
+    "file": "packages/core/src/index.ts"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:fda47a3a92d3e69be8f05197311102992bc0fffcecdc3980c4b0c44fbd349992",
+      "interfaceHash": "b3:11b32b4e411c8916678c5f331c2710b6b2d1bba8af86562c2a63baabacdec83d",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "Builds a URL to render or retrieve an image from Slop Machine.\n\nSupports both standard Buckets (via `bucketId`) and multi-step Pipelines (via `pipelineId`).\n\nexplicit options for model",
+      "deps": {
+        "01MAQAV9B0DRCWJS8ASTPZ3E1P": "b3:7c679084e53d72ac1946235136d9022deb01e41bdb3ff4214178312cdcd4f4e7",
+        "01MAQAV9B0CC6X3K1ETC7VSMDY": "b3:c86948e8c88064f513e38e1daa51860aab93308bdd10ed481e273457575e9642"
+      },
+      "links": [
+        {
+          "kind": "doc",
+          "ref": "packages/core/README.md"
+        }
+      ],
+      "commit": "9f1c580b549ad8c71625a9bcb3b62bfaccbcdf5c",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment",
+          "test",
+          "doc"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Builds a URL to render or retrieve an image from Slop Machine.\n\nSupports both standard Buckets (via `bucketId`) and multi-step Pipelines (via `pipelineId`).",
+  "docsAgainst": "b3:fda47a3a92d3e69be8f05197311102992bc0fffcecdc3980c4b0c44fbd349992",
+  "tests": [
+    {
+      "file": "packages/core/test/pipeline-options.test.ts",
+      "via": "static"
+    },
+    {
+      "file": "packages/core/test/url-stability.test.ts",
+      "via": "static"
+    },
+    {
+      "file": "packages/core/test/urls.test.ts",
+      "via": "static"
+    }
+  ]
+}

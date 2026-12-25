@@ -1,0 +1,41 @@
+{
+  "uid": "01MAQAV9B0XZHQM86C6D91J3VC",
+  "kind": "type",
+  "framework": "none",
+  "name": "ImageSize",
+  "location": {
+    "file": "packages/core/src/index.ts"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:f67449c6bf7eb086d76356a5c9fb7739a52b1ab57d335a4957b1549f324abae7",
+      "interfaceHash": "b3:6a8f1ade386c1c1b50e9c65a235dc00c214ae43909c2ac42817310fa6da1ca4a",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "Supported output image resolution tiers (`512` through `8K`).\n\nSupport all 14 Nano Banana 3 image aspect ratios (`1:4`, `4:1`, `1:8`, `8:1`), intrinsic `SlopImage` / `SlopVector` layout sizing, NB3 image generation and pipeline step types/options (`ImageSize` `512`–`8K`, `colors`, `fonts`, `brandKit`, `background`, `thinkingLevel`, `googleSearch`, `mask`, `subject`, `image_upscale`, `layered_svg`, `image_layer_decomposition` multi-output `backgroundUrl`/`layerUrls`, `depth_map`, `normal_map`), and sanitized inline `<SlopVector />` rendering for layered SVGs with externalized Cloud Storage `<image>` layers.",
+      "links": [
+        {
+          "kind": "changeset",
+          "ref": ".changeset/nb3-panoramic-and-image-options.md"
+        }
+      ],
+      "commit": "eb57d9d45bdf5094c1aafb34167c9dfe1ca01c7d",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "changeset",
+          "commit",
+          "comment"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Supported output image resolution tiers (`512` through `8K`).",
+  "docsAgainst": "b3:f67449c6bf7eb086d76356a5c9fb7739a52b1ab57d335a4957b1549f324abae7"
+}

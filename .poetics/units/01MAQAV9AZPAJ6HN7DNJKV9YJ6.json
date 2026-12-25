@@ -1,0 +1,36 @@
+{
+  "uid": "01MAQAV9AZPAJ6HN7DNJKV9YJ6",
+  "kind": "component",
+  "framework": "svelte",
+  "name": "ExampleComponent",
+  "location": {
+    "file": "apps/demo-svelte/src/lib/components/ExampleComponent.svelte",
+    "export": "default"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:92eaa131866f06fb503bf3bf11e873f69f84de72458d679a035520c4be6b4b40",
+      "interfaceHash": "b3:801586bcb1f64ee85267bdaf4549e3fcb164ecf9fc94317319de1a3dae1d6029",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "align svelte demo",
+      "deps": {
+        "01MAQAV9AZ91791NKCGQQMMAJY": "b3:a81c8e250559e1d9b312bb8fe8caa191c7d33cfb64fe5a4198f8d902156028d1",
+        "01MAQAV9AZTT6NV4B6TME46JNE": "b3:f03c370521c6a8b902ec523069f5b23d06bf3a9958993547fbbd5fc2acefde01"
+      },
+      "commit": "af13d912ee4b5ac75691ec146f16cb92df228847",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "medium",
+        "sources": [
+          "commit"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ]
+}

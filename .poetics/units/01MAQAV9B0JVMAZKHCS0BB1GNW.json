@@ -1,0 +1,41 @@
+{
+  "uid": "01MAQAV9B0JVMAZKHCS0BB1GNW",
+  "kind": "type",
+  "framework": "none",
+  "name": "ImageFontStyle",
+  "location": {
+    "file": "packages/core/src/index.ts"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:7840de5cb7675f308b8d74a690112eadc476d0cbdacef76a7b3b3ff652a83910",
+      "interfaceHash": "b3:5c9af379b6f07b4d223803afe82eed0c6cf3fdc6bfeec7b552d3d2d108b0b8b9",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "Font style directive for typography rendered inside generated images.\n\nSupport all 14 Nano Banana 3 image aspect ratios (`1:4`, `4:1`, `1:8`, `8:1`), intrinsic `SlopImage` / `SlopVector` layout sizing, NB3 image generation and pipeline step types/options (`ImageSize` `512`–`8K`, `colors`, `fonts`, `brandKit`, `background`, `thinkingLevel`, `googleSearch`, `mask`, `subject`, `image_upscale`, `layered_svg`, `image_layer_decomposition` multi-output `backgroundUrl`/`layerUrls`, `depth_map`, `normal_map`), and sanitized inline `<SlopVector />` rendering for layered SVGs with externalized Cloud Storage `<image>` layers.",
+      "links": [
+        {
+          "kind": "changeset",
+          "ref": ".changeset/nb3-panoramic-and-image-options.md"
+        }
+      ],
+      "commit": "eb57d9d45bdf5094c1aafb34167c9dfe1ca01c7d",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "changeset",
+          "commit",
+          "comment"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Font style directive for typography rendered inside generated images.",
+  "docsAgainst": "b3:7840de5cb7675f308b8d74a690112eadc476d0cbdacef76a7b3b3ff652a83910"
+}

@@ -1,0 +1,58 @@
+{
+  "uid": "01MAQAV9B09100BCJ7DDKCQ051",
+  "kind": "function",
+  "framework": "none",
+  "name": "createRenderUrlMonitor",
+  "location": {
+    "file": "packages/core/src/index.ts"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:b054db662e8fc41993077a5060eae2c66116707b257f2c7d345d92e8914eb878",
+      "interfaceHash": "b3:279ca167132fda3849a41024e50126a8fe0cb1256164ccbca21c41114278379c",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Low-level helper for framework components that render a media URL.\n\nA failing render URL is noticed twice: by the `HEAD` check (which can read the\nAPI's error detail) and by the media element's `error` event (which usually\nfires first but carries no detail). The monitor shares one check per URL\nbetween both, reports at most one error per URL, and drops results for URLs\nthat are no longer current.\n\nAdd error states to `SlopImage` and `SlopVideo` (React and Svelte).",
+      "deps": {
+        "01MAQAV9B0DFHNNTC0JJGJ04D7": "b3:a2f30625110f8e57fe51c934de8ccbfd0ff066ca58b68e3f8b5333cef856349c",
+        "01MAQAV9B0GGXE7ZDFNY8WGJAB": "b3:01ce5422436b5f20e7df8d6ac77225c9f3dd7cd6be7b9da3df803751d409eff9"
+      },
+      "links": [
+        {
+          "kind": "changeset",
+          "ref": ".changeset/media-error-states.md"
+        },
+        {
+          "kind": "github-pr",
+          "ref": "#38"
+        }
+      ],
+      "commit": "2644625ee55f2f41389ffa58a87c708eeca83234",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "changeset",
+          "commit",
+          "comment",
+          "test"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Low-level helper for framework components that render a media URL.\n\nA failing render URL is noticed twice: by the `HEAD` check (which can read the\nAPI's error detail) and by the media element's `error` event (which usually\nfires first but carries no detail). The monitor shares one check per URL\nbetween both, reports at most one error per URL, and drops results for URLs\nthat are no longer current.",
+  "docsAgainst": "b3:b054db662e8fc41993077a5060eae2c66116707b257f2c7d345d92e8914eb878",
+  "tests": [
+    {
+      "file": "packages/core/test/network.test.ts",
+      "via": "static"
+    }
+  ]
+}

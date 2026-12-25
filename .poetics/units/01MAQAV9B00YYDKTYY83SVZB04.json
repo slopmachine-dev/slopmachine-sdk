@@ -1,0 +1,42 @@
+{
+  "uid": "01MAQAV9B00YYDKTYY83SVZB04",
+  "kind": "type",
+  "framework": "none",
+  "name": "SlopVectorOptions",
+  "location": {
+    "file": "packages/core/src/index.ts"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:4a4d38d43b0414189814406dca69a71794cf5ddfa248eec0b77d5ab8be1af51e",
+      "interfaceHash": "b3:816162af684c362510eda8adcc528947b9b110a02025eb065eaccb08c9060992",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "Add `SlopAudio` and `SlopVector` components, along with `buildAudioUrl`, `buildVectorUrl`, `preloadAudio`, and `preloadVector` helpers for audio, vector, and SVG animation buckets and pipelines.",
+      "deps": {
+        "01MAQAV9B0FDM9R9GY7D67QSRX": "b3:9fbbf186d8c8a75f906da9e2263e1eb92f8ee8810209c7aab3e00082acb67636",
+        "01MAQAV9B05PHG5N9BG6W2SHGZ": "b3:f0d68f147ae44bd32af400d33e08f250867f887528dcab78b6855f1264ec7351"
+      },
+      "links": [
+        {
+          "kind": "changeset",
+          "ref": ".changeset/slop-audio-and-vector.md"
+        }
+      ],
+      "commit": "be46d554e73c2aebae44ab1271423f6212a4de73",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "medium",
+        "sources": [
+          "changeset",
+          "commit"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ]
+}

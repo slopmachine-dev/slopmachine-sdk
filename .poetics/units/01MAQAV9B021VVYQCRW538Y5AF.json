@@ -1,0 +1,65 @@
+{
+  "uid": "01MAQAV9B021VVYQCRW538Y5AF",
+  "kind": "function",
+  "framework": "none",
+  "name": "buildAudioUrl",
+  "location": {
+    "file": "packages/core/src/index.ts"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:a88a112d11930b0aa2079bd1c537498f84b6d735fb3aa1beb38a1810ad369e35",
+      "interfaceHash": "b3:d221d31dd24a26f5822f1c1f074bf3d3165162a8ebfaf67d2898197aa85f68ef",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "Builds a URL to render or stream audio (speech or music) from Slop Machine.\n\nSupports both standard Buckets (via `bucketId`) and multi-step Pipelines (via `pipelineId`).\n\nAdd `SlopAudio` and `SlopVector` components, along with `buildAudioUrl`, `buildVectorUrl`, `preloadAudio`, and `preloadVector` helpers for audio, vector, and SVG animation buckets and pipelines.",
+      "deps": {
+        "01MAQAV9B0DRCWJS8ASTPZ3E1P": "b3:7c679084e53d72ac1946235136d9022deb01e41bdb3ff4214178312cdcd4f4e7",
+        "01MAQAV9B0YDRH7VS8XKANZG3P": "b3:4115021eb232f78a77a09eb2ee7e1cad32c1394c7974cb4b368dc2cdc8ebc573"
+      },
+      "links": [
+        {
+          "kind": "changeset",
+          "ref": ".changeset/slop-audio-and-vector.md"
+        },
+        {
+          "kind": "doc",
+          "ref": "packages/core/README.md"
+        }
+      ],
+      "commit": "be46d554e73c2aebae44ab1271423f6212a4de73",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "changeset",
+          "commit",
+          "comment",
+          "test",
+          "doc"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Builds a URL to render or stream audio (speech or music) from Slop Machine.\n\nSupports both standard Buckets (via `bucketId`) and multi-step Pipelines (via `pipelineId`).",
+  "docsAgainst": "b3:a88a112d11930b0aa2079bd1c537498f84b6d735fb3aa1beb38a1810ad369e35",
+  "tests": [
+    {
+      "file": "packages/core/test/pipeline-options.test.ts",
+      "via": "static"
+    },
+    {
+      "file": "packages/core/test/url-stability.test.ts",
+      "via": "static"
+    },
+    {
+      "file": "packages/core/test/urls.test.ts",
+      "via": "static"
+    }
+  ]
+}

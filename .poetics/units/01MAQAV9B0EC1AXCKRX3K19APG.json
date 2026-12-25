@@ -1,0 +1,54 @@
+{
+  "uid": "01MAQAV9B0EC1AXCKRX3K19APG",
+  "kind": "function",
+  "framework": "none",
+  "name": "validateVerificationUri",
+  "location": {
+    "file": "packages/core/src/cli.ts"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:8b41aff57c127d535b2e3fe892ce191a5e0093103da5251512c298ef3287d27e",
+      "interfaceHash": "b3:ac632d9854d0fd1d8da530063d63accf0751c4e359be73138226174fbf278eeb",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Checks that a verification URL supplied by the server points at the\ncanonical Slop Machine origin over HTTPS, and returns it normalised.\nThrows otherwise, so the CLI never opens an arbitrary URL or scheme.\n\nAdd open-source Slop Machine Agent Skill (`skills/slopmachine/SKILL.md` and `references/step-types.md`), a `slopmachine` CLI onboarding helper (`npx @slopmachine/core init` / `login`), and Agent Skill & MCP documentation. The CLI always talks to `https://slopmachine.dev`, writes MCP config that reads the key from the `SLOPMACHINE_API_KEY` environment variable instead of storing it, and is only available as a bin (not an import path).",
+      "links": [
+        {
+          "kind": "changeset",
+          "ref": ".changeset/open-source-agent-skill.md"
+        },
+        {
+          "kind": "github-pr",
+          "ref": "#84"
+        }
+      ],
+      "commit": "886444c382fd2fb0fa0102713aecb3c9fcc35839",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "changeset",
+          "commit",
+          "comment",
+          "test"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Checks that a verification URL supplied by the server points at the\ncanonical Slop Machine origin over HTTPS, and returns it normalised.\nThrows otherwise, so the CLI never opens an arbitrary URL or scheme.",
+  "docsAgainst": "b3:8b41aff57c127d535b2e3fe892ce191a5e0093103da5251512c298ef3287d27e",
+  "tests": [
+    {
+      "file": "packages/core/test/cli.test.ts",
+      "via": "static"
+    }
+  ]
+}

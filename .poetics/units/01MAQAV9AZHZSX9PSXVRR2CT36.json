@@ -1,0 +1,34 @@
+{
+  "uid": "01MAQAV9AZHZSX9PSXVRR2CT36",
+  "kind": "component",
+  "framework": "react",
+  "name": "CodeBlock",
+  "location": {
+    "file": "apps/demo-react/src/components/ui/code-block.tsx"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:cef71b9e80fe2f9cd311a43216dae6d5dabead1d987af2e2838063d49e541128",
+      "interfaceHash": "b3:97b1d7cd255e85cc23d9e70f3b13be1dd124f8dca2ab7eb7eedcfbc2fe2ec0a2",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "various improvements and fixes",
+      "deps": {
+        "01MAQAV9AZS7ZR4D3WMJ49NSPZ": "b3:f617c951c3afbdb3b312963e6d687fe3626f2ba6a456edd765136d8e8189bb38"
+      },
+      "commit": "3e2ceb60e3f8e8c423bae08240375f9fc207a7f1",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "medium",
+        "sources": [
+          "commit"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ]
+}

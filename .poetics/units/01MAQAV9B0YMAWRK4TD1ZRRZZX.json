@@ -1,0 +1,43 @@
+{
+  "uid": "01MAQAV9B0YMAWRK4TD1ZRRZZX",
+  "kind": "type",
+  "framework": "none",
+  "name": "StoredCredentials",
+  "location": {
+    "file": "packages/core/src/cli.ts"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:cf4f7f0f9826b1319726afd881974f322924ea5021ceb9969e150b80a37acb07",
+      "interfaceHash": "b3:61627f32a15b1dac973870030596a2447a2dff5872aa042e35fae0e5c0d30ad5",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "What `login` stores in the user's config directory (mode 0600), never in the project.\n\nCLI sign-in now uses the OAuth device authorization grant (RFC 8628) instead of the `/api/auth/agent-handshake` endpoints, which the server never shipped, so `npx @slopmachine/core init` / `login` works again, including over SSH and on machines without a browser. The CLI prints `https://slopmachine.dev/device` and a code, polls `/oauth/token`, and stores the sign-in (access and rotating refresh token) in `~/.config/slopmachine/credentials.json` (mode 0600). The new `npx @slopmachine/core token` command prints a valid access token and refreshes it when it is within a day of expiry: `export SLOPMACHINE_API_KEY=\"$(npx @slopmachine/core token)\"`. The Agent Skill and docs now describe the device flow for agents.",
+      "links": [
+        {
+          "kind": "changeset",
+          "ref": ".changeset/cli-device-authorization-grant.md"
+        }
+      ],
+      "commit": "a0401d1897cd7053e46ee3c327aa885426eff6c4",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "changeset",
+          "commit",
+          "comment"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "What `login` stores in the user's config directory (mode 0600), never in the project.",
+  "docsAgainst": "b3:cf4f7f0f9826b1319726afd881974f322924ea5021ceb9969e150b80a37acb07"
+}

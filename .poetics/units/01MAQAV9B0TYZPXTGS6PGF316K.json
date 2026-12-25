@@ -1,0 +1,48 @@
+{
+  "uid": "01MAQAV9B0TYZPXTGS6PGF316K",
+  "kind": "type",
+  "framework": "none",
+  "name": "ImageStepStyleOptions",
+  "location": {
+    "file": "packages/core/src/index.ts"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:27d533c6f0c689ef929fc01db40ed3206f5ba15d4265d6f7036834bd530e5a4e",
+      "interfaceHash": "b3:2f7a8d3326d7014ce269ceb2a2d60e26a3537bc3e373eda4b26bf0239084b6a7",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "Shared Nano Banana 3 styling and generation directives for image pipeline steps.\n\nSupport all 14 Nano Banana 3 image aspect ratios (`1:4`, `4:1`, `1:8`, `8:1`), intrinsic `SlopImage` / `SlopVector` layout sizing, NB3 image generation and pipeline step types/options (`ImageSize` `512`–`8K`, `colors`, `fonts`, `brandKit`, `background`, `thinkingLevel`, `googleSearch`, `mask`, `subject`, `image_upscale`, `layered_svg`, `image_layer_decomposition` multi-output `backgroundUrl`/`layerUrls`, `depth_map`, `normal_map`), and sanitized inline `<SlopVector />` rendering for layered SVGs with externalized Cloud Storage `<image>` layers.",
+      "deps": {
+        "01MAQAV9B0VWHEVNDD4RQGS3Z5": "b3:7e23d1c3be8514607a7580f61fadbf338a680bdc4a2e9b227020a1f6d3f6fef1",
+        "01MAQAV9B0AZSW0CZJ7KYGHC98": "b3:76dd1161a851892a85e3af18fc06dfaf717f346075197f089f82655100fd270b",
+        "01MAQAV9B01QGCF3ZEQBVX50T2": "b3:4c0455afb779d19c388e10c27f9d458bdb8668682638f8581940cdb4ee9beeb8",
+        "01MAQAV9B05T6PJ8C26B55HVNP": "b3:a6b563348b13729f0b9e54318d515c9656bb3388db168da6c6c568f1d4d97729",
+        "01MAQAV9B0XZHQM86C6D91J3VC": "b3:f67449c6bf7eb086d76356a5c9fb7739a52b1ab57d335a4957b1549f324abae7"
+      },
+      "links": [
+        {
+          "kind": "changeset",
+          "ref": ".changeset/nb3-panoramic-and-image-options.md"
+        }
+      ],
+      "commit": "eb57d9d45bdf5094c1aafb34167c9dfe1ca01c7d",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "changeset",
+          "commit",
+          "comment"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Shared Nano Banana 3 styling and generation directives for image pipeline steps.",
+  "docsAgainst": "b3:27d533c6f0c689ef929fc01db40ed3206f5ba15d4265d6f7036834bd530e5a4e"
+}

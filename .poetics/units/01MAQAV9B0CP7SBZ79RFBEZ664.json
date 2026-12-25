@@ -1,0 +1,58 @@
+{
+  "uid": "01MAQAV9B0CP7SBZ79RFBEZ664",
+  "kind": "function",
+  "framework": "none",
+  "name": "installSkillFiles",
+  "location": {
+    "file": "packages/core/src/cli.ts"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:61dec8bc02cd1904cd138c98f231ddfcbfea345cd98341252db777da7dc07f83",
+      "interfaceHash": "b3:ed32d0b03f4c0dce361f4fc95c65a7d09ac741d6774b70f36840d58157a5984d",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Copies or symlinks `skills/slopmachine` (`SKILL.md` and `references/`) into\nthe target workspace. Never deletes anything except an existing symlink at\nthe destination.\n\nAdd open-source Slop Machine Agent Skill (`skills/slopmachine/SKILL.md` and `references/step-types.md`), a `slopmachine` CLI onboarding helper (`npx @slopmachine/core init` / `login`), and Agent Skill & MCP documentation. The CLI always talks to `https://slopmachine.dev`, writes MCP config that reads the key from the `SLOPMACHINE_API_KEY` environment variable instead of storing it, and is only available as a bin (not an import path).",
+      "deps": {
+        "01MAQAV9B0DVVV17B8NNSWQEK9": "b3:add6ec9f960c6c2230be1de40e0b946540c5c119a7be5ea5b54e1e117d789156",
+        "01MAQAV9B0EE26EP2KR2J7TQKF": "b3:63dcf146ac7a5ca59cd71050596ed434446ba5ab4ba0e9a2e545c3d3c8a95899"
+      },
+      "links": [
+        {
+          "kind": "changeset",
+          "ref": ".changeset/open-source-agent-skill.md"
+        },
+        {
+          "kind": "github-pr",
+          "ref": "#84"
+        }
+      ],
+      "commit": "886444c382fd2fb0fa0102713aecb3c9fcc35839",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "changeset",
+          "commit",
+          "comment",
+          "test"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Copies or symlinks `skills/slopmachine` (`SKILL.md` and `references/`) into\nthe target workspace. Never deletes anything except an existing symlink at\nthe destination.",
+  "docsAgainst": "b3:61dec8bc02cd1904cd138c98f231ddfcbfea345cd98341252db777da7dc07f83",
+  "tests": [
+    {
+      "file": "packages/core/test/cli.test.ts",
+      "via": "static"
+    }
+  ]
+}

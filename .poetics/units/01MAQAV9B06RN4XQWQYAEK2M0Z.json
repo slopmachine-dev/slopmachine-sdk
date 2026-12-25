@@ -1,0 +1,31 @@
+{
+  "uid": "01MAQAV9B06RN4XQWQYAEK2M0Z",
+  "kind": "function",
+  "framework": "none",
+  "name": "titleCase",
+  "location": {
+    "file": "packages/demo-shared/src/utils.ts"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:2556428e0a69ab9079dbe875fb76094227e99594bbfc6ac8bd3596fc29aea262",
+      "interfaceHash": "b3:49278b2e88cfffb1e8f8e60fb64d69cc4c5e29da9f6a07ef07ae0a05e935a417",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "add theme option",
+      "commit": "178c1fa747b83ee28dca4c8d8ab26a0a5dcbf31b",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "medium",
+        "sources": [
+          "commit"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ]
+}

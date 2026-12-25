@@ -1,0 +1,43 @@
+{
+  "uid": "01MAQAV9B0SQ6RJ1SZJ5XT4558",
+  "kind": "type",
+  "framework": "none",
+  "name": "DeviceAuthorization",
+  "location": {
+    "file": "packages/core/src/cli.ts"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:986b3649b74840d7ebfa98173627afab002c8cc05faeb5f0916fd4c1d0c08867",
+      "interfaceHash": "b3:94d686ce98bd60d3450f0ded64395b2f10ba9760e90e6de0d721c824f8048c68",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "A started device sign-in (RFC 8628 §3.2), with the client it was started for.\n\nCLI sign-in now uses the OAuth device authorization grant (RFC 8628) instead of the `/api/auth/agent-handshake` endpoints, which the server never shipped, so `npx @slopmachine/core init` / `login` works again, including over SSH and on machines without a browser. The CLI prints `https://slopmachine.dev/device` and a code, polls `/oauth/token`, and stores the sign-in (access and rotating refresh token) in `~/.config/slopmachine/credentials.json` (mode 0600). The new `npx @slopmachine/core token` command prints a valid access token and refreshes it when it is within a day of expiry: `export SLOPMACHINE_API_KEY=\"$(npx @slopmachine/core token)\"`. The Agent Skill and docs now describe the device flow for agents.",
+      "links": [
+        {
+          "kind": "changeset",
+          "ref": ".changeset/cli-device-authorization-grant.md"
+        }
+      ],
+      "commit": "a0401d1897cd7053e46ee3c327aa885426eff6c4",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "changeset",
+          "commit",
+          "comment"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "A started device sign-in (RFC 8628 §3.2), with the client it was started for.",
+  "docsAgainst": "b3:986b3649b74840d7ebfa98173627afab002c8cc05faeb5f0916fd4c1d0c08867"
+}

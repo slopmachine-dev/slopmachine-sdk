@@ -1,0 +1,38 @@
+{
+  "uid": "01MAQAV9B08NMRJAKV341CHBVD",
+  "kind": "function",
+  "framework": "none",
+  "name": "interpolatePrompt",
+  "location": {
+    "file": "packages/core/src/index.ts"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:30c7c40298ecc9e94f591f8910f8ee73ffbe79e07ff6250794ceb2510ecd13b4",
+      "interfaceHash": "b3:94ba9538f138c842aacaf88cd3de1099bfd379ef953c314ef598b377a1c91f53",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "add svelte package",
+      "commit": "da1ad5c9fa1e21b2e807be53678c27cec3d18bf1",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "medium",
+        "sources": [
+          "commit",
+          "test"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "tests": [
+    {
+      "file": "packages/core/test/urls.test.ts",
+      "via": "static"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "uid": "01MAQAV9B0K8V22RE38PN6S6RM",
+  "kind": "function",
+  "framework": "none",
+  "name": "mapStepResults",
+  "location": {
+    "file": "packages/core/src/index.ts"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:109508c22bd8afc205c4c6ed53ee5a95da2e77345444efa2416ed8c57187e71d",
+      "interfaceHash": "b3:ff6468225c9288140ac008c54f26cbb334427434fd65e4480c8a957b9b1ce88e",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Maps a pipeline result's `stepResults` array into a dictionary keyed by\nboth `stepId` and `outputKey` (when present) for convenient multi-output lookup.\n\nForward `version`, `aspectRatio`, `duration`, and `attachments` in `pipelineId` mode (`buildImageUrl`, `buildVideoUrl`, `buildTextUrl`, `buildPipelineUrl`, and `executePipeline`), stop warning on those supported pipeline options in `warnIgnoredPipelineOptions`, enrich `PipelineResult` with `steps` (`mapStepResults`) keyed by `stepId` and `outputKey`, and add `useSlopPipeline` (React) and `createSlopPipeline` (Svelte) for declarative multi-output pipeline consumption, both with `refetch(overrideOptions)` for one-off overrides.",
+      "deps": {
+        "01MAQAV9B0R015H9Y1SE4NPHTA": "b3:cfaac77f03a52eae63bf06d923a357a77ae4fb53270d4bccec807a85d743f332",
+        "01MAQAV9B0DF7R353AEJ9XX6E8": "b3:c4153bd4f1d6045b71ff81b1bfecfb0e8d9009e22fa3660c829f386cac6e59ef"
+      },
+      "links": [
+        {
+          "kind": "changeset",
+          "ref": ".changeset/pipeline-options-and-multi-output-hooks.md"
+        },
+        {
+          "kind": "github-pr",
+          "ref": "#97"
+        }
+      ],
+      "commit": "1bb13535a75d31e313e6bbb8f2f11ba7f4e5c33c",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "changeset",
+          "commit",
+          "comment",
+          "test"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Maps a pipeline result's `stepResults` array into a dictionary keyed by\nboth `stepId` and `outputKey` (when present) for convenient multi-output lookup.",
+  "docsAgainst": "b3:109508c22bd8afc205c4c6ed53ee5a95da2e77345444efa2416ed8c57187e71d",
+  "tests": [
+    {
+      "file": "packages/core/test/network.test.ts",
+      "via": "static"
+    }
+  ]
+}

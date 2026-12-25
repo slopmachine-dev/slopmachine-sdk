@@ -1,0 +1,45 @@
+{
+  "uid": "01MAQAV9B0P9DDEAKV9RGEXAWN",
+  "kind": "type",
+  "framework": "none",
+  "name": "DepthMapStepConfig",
+  "location": {
+    "file": "packages/core/src/index.ts"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:394d20bfb54710fd9d81298a144523a5c2901aef8d73eebf13ce449ea20b68c6",
+      "interfaceHash": "b3:44faaaf8c561a805fd8316606e2f0c33cdf90068f04b2dc859138aa0291c5b45",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "Configuration options for `depth_map` perception pipeline steps.\n\nSupport all 14 Nano Banana 3 image aspect ratios (`1:4`, `4:1`, `1:8`, `8:1`), intrinsic `SlopImage` / `SlopVector` layout sizing, NB3 image generation and pipeline step types/options (`ImageSize` `512`–`8K`, `colors`, `fonts`, `brandKit`, `background`, `thinkingLevel`, `googleSearch`, `mask`, `subject`, `image_upscale`, `layered_svg`, `image_layer_decomposition` multi-output `backgroundUrl`/`layerUrls`, `depth_map`, `normal_map`), and sanitized inline `<SlopVector />` rendering for layered SVGs with externalized Cloud Storage `<image>` layers.",
+      "deps": {
+        "01MAQAV9B01HMDQ06W7X8FSTYJ": "b3:3b8a6aa3d6659bea001e1ac3d3cae1a60fbcf6ccebdf3039b02f064bfbac93f9",
+        "01MAQAV9B0EFAWGXTSPF5SVR2B": "b3:71559d783560113d97a4e894b202631a2555053580f723b7d06dde689520aeef"
+      },
+      "links": [
+        {
+          "kind": "changeset",
+          "ref": ".changeset/nb3-panoramic-and-image-options.md"
+        }
+      ],
+      "commit": "eb57d9d45bdf5094c1aafb34167c9dfe1ca01c7d",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "changeset",
+          "commit",
+          "comment"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Configuration options for `depth_map` perception pipeline steps.",
+  "docsAgainst": "b3:394d20bfb54710fd9d81298a144523a5c2901aef8d73eebf13ce449ea20b68c6"
+}

@@ -1,0 +1,57 @@
+{
+  "uid": "01MAQAV9B0D74Z7G88SEBCFVQ4",
+  "kind": "function",
+  "framework": "none",
+  "name": "getStoredAccessToken",
+  "location": {
+    "file": "packages/core/src/cli.ts"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:a509fce023cfbc6ae6a06623264f6fabc6f27e6fb0c6c116c734adb376ee1c06",
+      "interfaceHash": "b3:fcb0c5f8a465f27965e1e80f326782497590e7d53219299312bb0b3260780376",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Returns a valid access token from the stored credentials, refreshing it\n(and saving the rotated tokens) when it has less than a day left.\n\nCLI sign-in now uses the OAuth device authorization grant (RFC 8628) instead of the `/api/auth/agent-handshake` endpoints, which the server never shipped, so `npx @slopmachine/core init` / `login` works again, including over SSH and on machines without a browser. The CLI prints `https://slopmachine.dev/device` and a code, polls `/oauth/token`, and stores the sign-in (access and rotating refresh token) in `~/.config/slopmachine/credentials.json` (mode 0600). The new `npx @slopmachine/core token` command prints a valid access token and refreshes it when it is within a day of expiry: `export SLOPMACHINE_API_KEY=\"$(npx @slopmachine/core token)\"`. The Agent Skill and docs now describe the device flow for agents.",
+      "deps": {
+        "01MAQAV9B0AAAEEMD0GR0QFDHE": "b3:2ecfa6c49e70f0ed8dae48e2d86756dcf30b59f7a599f721fe431fdffbad5e3c",
+        "01MAQAV9B0YMAWRK4TD1ZRRZZX": "b3:cf4f7f0f9826b1319726afd881974f322924ea5021ceb9969e150b80a37acb07",
+        "01MAQAV9B0C438EJFTS4HWC6XB": "b3:3977f225da969ffca42b069c67839683ec62ec4a321c6f502f69a12729e32a81",
+        "01MAQAV9B01C83548TKXR70QDJ": "b3:8d526fb136fb74120aff5124811faf39b4dd0563770f971af64be1f5b9fc93bc",
+        "01MAQAV9B0405G7FTNT1QSPKQS": "b3:1cfc9ec5dd522f76c0cdedf50fb0a7c873a4423175f2a425c7611f1bed80abc0"
+      },
+      "links": [
+        {
+          "kind": "changeset",
+          "ref": ".changeset/cli-device-authorization-grant.md"
+        }
+      ],
+      "commit": "a0401d1897cd7053e46ee3c327aa885426eff6c4",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "changeset",
+          "commit",
+          "comment",
+          "test"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Returns a valid access token from the stored credentials, refreshing it\n(and saving the rotated tokens) when it has less than a day left.",
+  "docsAgainst": "b3:a509fce023cfbc6ae6a06623264f6fabc6f27e6fb0c6c116c734adb376ee1c06",
+  "tests": [
+    {
+      "file": "packages/core/test/cli.test.ts",
+      "via": "static"
+    }
+  ]
+}

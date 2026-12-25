@@ -1,0 +1,41 @@
+{
+  "uid": "01MAQAV9B01QGCF3ZEQBVX50T2",
+  "kind": "type",
+  "framework": "none",
+  "name": "ImageColorDirective",
+  "location": {
+    "file": "packages/core/src/index.ts"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:4c0455afb779d19c388e10c27f9d458bdb8668682638f8581940cdb4ee9beeb8",
+      "interfaceHash": "b3:dd8ceed05ac0524679e8e08582455aef52753242da02cd1086724b94a99a51ac",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "Exact hex color directive for Nano Banana 3 image generation and editing.\n\nSupport all 14 Nano Banana 3 image aspect ratios (`1:4`, `4:1`, `1:8`, `8:1`), intrinsic `SlopImage` / `SlopVector` layout sizing, NB3 image generation and pipeline step types/options (`ImageSize` `512`–`8K`, `colors`, `fonts`, `brandKit`, `background`, `thinkingLevel`, `googleSearch`, `mask`, `subject`, `image_upscale`, `layered_svg`, `image_layer_decomposition` multi-output `backgroundUrl`/`layerUrls`, `depth_map`, `normal_map`), and sanitized inline `<SlopVector />` rendering for layered SVGs with externalized Cloud Storage `<image>` layers.",
+      "links": [
+        {
+          "kind": "changeset",
+          "ref": ".changeset/nb3-panoramic-and-image-options.md"
+        }
+      ],
+      "commit": "eb57d9d45bdf5094c1aafb34167c9dfe1ca01c7d",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "changeset",
+          "commit",
+          "comment"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Exact hex color directive for Nano Banana 3 image generation and editing.",
+  "docsAgainst": "b3:4c0455afb779d19c388e10c27f9d458bdb8668682638f8581940cdb4ee9beeb8"
+}

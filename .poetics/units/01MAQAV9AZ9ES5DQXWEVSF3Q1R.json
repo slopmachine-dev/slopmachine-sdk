@@ -1,0 +1,31 @@
+{
+  "uid": "01MAQAV9AZ9ES5DQXWEVSF3Q1R",
+  "kind": "component",
+  "framework": "react",
+  "name": "SelectItem",
+  "location": {
+    "file": "apps/demo-react/src/components/ui/select.tsx"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:eb05d3e220f4526c4b9315b208da36b11be8feb26082796849b312b7e24940df",
+      "interfaceHash": "b3:1ec42784d0434c923f8e012cafbc280346d6b4c2d4e23f04101ca08c8b6fc5ea",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "various improvements and fixes",
+      "commit": "3e2ceb60e3f8e8c423bae08240375f9fc207a7f1",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "medium",
+        "sources": [
+          "commit"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ]
+}

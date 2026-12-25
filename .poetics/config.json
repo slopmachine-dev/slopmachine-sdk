@@ -1,0 +1,27 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Pixerate/poetics/main/schemas/config.schema.json",
+  "version": 1,
+  "adapters": [
+    "typescript",
+    "react",
+    "svelte"
+  ],
+  "include": [
+    "packages/*/src/**/*.{ts,tsx,svelte}",
+    "apps/*/**/*.{ts,tsx,svelte}"
+  ],
+  "exclude": [
+    "**/*.test.*",
+    "**/*.spec.*",
+    "**/__tests__/**",
+    "**/*.d.ts",
+    "**/dist/**",
+    "**/build/**",
+    "**/node_modules/**"
+  ],
+  "policy": {
+    "requireRationale": true,
+    "agentRationaleNeedsReview": true,
+    "allowProvisionalHashes": false
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "uid": "01MAQAV9B0DBVRHF4XKPJQWD9A",
+  "kind": "type",
+  "framework": "none",
+  "name": "RateResultOptions",
+  "location": {
+    "file": "packages/core/src/index.ts"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:9f6ada226205945f7b826459945433361ce8a0ed3afcd4a8443fbc07714c71e3",
+      "interfaceHash": "b3:2a717245224b448d85cece9caeb88abe0b23834cc9b1caf160f36020bf83a316",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "Add `rateResult` function to allow rating generated results as good, bad, or clearing their rating.",
+      "links": [
+        {
+          "kind": "changeset",
+          "ref": ".changeset/add-rate-result-function.md"
+        }
+      ],
+      "commit": "119e423b8acdc5f96e19b8f07bb46201ee52ca30",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "medium",
+        "sources": [
+          "changeset",
+          "commit"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ]
+}

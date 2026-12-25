@@ -1,0 +1,62 @@
+{
+  "uid": "01MAQAV9B0MXV4HMP1CQF1JGCB",
+  "kind": "hook",
+  "framework": "react",
+  "name": "useSlopPipeline",
+  "location": {
+    "file": "packages/react/src/useSlopPipeline.ts"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:b2ca7fd3d904409828c7887334ff4cba7a5d1d126f94c7ed3b76cc464341d602",
+      "interfaceHash": "b3:71b18c8302c7e57c1a34b8e03e45a4d7e8ca02b033d39fec8ac2324db1c56fdd",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Declarative React hook for executing a multi-step Slop Machine pipeline and\nconsuming its outputs across multiple steps.\n\nForward `version`, `aspectRatio`, `duration`, and `attachments` in `pipelineId` mode (`buildImageUrl`, `buildVideoUrl`, `buildTextUrl`, `buildPipelineUrl`, and `executePipeline`), stop warning on those supported pipeline options in `warnIgnoredPipelineOptions`, enrich `PipelineResult` with `steps` (`mapStepResults`) keyed by `stepId` and `outputKey`, and add `useSlopPipeline` (React) and `createSlopPipeline` (Svelte) for declarative multi-output pipeline consumption, both with `refetch(overrideOptions)` for one-off overrides.",
+      "deps": {
+        "01MAQAV9B0PAK18W8YJX3W3TN0": "b3:286ce64cfc922e9cffb070d4dcb82f57a352e44a6c3331bada8757d0fc029864",
+        "01MAQAV9B0R015H9Y1SE4NPHTA": "b3:cfaac77f03a52eae63bf06d923a357a77ae4fb53270d4bccec807a85d743f332",
+        "01MAQAV9B0SX6E3S6NQJH21KES": "b3:e31a978598d7f31f643fa41aac03410c87492a937cf7ba40445c1a7fd73a7880",
+        "01MAQAV9B0K8V22RE38PN6S6RM": "b3:109508c22bd8afc205c4c6ed53ee5a95da2e77345444efa2416ed8c57187e71d",
+        "01MAQAV9B0VADPZ39GYSTD9PY4": "b3:6996c49b97709b2e36c5cb218eea3440f597f5976bd1181208a5e330c3c9a384",
+        "01MAQAV9B0HYJ1W92Q9HVKW9FE": "b3:1743a6b45c2ff993b74681eddb81ad5d61368ee79a25034c92ef759e23b56175"
+      },
+      "links": [
+        {
+          "kind": "changeset",
+          "ref": ".changeset/pipeline-options-and-multi-output-hooks.md"
+        },
+        {
+          "kind": "github-pr",
+          "ref": "#97"
+        }
+      ],
+      "commit": "1bb13535a75d31e313e6bbb8f2f11ba7f4e5c33c",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "changeset",
+          "commit",
+          "comment",
+          "test"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Declarative React hook for executing a multi-step Slop Machine pipeline and\nconsuming its outputs across multiple steps.",
+  "docsAgainst": "b3:b2ca7fd3d904409828c7887334ff4cba7a5d1d126f94c7ed3b76cc464341d602",
+  "tests": [
+    {
+      "file": "packages/react/test/useSlopPipeline.test.tsx",
+      "via": "static"
+    }
+  ]
+}

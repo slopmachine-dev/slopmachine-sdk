@@ -1,0 +1,41 @@
+{
+  "uid": "01MAQAV9B0592HJSRWR1J0K40B",
+  "kind": "type",
+  "framework": "none",
+  "name": "AudioSubtype",
+  "location": {
+    "file": "packages/core/src/index.ts"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:25963f3c95f10a2dbacf65316b095992b1f09847f96a0d637d0eb866052affc7",
+      "interfaceHash": "b3:3b5553af01f0e818557240929c8e677dbdaead0ea76770fe06c0a9d4d6a33fa9",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "Audio bucket subtype supported by the `renderAudio` endpoint.\n\nAdd `SlopAudio` and `SlopVector` components, along with `buildAudioUrl`, `buildVectorUrl`, `preloadAudio`, and `preloadVector` helpers for audio, vector, and SVG animation buckets and pipelines.",
+      "links": [
+        {
+          "kind": "changeset",
+          "ref": ".changeset/slop-audio-and-vector.md"
+        }
+      ],
+      "commit": "be46d554e73c2aebae44ab1271423f6212a4de73",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "changeset",
+          "commit",
+          "comment"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Audio bucket subtype supported by the `renderAudio` endpoint.",
+  "docsAgainst": "b3:25963f3c95f10a2dbacf65316b095992b1f09847f96a0d637d0eb866052affc7"
+}

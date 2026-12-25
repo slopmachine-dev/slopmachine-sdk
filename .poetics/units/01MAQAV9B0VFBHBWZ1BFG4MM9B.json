@@ -1,0 +1,53 @@
+{
+  "uid": "01MAQAV9B0VFBHBWZ1BFG4MM9B",
+  "kind": "function",
+  "framework": "none",
+  "name": "resolveAspectRatioDimensions",
+  "location": {
+    "file": "packages/core/src/index.ts"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:6be39f9579c2597db4a3b2e3983ea3d59a438ec744fddb037248dc0601d964f4",
+      "interfaceHash": "b3:1f8bb674a0b7c7c6245ea2518be893e541d5f1ba378919374b5d4bc0907a891e",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "Resolves canonical intrinsic pixel dimensions (`width`, `height`, `ratio`) for an\n`aspectRatio` option across all 14 official Nano Banana 3 ratios (including `1:4`, `4:1`,\n`1:8`, `8:1`), so media elements reserve accurate intrinsic layout boxes without CLS.\n\nSupport all 14 Nano Banana 3 image aspect ratios (`1:4`, `4:1`, `1:8`, `8:1`), intrinsic `SlopImage` / `SlopVector` layout sizing, NB3 image generation and pipeline step types/options (`ImageSize` `512`–`8K`, `colors`, `fonts`, `brandKit`, `background`, `thinkingLevel`, `googleSearch`, `mask`, `subject`, `image_upscale`, `layered_svg`, `image_layer_decomposition` multi-output `backgroundUrl`/`layerUrls`, `depth_map`, `normal_map`), and sanitized inline `<SlopVector />` rendering for layered SVGs with externalized Cloud Storage `<image>` layers.",
+      "deps": {
+        "01MAQAV9B0FDM9R9GY7D67QSRX": "b3:9fbbf186d8c8a75f906da9e2263e1eb92f8ee8810209c7aab3e00082acb67636",
+        "01MAQAV9B0T3KVZYCZ9CR3J3JJ": "b3:252b403f14602596930466e56bffa2271b7c7ad41ba387b79949d82bba581325",
+        "01MAQAV9B05PHG5N9BG6W2SHGZ": "b3:f0d68f147ae44bd32af400d33e08f250867f887528dcab78b6855f1264ec7351"
+      },
+      "links": [
+        {
+          "kind": "changeset",
+          "ref": ".changeset/nb3-panoramic-and-image-options.md"
+        }
+      ],
+      "commit": "eb57d9d45bdf5094c1aafb34167c9dfe1ca01c7d",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "changeset",
+          "commit",
+          "comment",
+          "test"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Resolves canonical intrinsic pixel dimensions (`width`, `height`, `ratio`) for an\n`aspectRatio` option across all 14 official Nano Banana 3 ratios (including `1:4`, `4:1`,\n`1:8`, `8:1`), so media elements reserve accurate intrinsic layout boxes without CLS.",
+  "docsAgainst": "b3:6be39f9579c2597db4a3b2e3983ea3d59a438ec744fddb037248dc0601d964f4",
+  "tests": [
+    {
+      "file": "packages/core/test/urls.test.ts",
+      "via": "static"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "uid": "01MAQAV9B0VADPZ39GYSTD9PY4",
+  "kind": "type",
+  "framework": "none",
+  "name": "UseSlopPipelineOptions",
+  "location": {
+    "file": "packages/react/src/useSlopPipeline.ts"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:6996c49b97709b2e36c5cb218eea3440f597f5976bd1181208a5e330c3c9a384",
+      "interfaceHash": "b3:51f97e122b6967294e62600e972d1db5baf76a8a2e63b5e0e5602da72ce02709",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Forward `version`, `aspectRatio`, `duration`, and `attachments` in `pipelineId` mode (`buildImageUrl`, `buildVideoUrl`, `buildTextUrl`, `buildPipelineUrl`, and `executePipeline`), stop warning on those supported pipeline options in `warnIgnoredPipelineOptions`, enrich `PipelineResult` with `steps` (`mapStepResults`) keyed by `stepId` and `outputKey`, and add `useSlopPipeline` (React) and `createSlopPipeline` (Svelte) for declarative multi-output pipeline consumption, both with `refetch(overrideOptions)` for one-off overrides.",
+      "deps": {
+        "01MAQAV9B0PAK18W8YJX3W3TN0": "b3:286ce64cfc922e9cffb070d4dcb82f57a352e44a6c3331bada8757d0fc029864",
+        "01MAQAV9B0R015H9Y1SE4NPHTA": "b3:cfaac77f03a52eae63bf06d923a357a77ae4fb53270d4bccec807a85d743f332"
+      },
+      "links": [
+        {
+          "kind": "changeset",
+          "ref": ".changeset/pipeline-options-and-multi-output-hooks.md"
+        },
+        {
+          "kind": "github-pr",
+          "ref": "#97"
+        }
+      ],
+      "commit": "1bb13535a75d31e313e6bbb8f2f11ba7f4e5c33c",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "medium",
+        "sources": [
+          "changeset",
+          "commit",
+          "test"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "tests": [
+    {
+      "file": "packages/react/test/useSlopPipeline.test.tsx",
+      "via": "static"
+    }
+  ]
+}

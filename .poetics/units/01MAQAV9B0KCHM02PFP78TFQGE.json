@@ -1,0 +1,45 @@
+{
+  "uid": "01MAQAV9B0KCHM02PFP78TFQGE",
+  "kind": "type",
+  "framework": "none",
+  "name": "PipelineStepInput",
+  "location": {
+    "file": "packages/core/src/index.ts"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:97a6c5e73bfbe893cc59ec3464b0bf2cab08441044b31ea01b14ede738ce73bd",
+      "interfaceHash": "b3:c7953a94090318cdcdd856fd2220906741f4db656cd0418343288f21a8663ea6",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "Definition of a single step within a Slop Machine pipeline.\n\nSupport all 14 Nano Banana 3 image aspect ratios (`1:4`, `4:1`, `1:8`, `8:1`), intrinsic `SlopImage` / `SlopVector` layout sizing, NB3 image generation and pipeline step types/options (`ImageSize` `512`–`8K`, `colors`, `fonts`, `brandKit`, `background`, `thinkingLevel`, `googleSearch`, `mask`, `subject`, `image_upscale`, `layered_svg`, `image_layer_decomposition` multi-output `backgroundUrl`/`layerUrls`, `depth_map`, `normal_map`), and sanitized inline `<SlopVector />` rendering for layered SVGs with externalized Cloud Storage `<image>` layers.",
+      "deps": {
+        "01MAQAV9B0V7CGDD89ABRABD4K": "b3:46b47fc94f7ffa85752d09a356f175a3fbdd00e5368aa9b0ced12253a19769b1",
+        "01MAQAV9B02DJW39EYBZ7MR2SH": "b3:aaf85da056539ff33aa5c6741654c937b58253cb6ffeb98843f81e64d03f797e"
+      },
+      "links": [
+        {
+          "kind": "changeset",
+          "ref": ".changeset/nb3-panoramic-and-image-options.md"
+        }
+      ],
+      "commit": "eb57d9d45bdf5094c1aafb34167c9dfe1ca01c7d",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "changeset",
+          "commit",
+          "comment"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Definition of a single step within a Slop Machine pipeline.",
+  "docsAgainst": "b3:97a6c5e73bfbe893cc59ec3464b0bf2cab08441044b31ea01b14ede738ce73bd"
+}

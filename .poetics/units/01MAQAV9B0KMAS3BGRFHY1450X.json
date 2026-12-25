@@ -1,0 +1,52 @@
+{
+  "uid": "01MAQAV9B0KMAS3BGRFHY1450X",
+  "kind": "function",
+  "framework": "none",
+  "name": "prepareInlineSvgMarkup",
+  "location": {
+    "file": "packages/core/src/index.ts"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:5af884001b25e61c58cdfad6f508648e323d0ddfc811ed7704320f02610e0a68",
+      "interfaceHash": "b3:f96eb2f48af83141a0f66f802ebe17c6b3ea3594a91e753c76b959092353d9a3",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "Sanitizes SVG markup and configures the root `<svg>` element with `viewBox` (when absent\nand numeric `width`/`height` are present), `preserveAspectRatio`, and responsive `100%` sizing\nfor inline `<SlopVector />` rendering.\n\nSupport all 14 Nano Banana 3 image aspect ratios (`1:4`, `4:1`, `1:8`, `8:1`), intrinsic `SlopImage` / `SlopVector` layout sizing, NB3 image generation and pipeline step types/options (`ImageSize` `512`–`8K`, `colors`, `fonts`, `brandKit`, `background`, `thinkingLevel`, `googleSearch`, `mask`, `subject`, `image_upscale`, `layered_svg`, `image_layer_decomposition` multi-output `backgroundUrl`/`layerUrls`, `depth_map`, `normal_map`), and sanitized inline `<SlopVector />` rendering for layered SVGs with externalized Cloud Storage `<image>` layers.",
+      "deps": {
+        "01MAQAV9B0TFYRVX1SCXWN6V72": "b3:525f4181bee19185cacfe66c0b7989cc95e3a0c940132cd0bdab438e089e8be8",
+        "01MAQAV9B095RYF3NX8WG54SMY": "b3:68eb7ad9158945cffbba6ac5770a69f31c98cbc39e92f20c303d85ccd0cf80ab"
+      },
+      "links": [
+        {
+          "kind": "changeset",
+          "ref": ".changeset/nb3-panoramic-and-image-options.md"
+        }
+      ],
+      "commit": "eb57d9d45bdf5094c1aafb34167c9dfe1ca01c7d",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "changeset",
+          "commit",
+          "comment",
+          "test"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Sanitizes SVG markup and configures the root `<svg>` element with `viewBox` (when absent\nand numeric `width`/`height` are present), `preserveAspectRatio`, and responsive `100%` sizing\nfor inline `<SlopVector />` rendering.",
+  "docsAgainst": "b3:5af884001b25e61c58cdfad6f508648e323d0ddfc811ed7704320f02610e0a68",
+  "tests": [
+    {
+      "file": "packages/core/test/svg.dom.test.ts",
+      "via": "static"
+    }
+  ]
+}

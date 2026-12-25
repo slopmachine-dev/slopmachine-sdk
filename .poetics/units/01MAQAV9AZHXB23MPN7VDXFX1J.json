@@ -1,0 +1,48 @@
+{
+  "uid": "01MAQAV9AZHXB23MPN7VDXFX1J",
+  "kind": "component",
+  "framework": "svelte",
+  "name": "App",
+  "location": {
+    "file": "apps/demo-svelte/src/App.svelte",
+    "export": "default"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:24e458016733ab0263f452b7aaa8ffa6fee04dfc5af763e1ed15da73f8268847",
+      "interfaceHash": "b3:3c6f46b127f08c746c5ed74c73326880dd6acaba6fb36b8662b1df52b5d0cc18",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "add svelte package",
+      "deps": {
+        "01MAQAV9AZPAJ6HN7DNJKV9YJ6": "b3:92eaa131866f06fb503bf3bf11e873f69f84de72458d679a035520c4be6b4b40",
+        "01MAQAV9AZPR2MBKX2PATT2K16": "b3:f73afb182403b578552422a3b3267f8931fcb21870d5629dd79d8a6318d6d99a",
+        "01MAQAV9B0FAJ65RQVG1SST2SG": "b3:94fff56f6187970ae0edfa10507a57c3e22eceb2841b47a7bedd56aea5193d70",
+        "01MAQAV9B0YRSY7HQFGXEJ0BNV": "b3:c2eff549690bc2c439e53b844b114e42cd600438c7f12e7c32d8f19d8fc7f5b5",
+        "01MAQAV9B0EYHZAESTHS4SB8SW": "b3:1c8eadcc2c04e8c7969328c92bb61ea888985b15dcc943bfa9ec67db07a76a30",
+        "01MAQAV9B0F16KJ46EJRCB2N1Z": "b3:01595d6266903d8c302d1adf18c172d9dad3e208104f5bc6f58b0429f8255a6d",
+        "01MAQAV9B0Y3JG09KAV19G4XTY": "b3:f2159208d20df71af82902036a3c70c976ffd4a5d38a16be39b5615ce095dd39",
+        "01MAQAV9B08ZWC8686FCWE6DFM": "b3:f89797ec9e5dbe40002b925ca54e249e8ad6f2608b91a44f4846761262718c9a",
+        "01MAQAV9B09FC5BH3QFA7YC7DS": "b3:917a16174f638390bbcd4efe93e216846f57c40a25505091165aa172b8f0db96",
+        "01MAQAV9B02N2PCY3DBSJQVNW0": "b3:9233213abb1dc1ca9b91b78509bc07479c3449a80b9812ad0df044bb33048740",
+        "01MAQAV9B06RN4XQWQYAEK2M0Z": "b3:2556428e0a69ab9079dbe875fb76094227e99594bbfc6ac8bd3596fc29aea262",
+        "01MAQAV9B1T2W7QJH3J3NKQNWR": "b3:214567ef251c5b5fe0980cfca0780178f91afbd7332c33b6bf79cb873434fd0f",
+        "01MAQAV9B1RM6W7MKA3KS4QEV3": "b3:5053b643a2052ef123218b02f3d10458cfe9540308cb24467831921dbc873518",
+        "01MAQAV9B1Z8WHVAYBRV7KYBB8": "b3:b3547bfbec7d7305d10e389f275ea9b6b6b5fc8d30171ce39b038e2f474daf8e"
+      },
+      "commit": "da1ad5c9fa1e21b2e807be53678c27cec3d18bf1",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "medium",
+        "sources": [
+          "commit"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ]
+}

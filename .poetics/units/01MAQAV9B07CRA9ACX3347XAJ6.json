@@ -1,0 +1,41 @@
+{
+  "uid": "01MAQAV9B07CRA9ACX3347XAJ6",
+  "kind": "type",
+  "framework": "none",
+  "name": "RateResultResponse",
+  "location": {
+    "file": "packages/core/src/index.ts"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:f79f4a428719011a8d961193eee7d5517db8df5360f8d595f9fc86c481632334",
+      "interfaceHash": "b3:baaa05086e74985d2a72b6b6b6c05424f9fea1f707c157d6e61499763e702043",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "Add `rateResult` function to allow rating generated results as good, bad, or clearing their rating.",
+      "deps": {
+        "01MAQAV9B0SK0RTJ4ZRMT52S7S": "b3:e1115d35073dbfa9548c78f70be22b8386ae0c083cb0ca78d2543262a14c91a0"
+      },
+      "links": [
+        {
+          "kind": "changeset",
+          "ref": ".changeset/add-rate-result-function.md"
+        }
+      ],
+      "commit": "119e423b8acdc5f96e19b8f07bb46201ee52ca30",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "medium",
+        "sources": [
+          "changeset",
+          "commit"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ]
+}

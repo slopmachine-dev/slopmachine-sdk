@@ -1,0 +1,47 @@
+{
+  "uid": "01MAQAV9B1VYBMT213AVRAZJ1Q",
+  "kind": "type",
+  "framework": "none",
+  "name": "SlopTextProps",
+  "location": {
+    "file": "packages/svelte/src/SlopText.svelte"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:9aa77248ce9f228c1bbd8af34b9c855806e9c2401ec907352821090fdbedb916",
+      "interfaceHash": "b3:4b6f33b467aac49a43d5b4f3a0be0c2499b0911b4a393f601f8382940e44ac5f",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Component polish (React and Svelte):",
+      "deps": {
+        "01MAQAV9B0AZ127227J32PMXWB": "b3:120920a3c42ec0a53cfab7985f2fe1264e361a59b075bdd17122d08975def59b"
+      },
+      "links": [
+        {
+          "kind": "changeset",
+          "ref": ".changeset/component-polish.md"
+        },
+        {
+          "kind": "github-pr",
+          "ref": "#49"
+        }
+      ],
+      "commit": "56eaf03cb19200357ed86a239c3bd8b2e51956b2",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "medium",
+        "sources": [
+          "changeset",
+          "commit"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ]
+}

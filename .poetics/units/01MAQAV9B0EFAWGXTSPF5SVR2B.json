@@ -1,0 +1,41 @@
+{
+  "uid": "01MAQAV9B0EFAWGXTSPF5SVR2B",
+  "kind": "type",
+  "framework": "none",
+  "name": "DepthPerceptionMode",
+  "location": {
+    "file": "packages/core/src/index.ts"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:71559d783560113d97a4e894b202631a2555053580f723b7d06dde689520aeef",
+      "interfaceHash": "b3:d507047477c9a870836ed43acdd852cb74e99c2f963f2f56ef337dfb6080c657",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "Depth estimation mode for `depth_map` perception steps.\n\nSupport all 14 Nano Banana 3 image aspect ratios (`1:4`, `4:1`, `1:8`, `8:1`), intrinsic `SlopImage` / `SlopVector` layout sizing, NB3 image generation and pipeline step types/options (`ImageSize` `512`–`8K`, `colors`, `fonts`, `brandKit`, `background`, `thinkingLevel`, `googleSearch`, `mask`, `subject`, `image_upscale`, `layered_svg`, `image_layer_decomposition` multi-output `backgroundUrl`/`layerUrls`, `depth_map`, `normal_map`), and sanitized inline `<SlopVector />` rendering for layered SVGs with externalized Cloud Storage `<image>` layers.",
+      "links": [
+        {
+          "kind": "changeset",
+          "ref": ".changeset/nb3-panoramic-and-image-options.md"
+        }
+      ],
+      "commit": "eb57d9d45bdf5094c1aafb34167c9dfe1ca01c7d",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "changeset",
+          "commit",
+          "comment"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Depth estimation mode for `depth_map` perception steps.",
+  "docsAgainst": "b3:71559d783560113d97a4e894b202631a2555053580f723b7d06dde689520aeef"
+}

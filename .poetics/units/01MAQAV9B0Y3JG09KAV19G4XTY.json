@@ -1,0 +1,34 @@
+{
+  "uid": "01MAQAV9B0Y3JG09KAV19G4XTY",
+  "kind": "function",
+  "framework": "none",
+  "name": "generateCodeTheme",
+  "location": {
+    "file": "packages/demo-shared/src/utils.ts"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:f2159208d20df71af82902036a3c70c976ffd4a5d38a16be39b5615ce095dd39",
+      "interfaceHash": "b3:b6b44cc35b62a23f18a9e314a95a80c4350caa1c0328ed28fe79f2a220b8b2c6",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "add theme option",
+      "deps": {
+        "01MAQAV9B06RN4XQWQYAEK2M0Z": "b3:2556428e0a69ab9079dbe875fb76094227e99594bbfc6ac8bd3596fc29aea262"
+      },
+      "commit": "178c1fa747b83ee28dca4c8d8ab26a0a5dcbf31b",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "medium",
+        "sources": [
+          "commit"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ]
+}

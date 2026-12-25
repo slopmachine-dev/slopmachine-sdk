@@ -1,0 +1,31 @@
+{
+  "uid": "01MAQAV9AZ714GE503QHHKCJ8X",
+  "kind": "component",
+  "framework": "react",
+  "name": "SelectSeparator",
+  "location": {
+    "file": "apps/demo-react/src/components/ui/select.tsx"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:a206d54931a6ba9c7e06515de2c696356e46c1555eb8fa42f60df9c8aa4934fd",
+      "interfaceHash": "b3:4f836eeb580b55f7a3c444d6a1ce4625ace6e2cb0e60998216a867d2cc108b02",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "various improvements and fixes",
+      "commit": "3e2ceb60e3f8e8c423bae08240375f9fc207a7f1",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "medium",
+        "sources": [
+          "commit"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ]
+}

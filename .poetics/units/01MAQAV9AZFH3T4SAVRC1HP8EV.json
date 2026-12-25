@@ -1,0 +1,31 @@
+{
+  "uid": "01MAQAV9AZFH3T4SAVRC1HP8EV",
+  "kind": "component",
+  "framework": "react",
+  "name": "SelectScrollUpButton",
+  "location": {
+    "file": "apps/demo-react/src/components/ui/select.tsx"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:30d3d9c4deaa0effd371926b32130962da44db936934c5a2ad955cc539efb3a7",
+      "interfaceHash": "b3:96dda5af53e5d22e4ab136ae61753f61bcec33992c0cc065b00417ba64c47fc0",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "various improvements and fixes",
+      "commit": "3e2ceb60e3f8e8c423bae08240375f9fc207a7f1",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "medium",
+        "sources": [
+          "commit"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ]
+}

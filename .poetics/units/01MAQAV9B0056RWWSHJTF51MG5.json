@@ -1,0 +1,32 @@
+{
+  "uid": "01MAQAV9B0056RWWSHJTF51MG5",
+  "kind": "component",
+  "framework": "svelte",
+  "name": "label",
+  "location": {
+    "file": "apps/demo-svelte/src/lib/components/ui/label/label.svelte",
+    "export": "default"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:c5703c9937c013c234783ca3a2d46628c4dfed04b325b16c65ac520feccb2991",
+      "interfaceHash": "b3:6f046bfa7711246f4fd7f320a8d49e71f63885bd239cbc8fc8dee9a6ee98d47e",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "align svelte demo",
+      "commit": "af13d912ee4b5ac75691ec146f16cb92df228847",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "medium",
+        "sources": [
+          "commit"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ]
+}

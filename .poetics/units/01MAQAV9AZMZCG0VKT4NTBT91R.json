@@ -1,0 +1,31 @@
+{
+  "uid": "01MAQAV9AZMZCG0VKT4NTBT91R",
+  "kind": "component",
+  "framework": "react",
+  "name": "CardFooter",
+  "location": {
+    "file": "apps/demo-react/src/components/ui/card.tsx"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:b8a73726ace3c4480cac8bb6d84b11338553e2caa7e38dd2b01366cd04fcc6d7",
+      "interfaceHash": "b3:d050182a3eab6d550d9098bf26a4ec0821bd32cfb0ff20c3a398bdad4b6cd26b",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "various improvements and fixes",
+      "commit": "3e2ceb60e3f8e8c423bae08240375f9fc207a7f1",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "medium",
+        "sources": [
+          "commit"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ]
+}

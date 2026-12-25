@@ -1,0 +1,58 @@
+{
+  "uid": "01MAQAV9B0KFKCKTJ8P0P8AS0M",
+  "kind": "function",
+  "framework": "none",
+  "name": "parseCliArgs",
+  "location": {
+    "file": "packages/core/src/cli.ts"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:b5fda9b44c6631febfe5c4acb8013b658d504c785ae4ec1774c7b2e9968e779d",
+      "interfaceHash": "b3:caf19c485cda161d3af1dfb4194282ed2411d378aa6a5342c2d47c880c64cd5c",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Parses CLI arguments for `npx\n\nAdd open-source Slop Machine Agent Skill (`skills/slopmachine/SKILL.md` and `references/step-types.md`), a `slopmachine` CLI onboarding helper (`npx @slopmachine/core init` / `login`), and Agent Skill & MCP documentation. The CLI always talks to `https://slopmachine.dev`, writes MCP config that reads the key from the `SLOPMACHINE_API_KEY` environment variable instead of storing it, and is only available as a bin (not an import path).",
+      "deps": {
+        "01MAQAV9B0ES8GJGJTD8M1PTCP": "b3:ddfbfca6dc1d0e27ea889fb65c9af008fcc21a9a57929534eb3b0c3b22471b10",
+        "01MAQAV9B01GJJV1PZH33MN270": "b3:5eed01d9c1529c8bfab1509ff3d1a011879ee1e38515e6c821676bbc3cffab1f"
+      },
+      "links": [
+        {
+          "kind": "changeset",
+          "ref": ".changeset/open-source-agent-skill.md"
+        },
+        {
+          "kind": "github-pr",
+          "ref": "#84"
+        }
+      ],
+      "commit": "886444c382fd2fb0fa0102713aecb3c9fcc35839",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "changeset",
+          "commit",
+          "comment",
+          "test"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Parses CLI arguments for `npx",
+  "docsAgainst": "b3:b5fda9b44c6631febfe5c4acb8013b658d504c785ae4ec1774c7b2e9968e779d",
+  "tests": [
+    {
+      "file": "packages/core/test/cli.test.ts",
+      "via": "static"
+    }
+  ]
+}

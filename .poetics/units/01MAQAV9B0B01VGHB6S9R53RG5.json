@@ -1,0 +1,32 @@
+{
+  "uid": "01MAQAV9B0B01VGHB6S9R53RG5",
+  "kind": "function",
+  "framework": "none",
+  "name": "copyToClipboard",
+  "location": {
+    "file": "apps/demo-svelte/src/lib/components/ui/code-block/CodeBlockCopyButton.svelte"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:3cef778910a3f0f0348234af5d3942211e0c1d4a3872c9d35bcd7d2de5b01977",
+      "interfaceHash": "b3:7483b6f74a355b7cf2ee05ba8371d8778edd5a4a0e591c4b583e80896b5fc283",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "align svelte demo",
+      "commit": "af13d912ee4b5ac75691ec146f16cb92df228847",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "medium",
+        "sources": [
+          "commit"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "owner": "01MAQAV9AZTT6NV4B6TME46JNE"
+}

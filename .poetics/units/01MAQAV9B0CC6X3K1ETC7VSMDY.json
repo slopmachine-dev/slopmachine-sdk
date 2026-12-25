@@ -1,0 +1,40 @@
+{
+  "uid": "01MAQAV9B0CC6X3K1ETC7VSMDY",
+  "kind": "type",
+  "framework": "none",
+  "name": "SlopImageOptions",
+  "location": {
+    "file": "packages/core/src/index.ts"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:c86948e8c88064f513e38e1daa51860aab93308bdd10ed481e273457575e9642",
+      "interfaceHash": "b3:c29b1aa964d4da2145f715cde790f6fd5ff91178b92733ba53807ca9ae26499f",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "explicit options for model",
+      "deps": {
+        "01MAQAV9B0FDM9R9GY7D67QSRX": "b3:9fbbf186d8c8a75f906da9e2263e1eb92f8ee8810209c7aab3e00082acb67636",
+        "01MAQAV9B05PHG5N9BG6W2SHGZ": "b3:f0d68f147ae44bd32af400d33e08f250867f887528dcab78b6855f1264ec7351",
+        "01MAQAV9B0VWHEVNDD4RQGS3Z5": "b3:7e23d1c3be8514607a7580f61fadbf338a680bdc4a2e9b227020a1f6d3f6fef1",
+        "01MAQAV9B0AZSW0CZJ7KYGHC98": "b3:76dd1161a851892a85e3af18fc06dfaf717f346075197f089f82655100fd270b",
+        "01MAQAV9B01QGCF3ZEQBVX50T2": "b3:4c0455afb779d19c388e10c27f9d458bdb8668682638f8581940cdb4ee9beeb8",
+        "01MAQAV9B05T6PJ8C26B55HVNP": "b3:a6b563348b13729f0b9e54318d515c9656bb3388db168da6c6c568f1d4d97729",
+        "01MAQAV9B0XZHQM86C6D91J3VC": "b3:f67449c6bf7eb086d76356a5c9fb7739a52b1ab57d335a4957b1549f324abae7"
+      },
+      "commit": "9f1c580b549ad8c71625a9bcb3b62bfaccbcdf5c",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "medium",
+        "sources": [
+          "commit"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ]
+}
