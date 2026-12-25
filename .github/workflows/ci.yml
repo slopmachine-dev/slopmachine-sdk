@@ -36,6 +36,12 @@ jobs:
         if: github.event_name == 'pull_request' && github.actor != 'dependabot[bot]'
         run: npx changeset status --since=origin/${{ github.base_ref }}
 
+      # Fails when code changed in this PR without being recorded in .poetics/ (see BUILDING.md).
+      # Warnings are printed but don't fail.
+      - name: Check changes are recorded in .poetics
+        if: github.event_name == 'pull_request'
+        run: npx --no-install poetics verify --since "origin/${{ github.base_ref }}"
+
       # The Antigravity plugin carries a copy of skills/slopmachine and core's version.
       - name: Check Antigravity plugin is in sync
         run: npm run check:plugin

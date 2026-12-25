@@ -73,7 +73,18 @@ Follow the prompts to select the affected packages, choose the bump level (`majo
 
 > **Note:** Pull request CI runs `npx changeset status --since=origin/main` and fails if a publishable package (`packages/core`, `packages/react`, `packages/svelte`) changed without a changeset in that PR. Changes that only touch docs, demos, CI or root files don't need one. If a package change shouldn't trigger a release (e.g. tests or dev tooling), add an empty changeset with `npx changeset add --empty`.
 
-### 2. Versioning and Releases
+### 2. Recording Changes in `.poetics/`
+
+`.poetics/` records why each TypeScript, React and Svelte function, component and type changed. After changing code in `packages/` or `apps/`, record it and commit the result with your change:
+
+```bash
+npx --no-install poetics index --write --since origin/main --rationale "<why you made the change>"
+npx --no-install poetics verify --since origin/main
+```
+
+> **Note:** Pull request CI runs `poetics verify` and fails if code changed without being recorded. Its warnings don't fail CI. Install dependencies with `npm ci` first, or types can be recorded wrongly. Docs, tests, Swift code and dependency bumps need no record, and neither do the version bumps the release workflow makes.
+
+### 3. Versioning and Releases
 
 Releases are fully automated by the **Release & Publish Packages** workflow on every push to `main`:
 

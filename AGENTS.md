@@ -15,6 +15,7 @@ Before starting any task and whenever troubleshooting an issue:
      - **Affected Area:** Package(s), app(s), or toolchain involved.
      - **Root Cause:** Why the issue occurs.
      - **Solution / Workaround:** Concrete steps to resolve or avoid the issue.
+   - `GOTCHAS.md` is the one place for pitfalls here. Don't record them as notes with the `poetics-gotcha` skill, even though it suggests that.
 
 ## Monorepo Architecture
 
