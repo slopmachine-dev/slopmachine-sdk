@@ -1,0 +1,51 @@
+{
+  "uid": "01MAQAV9B0FDM9R9GY7D67QSRX",
+  "kind": "type",
+  "framework": "none",
+  "name": "AspectRatio",
+  "location": {
+    "file": "packages/core/src/index.ts"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:9fbbf186d8c8a75f906da9e2263e1eb92f8ee8810209c7aab3e00082acb67636",
+      "interfaceHash": "b3:fc102af7930659527226644440e765b413ac9c00394ab370f5d3b9c9d9631513",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Union of all supported media aspect ratios across image and video endpoints.\n\nForward `version`, `aspectRatio`, `duration`, and `attachments` in `pipelineId` mode (`buildImageUrl`, `buildVideoUrl`, `buildTextUrl`, `buildPipelineUrl`, and `executePipeline`), stop warning on those supported pipeline options in `warnIgnoredPipelineOptions`, enrich `PipelineResult` with `steps` (`mapStepResults`) keyed by `stepId` and `outputKey`, and add `useSlopPipeline` (React) and `createSlopPipeline` (Svelte) for declarative multi-output pipeline consumption, both with `refetch(overrideOptions)` for one-off overrides.",
+      "deps": {
+        "01MAQAV9B05PHG5N9BG6W2SHGZ": "b3:f0d68f147ae44bd32af400d33e08f250867f887528dcab78b6855f1264ec7351",
+        "01MAQAV9B0Y021375B2KD1CDTE": "b3:15d7719217e56520efb9721c130b19c470f059b919aae7e678ad990bd77c100e"
+      },
+      "links": [
+        {
+          "kind": "changeset",
+          "ref": ".changeset/pipeline-options-and-multi-output-hooks.md"
+        },
+        {
+          "kind": "github-pr",
+          "ref": "#97"
+        }
+      ],
+      "commit": "1bb13535a75d31e313e6bbb8f2f11ba7f4e5c33c",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "changeset",
+          "commit",
+          "comment"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Union of all supported media aspect ratios across image and video endpoints.",
+  "docsAgainst": "b3:9fbbf186d8c8a75f906da9e2263e1eb92f8ee8810209c7aab3e00082acb67636"
+}

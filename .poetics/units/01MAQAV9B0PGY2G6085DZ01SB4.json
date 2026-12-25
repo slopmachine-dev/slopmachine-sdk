@@ -1,0 +1,41 @@
+{
+  "uid": "01MAQAV9B0PGY2G6085DZ01SB4",
+  "kind": "type",
+  "framework": "none",
+  "name": "NormalMapStepConfig",
+  "location": {
+    "file": "packages/core/src/index.ts"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:7bbd35a854f36f4adf2ab807b09c14e9d9943ce9564779664b18ae1e170b4199",
+      "interfaceHash": "b3:4e120dc1730bf6a93a54919f80d8e1a52775abe61c3c384d7a711fb56882f9b2",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "Configuration options for `normal_map` perception pipeline steps.\n\nSupport all 14 Nano Banana 3 image aspect ratios (`1:4`, `4:1`, `1:8`, `8:1`), intrinsic `SlopImage` / `SlopVector` layout sizing, NB3 image generation and pipeline step types/options (`ImageSize` `512`–`8K`, `colors`, `fonts`, `brandKit`, `background`, `thinkingLevel`, `googleSearch`, `mask`, `subject`, `image_upscale`, `layered_svg`, `image_layer_decomposition` multi-output `backgroundUrl`/`layerUrls`, `depth_map`, `normal_map`), and sanitized inline `<SlopVector />` rendering for layered SVGs with externalized Cloud Storage `<image>` layers.",
+      "links": [
+        {
+          "kind": "changeset",
+          "ref": ".changeset/nb3-panoramic-and-image-options.md"
+        }
+      ],
+      "commit": "eb57d9d45bdf5094c1aafb34167c9dfe1ca01c7d",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "changeset",
+          "commit",
+          "comment"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Configuration options for `normal_map` perception pipeline steps.",
+  "docsAgainst": "b3:7bbd35a854f36f4adf2ab807b09c14e9d9943ce9564779664b18ae1e170b4199"
+}

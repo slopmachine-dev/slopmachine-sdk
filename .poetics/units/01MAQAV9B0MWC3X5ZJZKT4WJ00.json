@@ -1,0 +1,32 @@
+{
+  "uid": "01MAQAV9B0MWC3X5ZJZKT4WJ00",
+  "kind": "component",
+  "framework": "svelte",
+  "name": "select-scroll-up-button",
+  "location": {
+    "file": "apps/demo-svelte/src/lib/components/ui/select/select-scroll-up-button.svelte",
+    "export": "default"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:ba1c4e154cf0e175081d6ab5fea188d9c7c7eae52ecaeed0d82b57fcd2823c4d",
+      "interfaceHash": "b3:205e34a159fbb832d7e3fc4726a6da0f2077cb9bd2bdc7b4416c864ba4172f8f",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "align svelte demo",
+      "commit": "af13d912ee4b5ac75691ec146f16cb92df228847",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "medium",
+        "sources": [
+          "commit"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ]
+}

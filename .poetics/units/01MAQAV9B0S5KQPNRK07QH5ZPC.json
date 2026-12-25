@@ -1,0 +1,41 @@
+{
+  "uid": "01MAQAV9B0S5KQPNRK07QH5ZPC",
+  "kind": "type",
+  "framework": "none",
+  "name": "ImageLayerDecompositionStepConfig",
+  "location": {
+    "file": "packages/core/src/index.ts"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:23f14b1ecf8775abfad7691f87d101ce2984f1f0e9f80b237f00fad772b6c38b",
+      "interfaceHash": "b3:a62b299008bda53e443179d335db370237ec5083bba35c2fce1c37e57d53acd4",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "Configuration options for `image_layer_decomposition` pipeline steps.\n\nSupport all 14 Nano Banana 3 image aspect ratios (`1:4`, `4:1`, `1:8`, `8:1`), intrinsic `SlopImage` / `SlopVector` layout sizing, NB3 image generation and pipeline step types/options (`ImageSize` `512`–`8K`, `colors`, `fonts`, `brandKit`, `background`, `thinkingLevel`, `googleSearch`, `mask`, `subject`, `image_upscale`, `layered_svg`, `image_layer_decomposition` multi-output `backgroundUrl`/`layerUrls`, `depth_map`, `normal_map`), and sanitized inline `<SlopVector />` rendering for layered SVGs with externalized Cloud Storage `<image>` layers.",
+      "links": [
+        {
+          "kind": "changeset",
+          "ref": ".changeset/nb3-panoramic-and-image-options.md"
+        }
+      ],
+      "commit": "eb57d9d45bdf5094c1aafb34167c9dfe1ca01c7d",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "changeset",
+          "commit",
+          "comment"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Configuration options for `image_layer_decomposition` pipeline steps.",
+  "docsAgainst": "b3:23f14b1ecf8775abfad7691f87d101ce2984f1f0e9f80b237f00fad772b6c38b"
+}

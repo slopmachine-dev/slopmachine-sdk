@@ -1,0 +1,54 @@
+{
+  "uid": "01MAQAV9B0GGXE7ZDFNY8WGJAB",
+  "kind": "function",
+  "framework": "none",
+  "name": "checkRenderUrl",
+  "location": {
+    "file": "packages/core/src/index.ts"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:01ce5422436b5f20e7df8d6ac77225c9f3dd7cd6be7b9da3df803751d409eff9",
+      "interfaceHash": "b3:36173c5bf9a98598916596380d358cc4a6b440cb3a2a42488144742b8b366bc7",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Checks that a render URL resolves successfully, without downloading the media body.\n\nThe `HEAD` request is also a deliberate warm-up: it tells the backend a result\nis about to be requested, so generation starts immediately even if the media\nelement defers its own `GET` (e.g. `loading=\"lazy\"`). Results are cached by\ninput, so the HEAD and the later GET never produce duplicate generations.\n\nSends a `HEAD` request. If the API responds with an error status, the error\ndetail is read from the JSON response body and thrown as a `SlopMachineError`.\nNetwork-level failures (offline, CORS, aborted) are rethrown as-is, so callers\ncan tell \"the API reported an error\" apart from \"the check could not be made\".\n\nAdd error states to `SlopImage` and `SlopVideo` (React and Svelte).",
+      "links": [
+        {
+          "kind": "changeset",
+          "ref": ".changeset/media-error-states.md"
+        },
+        {
+          "kind": "github-pr",
+          "ref": "#38"
+        }
+      ],
+      "commit": "2644625ee55f2f41389ffa58a87c708eeca83234",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "changeset",
+          "commit",
+          "comment",
+          "test"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Checks that a render URL resolves successfully, without downloading the media body.\n\nThe `HEAD` request is also a deliberate warm-up: it tells the backend a result\nis about to be requested, so generation starts immediately even if the media\nelement defers its own `GET` (e.g. `loading=\"lazy\"`). Results are cached by\ninput, so the HEAD and the later GET never produce duplicate generations.\n\nSends a `HEAD` request. If the API responds with an error status, the error\ndetail is read from the JSON response body and thrown as a `SlopMachineError`.\nNetwork-level failures (offline, CORS, aborted) are rethrown as-is, so callers\ncan tell \"the API reported an error\" apart from \"the check could not be made\".",
+  "docsAgainst": "b3:01ce5422436b5f20e7df8d6ac77225c9f3dd7cd6be7b9da3df803751d409eff9",
+  "tests": [
+    {
+      "file": "packages/core/test/network.test.ts",
+      "via": "static"
+    }
+  ]
+}

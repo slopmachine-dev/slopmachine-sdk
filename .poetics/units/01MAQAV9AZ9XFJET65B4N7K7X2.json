@@ -1,0 +1,31 @@
+{
+  "uid": "01MAQAV9AZ9XFJET65B4N7K7X2",
+  "kind": "type",
+  "framework": "none",
+  "name": "ButtonSize",
+  "location": {
+    "file": "apps/demo-svelte/src/lib/components/ui/button/button.svelte"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:c77ca34f8eca61475bf71af0600f1d42849837f08e1f334cf8733869734dbb19",
+      "interfaceHash": "b3:3bcf270ebfe5252323dcbee5eb50745f951fe5617e531ecac052dec21fd6901f",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "align svelte demo",
+      "commit": "af13d912ee4b5ac75691ec146f16cb92df228847",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "medium",
+        "sources": [
+          "commit"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ]
+}

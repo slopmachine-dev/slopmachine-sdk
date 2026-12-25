@@ -1,0 +1,58 @@
+{
+  "uid": "01MAQAV9B0K5S92N4ED5XT7YME",
+  "kind": "function",
+  "framework": "none",
+  "name": "buildMcpServerEntry",
+  "location": {
+    "file": "packages/core/src/cli.ts"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:ad2f55ce5338ed3294edd734877ffb75207012cf6538a07d83c4ca7ff3611bc2",
+      "interfaceHash": "b3:9b3ed64a99641cda1a3a2dd6f6b1b6183841d0b368f779e00fb1c2a3df4b579f",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Builds the MCP server entry for a project config file. The API key is never\nwritten: the `Authorization` header references the `SLOPMACHINE_API_KEY`\nenvironment variable using the interpolation syntax of the target tool\n(`${VAR}` for Claude Code's `.mcp.json`, `${env:VAR}` for Cursor).\n\nAdd open-source Slop Machine Agent Skill (`skills/slopmachine/SKILL.md` and `references/step-types.md`), a `slopmachine` CLI onboarding helper (`npx @slopmachine/core init` / `login`), and Agent Skill & MCP documentation. The CLI always talks to `https://slopmachine.dev`, writes MCP config that reads the key from the `SLOPMACHINE_API_KEY` environment variable instead of storing it, and is only available as a bin (not an import path).",
+      "deps": {
+        "01MAQAV9B0M3XKCDRKB87J3R7E": "b3:965d79b9cb146b09db53aa42774a964a6ca9b91d5b7a3f38be19e7c982c5e1c6",
+        "01MAQAV9B0M1NEHY823Q32VC3M": "b3:3b69017d8f16a88285c18fe020f8303ae1a4a72fd81d6a3a814876794b24bc95"
+      },
+      "links": [
+        {
+          "kind": "changeset",
+          "ref": ".changeset/open-source-agent-skill.md"
+        },
+        {
+          "kind": "github-pr",
+          "ref": "#84"
+        }
+      ],
+      "commit": "886444c382fd2fb0fa0102713aecb3c9fcc35839",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "changeset",
+          "commit",
+          "comment",
+          "test"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Builds the MCP server entry for a project config file. The API key is never\nwritten: the `Authorization` header references the `SLOPMACHINE_API_KEY`\nenvironment variable using the interpolation syntax of the target tool\n(`${VAR}` for Claude Code's `.mcp.json`, `${env:VAR}` for Cursor).",
+  "docsAgainst": "b3:ad2f55ce5338ed3294edd734877ffb75207012cf6538a07d83c4ca7ff3611bc2",
+  "tests": [
+    {
+      "file": "packages/core/test/cli.test.ts",
+      "via": "static"
+    }
+  ]
+}

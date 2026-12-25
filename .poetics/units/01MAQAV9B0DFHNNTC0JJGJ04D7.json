@@ -1,0 +1,44 @@
+{
+  "uid": "01MAQAV9B0DFHNNTC0JJGJ04D7",
+  "kind": "type",
+  "framework": "none",
+  "name": "RenderUrlMonitor",
+  "location": {
+    "file": "packages/core/src/index.ts"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:a2f30625110f8e57fe51c934de8ccbfd0ff066ca58b68e3f8b5333cef856349c",
+      "interfaceHash": "b3:8b44ee7d5b5b47b2f98f9bc15a95639a9d4cc883f740666247375177df90a8ae",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Add error states to `SlopImage` and `SlopVideo` (React and Svelte).",
+      "links": [
+        {
+          "kind": "changeset",
+          "ref": ".changeset/media-error-states.md"
+        },
+        {
+          "kind": "github-pr",
+          "ref": "#38"
+        }
+      ],
+      "commit": "2644625ee55f2f41389ffa58a87c708eeca83234",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "medium",
+        "sources": [
+          "changeset",
+          "commit"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ]
+}

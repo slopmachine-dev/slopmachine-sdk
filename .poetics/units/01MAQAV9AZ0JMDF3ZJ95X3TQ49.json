@@ -1,0 +1,31 @@
+{
+  "uid": "01MAQAV9AZ0JMDF3ZJ95X3TQ49",
+  "kind": "function",
+  "framework": "none",
+  "name": "cn",
+  "location": {
+    "file": "apps/demo-react/src/lib/utils.ts"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:e0351b599b326baede5d4142dae3ada29bfc97046afca0b7580f86f8039fe9e0",
+      "interfaceHash": "b3:b2637274df3421424ac13dfa59bd82f3be887b297d2c224511c518c42639ad7d",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "various improvements and fixes",
+      "commit": "3e2ceb60e3f8e8c423bae08240375f9fc207a7f1",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "medium",
+        "sources": [
+          "commit"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ]
+}

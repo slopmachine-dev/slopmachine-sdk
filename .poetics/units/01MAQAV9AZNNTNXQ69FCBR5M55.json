@@ -1,0 +1,31 @@
+{
+  "uid": "01MAQAV9AZNNTNXQ69FCBR5M55",
+  "kind": "component",
+  "framework": "react",
+  "name": "Button",
+  "location": {
+    "file": "apps/demo-react/src/components/ui/button.tsx"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:fedecd18dd7c4008c468174e8ca4857dee3fd99c36c65d8efc94cde44acb526d",
+      "interfaceHash": "b3:320e9b6c3da4c0cb4db411887a6e0277eaeef325a69e2065edb4a07571bbed3b",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "various improvements and fixes",
+      "commit": "3e2ceb60e3f8e8c423bae08240375f9fc207a7f1",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "medium",
+        "sources": [
+          "commit"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ]
+}

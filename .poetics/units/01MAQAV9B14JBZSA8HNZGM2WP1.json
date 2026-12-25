@@ -1,0 +1,56 @@
+{
+  "uid": "01MAQAV9B14JBZSA8HNZGM2WP1",
+  "kind": "type",
+  "framework": "none",
+  "name": "SlopPipelineState",
+  "location": {
+    "file": "packages/svelte/src/createSlopPipeline.svelte.ts"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:5e9b04a1a0106a46231838984c620e195aa0a69e24c09376e1d34e9649ee79d4",
+      "interfaceHash": "b3:50b2a89bf622e9ec8c4822a6382c4d8df1b42c81945cfb687c4cdc1055fc796b",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Forward `version`, `aspectRatio`, `duration`, and `attachments` in `pipelineId` mode (`buildImageUrl`, `buildVideoUrl`, `buildTextUrl`, `buildPipelineUrl`, and `executePipeline`), stop warning on those supported pipeline options in `warnIgnoredPipelineOptions`, enrich `PipelineResult` with `steps` (`mapStepResults`) keyed by `stepId` and `outputKey`, and add `useSlopPipeline` (React) and `createSlopPipeline` (Svelte) for declarative multi-output pipeline consumption, both with `refetch(overrideOptions)` for one-off overrides.",
+      "deps": {
+        "01MAQAV9B0R015H9Y1SE4NPHTA": "b3:cfaac77f03a52eae63bf06d923a357a77ae4fb53270d4bccec807a85d743f332",
+        "01MAQAV9B0DF7R353AEJ9XX6E8": "b3:c4153bd4f1d6045b71ff81b1bfecfb0e8d9009e22fa3660c829f386cac6e59ef",
+        "01MAQAV9B1Z33EBA0R6X4F92CN": "b3:6996c49b97709b2e36c5cb218eea3440f597f5976bd1181208a5e330c3c9a384"
+      },
+      "links": [
+        {
+          "kind": "changeset",
+          "ref": ".changeset/pipeline-options-and-multi-output-hooks.md"
+        },
+        {
+          "kind": "github-pr",
+          "ref": "#97"
+        }
+      ],
+      "commit": "1bb13535a75d31e313e6bbb8f2f11ba7f4e5c33c",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "medium",
+        "sources": [
+          "changeset",
+          "commit",
+          "test"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "tests": [
+    {
+      "file": "packages/svelte/test/createSlopPipeline.svelte.test.ts",
+      "via": "static"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "uid": "01MAQAV9B0VWHEVNDD4RQGS3Z5",
+  "kind": "type",
+  "framework": "none",
+  "name": "ImageBackgroundMode",
+  "location": {
+    "file": "packages/core/src/index.ts"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:7e23d1c3be8514607a7580f61fadbf338a680bdc4a2e9b227020a1f6d3f6fef1",
+      "interfaceHash": "b3:ebde59db373634bf2727b6dddaf61943df304926f192e440f723d58181d95911",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "Background transparency modes supported by Nano Banana 3 image generation.\n\nSupport all 14 Nano Banana 3 image aspect ratios (`1:4`, `4:1`, `1:8`, `8:1`), intrinsic `SlopImage` / `SlopVector` layout sizing, NB3 image generation and pipeline step types/options (`ImageSize` `512`–`8K`, `colors`, `fonts`, `brandKit`, `background`, `thinkingLevel`, `googleSearch`, `mask`, `subject`, `image_upscale`, `layered_svg`, `image_layer_decomposition` multi-output `backgroundUrl`/`layerUrls`, `depth_map`, `normal_map`), and sanitized inline `<SlopVector />` rendering for layered SVGs with externalized Cloud Storage `<image>` layers.",
+      "links": [
+        {
+          "kind": "changeset",
+          "ref": ".changeset/nb3-panoramic-and-image-options.md"
+        }
+      ],
+      "commit": "eb57d9d45bdf5094c1aafb34167c9dfe1ca01c7d",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "changeset",
+          "commit",
+          "comment"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Background transparency modes supported by Nano Banana 3 image generation.",
+  "docsAgainst": "b3:7e23d1c3be8514607a7580f61fadbf338a680bdc4a2e9b227020a1f6d3f6fef1"
+}

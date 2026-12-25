@@ -1,0 +1,36 @@
+{
+  "uid": "01MAQAV9B14P84R03XCR58B6JR",
+  "kind": "type",
+  "framework": "none",
+  "name": "SlopImageProps",
+  "location": {
+    "file": "packages/svelte/src/SlopImage.svelte"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:8f3bccc44f19a95284f11651f7b6bd849c7665278ba425898686a09aca9dde86",
+      "interfaceHash": "b3:7d70b5f0418dd1ae4a9cd5a9d72305f71f466bf54c0c40ccc16a41039f23f78c",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "add SlopVideo",
+      "deps": {
+        "01MAQAV9B0FDM9R9GY7D67QSRX": "b3:9fbbf186d8c8a75f906da9e2263e1eb92f8ee8810209c7aab3e00082acb67636",
+        "01MAQAV9B05PHG5N9BG6W2SHGZ": "b3:f0d68f147ae44bd32af400d33e08f250867f887528dcab78b6855f1264ec7351",
+        "01MAQAV9B0CC6X3K1ETC7VSMDY": "b3:c86948e8c88064f513e38e1daa51860aab93308bdd10ed481e273457575e9642"
+      },
+      "commit": "38bc1aca5f087048a1d92e35a0a1aba06f3a0064",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "medium",
+        "sources": [
+          "commit"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ]
+}

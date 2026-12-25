@@ -1,0 +1,31 @@
+{
+  "uid": "01MAQAV9AZRJB05XEP03YBSTC9",
+  "kind": "component",
+  "framework": "react",
+  "name": "Label",
+  "location": {
+    "file": "apps/demo-react/src/components/ui/label.tsx"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:18cbfdf11f73e712de29abc52e5936b06bf2dfee683772b722a90f79ee152f68",
+      "interfaceHash": "b3:bd38c25f7446a34993e10f8173066dc32d74e00e4ac34cd0b6af7a971c177a20",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "various improvements and fixes",
+      "commit": "3e2ceb60e3f8e8c423bae08240375f9fc207a7f1",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "medium",
+        "sources": [
+          "commit"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ]
+}

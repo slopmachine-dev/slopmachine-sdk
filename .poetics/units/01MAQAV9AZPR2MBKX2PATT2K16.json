@@ -1,0 +1,32 @@
+{
+  "uid": "01MAQAV9AZPR2MBKX2PATT2K16",
+  "kind": "component",
+  "framework": "svelte",
+  "name": "Header",
+  "location": {
+    "file": "apps/demo-svelte/src/lib/components/Header.svelte",
+    "export": "default"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:f73afb182403b578552422a3b3267f8931fcb21870d5629dd79d8a6318d6d99a",
+      "interfaceHash": "b3:3c6f46b127f08c746c5ed74c73326880dd6acaba6fb36b8662b1df52b5d0cc18",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "align with main site",
+      "commit": "17d7f49dd141bf45046794fadfa1bddbe4785dc0",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "medium",
+        "sources": [
+          "commit"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ]
+}

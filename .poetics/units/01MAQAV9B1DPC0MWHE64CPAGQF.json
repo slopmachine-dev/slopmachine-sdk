@@ -1,0 +1,43 @@
+{
+  "uid": "01MAQAV9B1DPC0MWHE64CPAGQF",
+  "kind": "type",
+  "framework": "none",
+  "name": "SlopVectorProps",
+  "location": {
+    "file": "packages/svelte/src/SlopVector.svelte"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:954863de0e2ea04250807c6a1f58bc9e9a49f5928724a687913457e8ecb2de9d",
+      "interfaceHash": "b3:f78c6ff48b041e2b3348aec6737130706a782d9d23442ffc9de11f5782e4ef49",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "Add `SlopAudio` and `SlopVector` components, along with `buildAudioUrl`, `buildVectorUrl`, `preloadAudio`, and `preloadVector` helpers for audio, vector, and SVG animation buckets and pipelines.",
+      "deps": {
+        "01MAQAV9B0FDM9R9GY7D67QSRX": "b3:9fbbf186d8c8a75f906da9e2263e1eb92f8ee8810209c7aab3e00082acb67636",
+        "01MAQAV9B05PHG5N9BG6W2SHGZ": "b3:f0d68f147ae44bd32af400d33e08f250867f887528dcab78b6855f1264ec7351",
+        "01MAQAV9B00YYDKTYY83SVZB04": "b3:4a4d38d43b0414189814406dca69a71794cf5ddfa248eec0b77d5ab8be1af51e"
+      },
+      "links": [
+        {
+          "kind": "changeset",
+          "ref": ".changeset/slop-audio-and-vector.md"
+        }
+      ],
+      "commit": "be46d554e73c2aebae44ab1271423f6212a4de73",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "medium",
+        "sources": [
+          "changeset",
+          "commit"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ]
+}

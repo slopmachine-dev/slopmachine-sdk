@@ -1,0 +1,32 @@
+{
+  "uid": "01MAQAV9B0G8V6XWBJ5V88N8FZ",
+  "kind": "component",
+  "framework": "svelte",
+  "name": "select-scroll-down-button",
+  "location": {
+    "file": "apps/demo-svelte/src/lib/components/ui/select/select-scroll-down-button.svelte",
+    "export": "default"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:75f42b3e3e66607843374a54c1cc02e0b52f4e4d8500738aceaa4b2db1a17ff3",
+      "interfaceHash": "b3:9d6556b9c9914eb6bdcfb4607f28760f7b135917bd130a03b9253faa3b2f8f83",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "align svelte demo",
+      "commit": "af13d912ee4b5ac75691ec146f16cb92df228847",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "medium",
+        "sources": [
+          "commit"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ]
+}

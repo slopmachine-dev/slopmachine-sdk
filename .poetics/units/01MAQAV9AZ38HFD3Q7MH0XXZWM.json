@@ -1,0 +1,32 @@
+{
+  "uid": "01MAQAV9AZ38HFD3Q7MH0XXZWM",
+  "kind": "component",
+  "framework": "svelte",
+  "name": "card",
+  "location": {
+    "file": "apps/demo-svelte/src/lib/components/ui/card/card.svelte",
+    "export": "default"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:ff545b914d69a6dd90741051544e097743caa315497ac0d6905f6891f78d0358",
+      "interfaceHash": "b3:da7070ccc6a4ad33e515291489cfb2b0d62f5f4566a3e29f765dde78bba4d2e5",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "align svelte demo",
+      "commit": "af13d912ee4b5ac75691ec146f16cb92df228847",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "medium",
+        "sources": [
+          "commit"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ]
+}

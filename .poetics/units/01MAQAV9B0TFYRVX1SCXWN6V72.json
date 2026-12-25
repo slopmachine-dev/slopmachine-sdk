@@ -1,0 +1,41 @@
+{
+  "uid": "01MAQAV9B0TFYRVX1SCXWN6V72",
+  "kind": "function",
+  "framework": "none",
+  "name": "resolveSvgPreserveAspectRatio",
+  "location": {
+    "file": "packages/core/src/index.ts"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:525f4181bee19185cacfe66c0b7989cc95e3a0c940132cd0bdab438e089e8be8",
+      "interfaceHash": "b3:418df9faacbd0d3f4605e6093aff6a05cc89eb6910b1185b7cf2ca606f1636ae",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "Maps a CSS `object-fit` value to the corresponding SVG `preserveAspectRatio` attribute.\n\nSupport all 14 Nano Banana 3 image aspect ratios (`1:4`, `4:1`, `1:8`, `8:1`), intrinsic `SlopImage` / `SlopVector` layout sizing, NB3 image generation and pipeline step types/options (`ImageSize` `512`–`8K`, `colors`, `fonts`, `brandKit`, `background`, `thinkingLevel`, `googleSearch`, `mask`, `subject`, `image_upscale`, `layered_svg`, `image_layer_decomposition` multi-output `backgroundUrl`/`layerUrls`, `depth_map`, `normal_map`), and sanitized inline `<SlopVector />` rendering for layered SVGs with externalized Cloud Storage `<image>` layers.",
+      "links": [
+        {
+          "kind": "changeset",
+          "ref": ".changeset/nb3-panoramic-and-image-options.md"
+        }
+      ],
+      "commit": "eb57d9d45bdf5094c1aafb34167c9dfe1ca01c7d",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "changeset",
+          "commit",
+          "comment"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Maps a CSS `object-fit` value to the corresponding SVG `preserveAspectRatio` attribute.",
+  "docsAgainst": "b3:525f4181bee19185cacfe66c0b7989cc95e3a0c940132cd0bdab438e089e8be8"
+}

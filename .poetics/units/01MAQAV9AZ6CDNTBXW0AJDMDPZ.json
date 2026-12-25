@@ -1,0 +1,35 @@
+{
+  "uid": "01MAQAV9AZ6CDNTBXW0AJDMDPZ",
+  "kind": "component",
+  "framework": "react",
+  "name": "CodeBlockCopyButton",
+  "location": {
+    "file": "apps/demo-react/src/components/ui/code-block.tsx"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:c158ae3d20728903f948cd89886587c9137647a367f0efca8f383f299a2b5330",
+      "interfaceHash": "b3:5609111059b86c5d36e039038151fab1b98146955b43ed7cdd245e5e58f7284e",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "various improvements and fixes",
+      "deps": {
+        "01MAQAV9AZNNTNXQ69FCBR5M55": "b3:fedecd18dd7c4008c468174e8ca4857dee3fd99c36c65d8efc94cde44acb526d",
+        "01MAQAV9AZJPF2RTJW7YSVD0CN": "b3:ca98f72e761bcdc81bf401e6eda9ef7a12c99f662b88e690df67549b92ad64b3"
+      },
+      "commit": "3e2ceb60e3f8e8c423bae08240375f9fc207a7f1",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "medium",
+        "sources": [
+          "commit"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ]
+}

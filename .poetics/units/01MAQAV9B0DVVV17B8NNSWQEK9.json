@@ -1,0 +1,47 @@
+{
+  "uid": "01MAQAV9B0DVVV17B8NNSWQEK9",
+  "kind": "type",
+  "framework": "none",
+  "name": "SkillInstallOptions",
+  "location": {
+    "file": "packages/core/src/cli.ts"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:add6ec9f960c6c2230be1de40e0b946540c5c119a7be5ea5b54e1e117d789156",
+      "interfaceHash": "b3:1534d312c718e4a8a34654a66ab9d41f773e26252ba8022960840e0f179d02d1",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Add open-source Slop Machine Agent Skill (`skills/slopmachine/SKILL.md` and `references/step-types.md`), a `slopmachine` CLI onboarding helper (`npx @slopmachine/core init` / `login`), and Agent Skill & MCP documentation. The CLI always talks to `https://slopmachine.dev`, writes MCP config that reads the key from the `SLOPMACHINE_API_KEY` environment variable instead of storing it, and is only available as a bin (not an import path).",
+      "deps": {
+        "01MAQAV9B0ES8GJGJTD8M1PTCP": "b3:ddfbfca6dc1d0e27ea889fb65c9af008fcc21a9a57929534eb3b0c3b22471b10"
+      },
+      "links": [
+        {
+          "kind": "changeset",
+          "ref": ".changeset/open-source-agent-skill.md"
+        },
+        {
+          "kind": "github-pr",
+          "ref": "#84"
+        }
+      ],
+      "commit": "886444c382fd2fb0fa0102713aecb3c9fcc35839",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "medium",
+        "sources": [
+          "changeset",
+          "commit"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "uid": "01MAQAV9B0M5YSN1CX5FBRHAD0",
+  "kind": "function",
+  "framework": "none",
+  "name": "preloadVideo",
+  "location": {
+    "file": "packages/core/src/index.ts"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:d5db1bc98869e416d85ba349de20c894559d9fca7f571c0eb685f190af9eeac7",
+      "interfaceHash": "b3:227854c18c53c301768c254bf5cceb2a1900f41dfc94517c90becd6874f3ead1",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "Preloads a video from Slop Machine into the browser's cache.\nUseful for ensuring videos are ready before displaying them.\n\nadd preload functions",
+      "deps": {
+        "01MAQAV9B047JRHXQ12A8KEXRW": "b3:0a27ceb2cb657187182459b6dd1a49898cb5002bd641fe8254a3193c30adb48c",
+        "01MAQAV9B0JRYVP5VW7DJ49GCX": "b3:5c25a3f30ff8e20ee987e1adaddcbba86e57514ffa5196a90cec2d54f9491d28"
+      },
+      "links": [
+        {
+          "kind": "doc",
+          "ref": "packages/core/README.md"
+        }
+      ],
+      "commit": "2138998137d503bb21594696fadffbe106c030b9",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment",
+          "doc"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Preloads a video from Slop Machine into the browser's cache.\nUseful for ensuring videos are ready before displaying them.",
+  "docsAgainst": "b3:d5db1bc98869e416d85ba349de20c894559d9fca7f571c0eb685f190af9eeac7"
+}

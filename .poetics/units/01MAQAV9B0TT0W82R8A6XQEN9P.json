@@ -1,0 +1,50 @@
+{
+  "uid": "01MAQAV9B0TT0W82R8A6XQEN9P",
+  "kind": "function",
+  "framework": "none",
+  "name": "preloadVector",
+  "location": {
+    "file": "packages/core/src/index.ts"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:874cdef0b7df00b414df81cba15d11174b30a910655eb06d0b4b5eea25459210",
+      "interfaceHash": "b3:f6ac0343deafccc3a4241a24f7bc1a94ab8df554e0b732538c8ca8b8527322c5",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "Preloads a vector or SVG animation from Slop Machine into the browser's cache.\nUseful for ensuring vectors are ready before displaying them.\n\nAdd `SlopAudio` and `SlopVector` components, along with `buildAudioUrl`, `buildVectorUrl`, `preloadAudio`, and `preloadVector` helpers for audio, vector, and SVG animation buckets and pipelines.",
+      "deps": {
+        "01MAQAV9B00YYDKTYY83SVZB04": "b3:4a4d38d43b0414189814406dca69a71794cf5ddfa248eec0b77d5ab8be1af51e",
+        "01MAQAV9B09GF1G8BBHJH0BT0Y": "b3:ca0eb0aa84935519b262c38194f54ca3987f7c90c293b2bad9864b7c5b8af40f"
+      },
+      "links": [
+        {
+          "kind": "changeset",
+          "ref": ".changeset/slop-audio-and-vector.md"
+        },
+        {
+          "kind": "doc",
+          "ref": "packages/core/README.md"
+        }
+      ],
+      "commit": "be46d554e73c2aebae44ab1271423f6212a4de73",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "changeset",
+          "commit",
+          "comment",
+          "doc"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Preloads a vector or SVG animation from Slop Machine into the browser's cache.\nUseful for ensuring vectors are ready before displaying them.",
+  "docsAgainst": "b3:874cdef0b7df00b414df81cba15d11174b30a910655eb06d0b4b5eea25459210"
+}

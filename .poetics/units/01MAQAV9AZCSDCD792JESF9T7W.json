@@ -1,0 +1,35 @@
+{
+  "uid": "01MAQAV9AZCSDCD792JESF9T7W",
+  "kind": "component",
+  "framework": "svelte",
+  "name": "button",
+  "location": {
+    "file": "apps/demo-svelte/src/lib/components/ui/button/button.svelte",
+    "export": "default"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:49f4528227a23d1586c7445d712134d70b685416bc0ebc115015b0114dc4a1e2",
+      "interfaceHash": "b3:f9f6062140d4e0f8a1eb8bd9bc7717ec574cb02994e37b891184a5df03d9a9f3",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "align svelte demo",
+      "deps": {
+        "01MAQAV9AZGXHF5P6RPSD8RB5W": "b3:7d144d4ad4657e0d506ef7bca8689b569644f7b8c3c4f9b1c5e7362f23551079"
+      },
+      "commit": "af13d912ee4b5ac75691ec146f16cb92df228847",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "medium",
+        "sources": [
+          "commit"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ]
+}

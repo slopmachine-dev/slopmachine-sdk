@@ -1,0 +1,46 @@
+{
+  "uid": "01MAQAV9B05E0THTVZ8WMMK27G",
+  "kind": "function",
+  "framework": "none",
+  "name": "buildSandboxedSvgDocument",
+  "location": {
+    "file": "packages/core/src/index.ts"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:f44521dc14e6bb64c7035a7de50d13f880291f9fd0557a4f6c5bcb5f79983eb9",
+      "interfaceHash": "b3:f96eb2f48af83141a0f66f802ebe17c6b3ea3594a91e753c76b959092353d9a3",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Wraps sanitized layered SVG markup (see `prepareInlineSvgMarkup`) in a standalone HTML\ndocument for a sandboxed `<iframe srcdoc>`.\n\nRendering the SVG in its own document keeps its `<style>` rules, `@import` fonts and\nelement `id`s (used by `url(#...)` clip paths, gradients and filters) from leaking into the\nhost page or colliding with other SVGs on it, while still letting external\n`<image href=\"https://...\">` layers load. Use it with an empty `sandbox` attribute so\nscripts stay disabled. Returns `\"\"` when the markup is empty or cannot be sanitized.\n\n- Render layered SVGs in a sandboxed iframe (new core `buildSandboxedSvgDocument`) instead of injecting them into the page, so generated <style> rules and ids can't restyle the host page or collide between vectors. - Remove the NB3 image-only options from SlopText/SlopAudio/SlopVector - Update tests, docs and GOTCHAS.",
+      "deps": {
+        "01MAQAV9B0KMAS3BGRFHY1450X": "b3:5af884001b25e61c58cdfad6f508648e323d0ddfc811ed7704320f02610e0a68"
+      },
+      "commit": "9303da46d569fbcc8d9c17d609080d8ff1740c11",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment",
+          "test"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Wraps sanitized layered SVG markup (see `prepareInlineSvgMarkup`) in a standalone HTML\ndocument for a sandboxed `<iframe srcdoc>`.\n\nRendering the SVG in its own document keeps its `<style>` rules, `@import` fonts and\nelement `id`s (used by `url(#...)` clip paths, gradients and filters) from leaking into the\nhost page or colliding with other SVGs on it, while still letting external\n`<image href=\"https://...\">` layers load. Use it with an empty `sandbox` attribute so\nscripts stay disabled. Returns `\"\"` when the markup is empty or cannot be sanitized.",
+  "docsAgainst": "b3:f44521dc14e6bb64c7035a7de50d13f880291f9fd0557a4f6c5bcb5f79983eb9",
+  "tests": [
+    {
+      "file": "packages/core/test/svg.dom.test.ts",
+      "via": "static"
+    }
+  ]
+}

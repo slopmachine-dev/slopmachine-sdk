@@ -1,0 +1,31 @@
+{
+  "uid": "01MAQAV9AZ46MRZ4D9WZHTXBT8",
+  "kind": "component",
+  "framework": "react",
+  "name": "SelectLabel",
+  "location": {
+    "file": "apps/demo-react/src/components/ui/select.tsx"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:e548d1896411e4863af57b02df4765dfca4a0d3f4cda212181b9ae942e6d1063",
+      "interfaceHash": "b3:8ddca82eebbeea39dec1dd30cd330dc95203bf1f1917bb7f9b979fe936fc67bb",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "various improvements and fixes",
+      "commit": "3e2ceb60e3f8e8c423bae08240375f9fc207a7f1",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "medium",
+        "sources": [
+          "commit"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ]
+}

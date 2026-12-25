@@ -1,0 +1,35 @@
+{
+  "uid": "01MAQAV9AZ91791NKCGQQMMAJY",
+  "kind": "component",
+  "framework": "svelte",
+  "name": "CodeBlock",
+  "location": {
+    "file": "apps/demo-svelte/src/lib/components/ui/code-block/CodeBlock.svelte",
+    "export": "default"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:a81c8e250559e1d9b312bb8fe8caa191c7d33cfb64fe5a4198f8d902156028d1",
+      "interfaceHash": "b3:94489e9b70633b3d3568168fe2171ebdc40a3442cf6e09425b0a492b318b1756",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "align svelte demo",
+      "deps": {
+        "01MAQAV9AZZNRYGK7N0EWBFED8": "b3:3ab1f6f45b43383e60f32565db81e3bfa7251e2892150cd63d1034b1e28d9199"
+      },
+      "commit": "af13d912ee4b5ac75691ec146f16cb92df228847",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "medium",
+        "sources": [
+          "commit"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ]
+}

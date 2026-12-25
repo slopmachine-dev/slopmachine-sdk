@@ -1,0 +1,41 @@
+{
+  "uid": "01MAQAV9B0YZBMZM4E3NGK8NP9",
+  "kind": "type",
+  "framework": "none",
+  "name": "BoundingBox",
+  "location": {
+    "file": "packages/core/src/index.ts"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:d92318a936bae99772f3827ec998affb4dcfbad329f00ddbaaff3207ef6021b3",
+      "interfaceHash": "b3:e94f5200e16d8e8853a294958ad87b325356371e5fedc138b6c5bc1e7f945024",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "Normalized bounding box region for regional image transformations.\n\nSupport all 14 Nano Banana 3 image aspect ratios (`1:4`, `4:1`, `1:8`, `8:1`), intrinsic `SlopImage` / `SlopVector` layout sizing, NB3 image generation and pipeline step types/options (`ImageSize` `512`–`8K`, `colors`, `fonts`, `brandKit`, `background`, `thinkingLevel`, `googleSearch`, `mask`, `subject`, `image_upscale`, `layered_svg`, `image_layer_decomposition` multi-output `backgroundUrl`/`layerUrls`, `depth_map`, `normal_map`), and sanitized inline `<SlopVector />` rendering for layered SVGs with externalized Cloud Storage `<image>` layers.",
+      "links": [
+        {
+          "kind": "changeset",
+          "ref": ".changeset/nb3-panoramic-and-image-options.md"
+        }
+      ],
+      "commit": "eb57d9d45bdf5094c1aafb34167c9dfe1ca01c7d",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "changeset",
+          "commit",
+          "comment"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Normalized bounding box region for regional image transformations.",
+  "docsAgainst": "b3:d92318a936bae99772f3827ec998affb4dcfbad329f00ddbaaff3207ef6021b3"
+}

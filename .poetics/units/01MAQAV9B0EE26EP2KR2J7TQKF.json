@@ -1,0 +1,52 @@
+{
+  "uid": "01MAQAV9B0EE26EP2KR2J7TQKF",
+  "kind": "function",
+  "framework": "none",
+  "name": "planSkillInstall",
+  "location": {
+    "file": "packages/core/src/cli.ts"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:63dcf146ac7a5ca59cd71050596ed434446ba5ab4ba0e9a2e545c3d3c8a95899",
+      "interfaceHash": "b3:511c90789b18fe7f271ab6a559d45397afc93a920975af80dd7c74fb4c7485a9",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Works out where the skill would be installed and checks it is safe to do so,\nwithout touching the filesystem. Throws when:\n- `--skills-dir` resolves to the project root or outside it,\n- `--symlink` would replace an existing file or directory that isn't a symlink,\n- `--symlink` would point into the temporary npx cache.\n\nAdd open-source Slop Machine Agent Skill (`skills/slopmachine/SKILL.md` and `references/step-types.md`), a `slopmachine` CLI onboarding helper (`npx @slopmachine/core init` / `login`), and Agent Skill & MCP documentation. The CLI always talks to `https://slopmachine.dev`, writes MCP config that reads the key from the `SLOPMACHINE_API_KEY` environment variable instead of storing it, and is only available as a bin (not an import path).",
+      "deps": {
+        "01MAQAV9B0DVVV17B8NNSWQEK9": "b3:add6ec9f960c6c2230be1de40e0b946540c5c119a7be5ea5b54e1e117d789156",
+        "01MAQAV9B02NQWG93Q8SH2NX6E": "b3:3493995b8797eff366f9a3661e74d912f498b0b17c346c2be3f3b2cee9c841c8",
+        "01MAQAV9B0MSX2BWJWY4A08Z3D": "b3:ee40cd593769bc914bc6f6a0c744bbcd4f9c1179dbbc63f573105e6155d0ff10"
+      },
+      "links": [
+        {
+          "kind": "changeset",
+          "ref": ".changeset/open-source-agent-skill.md"
+        },
+        {
+          "kind": "github-pr",
+          "ref": "#84"
+        }
+      ],
+      "commit": "886444c382fd2fb0fa0102713aecb3c9fcc35839",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "changeset",
+          "commit",
+          "comment"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Works out where the skill would be installed and checks it is safe to do so,\nwithout touching the filesystem. Throws when:\n- `--skills-dir` resolves to the project root or outside it,\n- `--symlink` would replace an existing file or directory that isn't a symlink,\n- `--symlink` would point into the temporary npx cache.",
+  "docsAgainst": "b3:63dcf146ac7a5ca59cd71050596ed434446ba5ab4ba0e9a2e545c3d3c8a95899"
+}

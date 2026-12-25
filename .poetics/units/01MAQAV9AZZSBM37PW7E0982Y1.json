@@ -1,0 +1,31 @@
+{
+  "uid": "01MAQAV9AZZSBM37PW7E0982Y1",
+  "kind": "hook",
+  "framework": "react",
+  "name": "useTheme",
+  "location": {
+    "file": "apps/demo-react/src/components/theme-provider.tsx"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:2d835af3cbf1c68d32dcf3caaad9791cd3aa08e0781d2c64aad78ddfc9b43eaf",
+      "interfaceHash": "b3:6333eda739b4970aa1fa1408e92d44453c8000376b6e72da8a77d92586cadc3d",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "various improvements and fixes",
+      "commit": "3e2ceb60e3f8e8c423bae08240375f9fc207a7f1",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "medium",
+        "sources": [
+          "commit"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "uid": "01MAQAV9B0SX2QK8AMEEYCYWQM",
+  "kind": "type",
+  "framework": "none",
+  "name": "SlopErrorFallback",
+  "location": {
+    "file": "packages/react/src/components/ErrorOverlay.tsx"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:b46eff2e8f983b5722e8e7641d41bf2ba68ec828707f716a6ddbe8af958567b6",
+      "interfaceHash": "b3:ea15753dfd1a057d85faeba2a1bb95553459d650de199cc1a8e6e61a831f1566",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Content to render when generation or loading fails. Either a node, or a\nfunction that receives the error and returns a node.\n\nAdd error states to `SlopImage` and `SlopVideo` (React and Svelte).",
+      "links": [
+        {
+          "kind": "changeset",
+          "ref": ".changeset/media-error-states.md"
+        },
+        {
+          "kind": "github-pr",
+          "ref": "#38"
+        }
+      ],
+      "commit": "2644625ee55f2f41389ffa58a87c708eeca83234",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "changeset",
+          "commit",
+          "comment"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Content to render when generation or loading fails. Either a node, or a\nfunction that receives the error and returns a node.",
+  "docsAgainst": "b3:b46eff2e8f983b5722e8e7641d41bf2ba68ec828707f716a6ddbe8af958567b6"
+}

@@ -1,0 +1,35 @@
+{
+  "uid": "01MAQAV9B0SHE18P1V357CX9MA",
+  "kind": "type",
+  "framework": "none",
+  "name": "WithoutChildrenOrChild",
+  "location": {
+    "file": "apps/demo-svelte/src/lib/utils.ts"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:b9012c2008424dcd01580b1ed1c9b31d21456736f2546bb0ad899e308d8cc0a5",
+      "interfaceHash": "b3:dc9c06bbf31d12afc8ff0c5f61acdede462c80a3c4112745a8c1a8db11c40455",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "align svelte demo",
+      "deps": {
+        "01MAQAV9B0G95P0A07H972BDMD": "b3:8c49e1969a722de74c62f1a37d437f8a6be2e1335431fe4daebadb70464b14c3",
+        "01MAQAV9B081V3V0C0H01NM63C": "b3:49b33c96705c9f4de8fdc2e7be688729937a72f39519b7c16c6d8190e1f9eb0a"
+      },
+      "commit": "af13d912ee4b5ac75691ec146f16cb92df228847",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "medium",
+        "sources": [
+          "commit"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ]
+}

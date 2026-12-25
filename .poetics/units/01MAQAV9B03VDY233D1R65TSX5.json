@@ -1,0 +1,41 @@
+{
+  "uid": "01MAQAV9B03VDY233D1R65TSX5",
+  "kind": "function",
+  "framework": "none",
+  "name": "uploadTempAttachment",
+  "location": {
+    "file": "packages/core/src/index.ts"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:46bef5f63693025a13ba4bd4021738982434f40129d557283d938f6d534d0d69",
+      "interfaceHash": "b3:f4c9702b77de22ee9354c92824b296538b4fee75b1067c44c4e87a8e60898dba",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "Uploads a base64 encoded file as a temporary attachment to be used in generation requests.\n\nadd runtime attachments",
+      "commit": "f386591b367c68346c5a7bb7529c7f3b6dfc7fb0",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment",
+          "test"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Uploads a base64 encoded file as a temporary attachment to be used in generation requests.",
+  "docsAgainst": "b3:46bef5f63693025a13ba4bd4021738982434f40129d557283d938f6d534d0d69",
+  "tests": [
+    {
+      "file": "packages/core/test/network.test.ts",
+      "via": "static"
+    }
+  ]
+}

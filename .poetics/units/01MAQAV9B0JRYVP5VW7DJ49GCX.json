@@ -1,0 +1,60 @@
+{
+  "uid": "01MAQAV9B0JRYVP5VW7DJ49GCX",
+  "kind": "function",
+  "framework": "none",
+  "name": "buildVideoUrl",
+  "location": {
+    "file": "packages/core/src/index.ts"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:5c25a3f30ff8e20ee987e1adaddcbba86e57514ffa5196a90cec2d54f9491d28",
+      "interfaceHash": "b3:9945577caf882d180d56bbc2039d1fbba4311db018fb538a682da5872d2165dc",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "Builds the URL to render or stream an AI-generated video.\nSupports both standard Buckets (via `bucketId`) and multi-step Pipelines (via `pipelineId`).\n\nadd SlopVideo",
+      "deps": {
+        "01MAQAV9B0DRCWJS8ASTPZ3E1P": "b3:7c679084e53d72ac1946235136d9022deb01e41bdb3ff4214178312cdcd4f4e7",
+        "01MAQAV9B047JRHXQ12A8KEXRW": "b3:0a27ceb2cb657187182459b6dd1a49898cb5002bd641fe8254a3193c30adb48c"
+      },
+      "links": [
+        {
+          "kind": "doc",
+          "ref": "packages/core/README.md"
+        }
+      ],
+      "commit": "38bc1aca5f087048a1d92e35a0a1aba06f3a0064",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment",
+          "test",
+          "doc"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Builds the URL to render or stream an AI-generated video.\nSupports both standard Buckets (via `bucketId`) and multi-step Pipelines (via `pipelineId`).",
+  "docsAgainst": "b3:5c25a3f30ff8e20ee987e1adaddcbba86e57514ffa5196a90cec2d54f9491d28",
+  "tests": [
+    {
+      "file": "packages/core/test/pipeline-options.test.ts",
+      "via": "static"
+    },
+    {
+      "file": "packages/core/test/url-stability.test.ts",
+      "via": "static"
+    },
+    {
+      "file": "packages/core/test/urls.test.ts",
+      "via": "static"
+    }
+  ]
+}

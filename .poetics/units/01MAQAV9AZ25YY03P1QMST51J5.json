@@ -1,0 +1,39 @@
+{
+  "uid": "01MAQAV9AZ25YY03P1QMST51J5",
+  "kind": "component",
+  "framework": "react",
+  "name": "CodeBlockDemo",
+  "location": {
+    "file": "apps/demo-react/src/components/ui/code-block.tsx",
+    "export": "default"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:aa40e5516a02dcf3fabda1608085cd250b69d0c31aa7522d7d753da7abc095f6",
+      "interfaceHash": "b3:3c6f46b127f08c746c5ed74c73326880dd6acaba6fb36b8662b1df52b5d0cc18",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "Demo component for preview\n\nvarious improvements and fixes",
+      "deps": {
+        "01MAQAV9AZHZSX9PSXVRR2CT36": "b3:cef71b9e80fe2f9cd311a43216dae6d5dabead1d987af2e2838063d49e541128",
+        "01MAQAV9AZ6CDNTBXW0AJDMDPZ": "b3:c158ae3d20728903f948cd89886587c9137647a367f0efca8f383f299a2b5330"
+      },
+      "commit": "3e2ceb60e3f8e8c423bae08240375f9fc207a7f1",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Demo component for preview",
+  "docsAgainst": "b3:aa40e5516a02dcf3fabda1608085cd250b69d0c31aa7522d7d753da7abc095f6"
+}

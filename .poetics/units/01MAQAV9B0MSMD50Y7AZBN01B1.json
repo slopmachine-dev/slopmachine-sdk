@@ -1,0 +1,60 @@
+{
+  "uid": "01MAQAV9B0MSMD50Y7AZBN01B1",
+  "kind": "function",
+  "framework": "none",
+  "name": "configureWorkspaceMcp",
+  "location": {
+    "file": "packages/core/src/cli.ts"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:15e72a621fe5eb6af7ac74c341064414eb568a4622259e15435688df6b84bf3b",
+      "interfaceHash": "b3:5932f11b9503673cdad580e6b6e433ab3f47319fc0802695c8d53bb8e1bf25cc",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Writes or merges the Slop Machine remote MCP server into workspace config\nfiles (`.mcp.json` and/or `.cursor/mcp.json`). The API key itself is never\nwritten; see {@link buildMcpServerEntry}.\n\nAdd open-source Slop Machine Agent Skill (`skills/slopmachine/SKILL.md` and `references/step-types.md`), a `slopmachine` CLI onboarding helper (`npx @slopmachine/core init` / `login`), and Agent Skill & MCP documentation. The CLI always talks to `https://slopmachine.dev`, writes MCP config that reads the key from the `SLOPMACHINE_API_KEY` environment variable instead of storing it, and is only available as a bin (not an import path).",
+      "deps": {
+        "01MAQAV9B0ES8GJGJTD8M1PTCP": "b3:ddfbfca6dc1d0e27ea889fb65c9af008fcc21a9a57929534eb3b0c3b22471b10",
+        "01MAQAV9B0M3XKCDRKB87J3R7E": "b3:965d79b9cb146b09db53aa42774a964a6ca9b91d5b7a3f38be19e7c982c5e1c6",
+        "01MAQAV9B0M1NEHY823Q32VC3M": "b3:3b69017d8f16a88285c18fe020f8303ae1a4a72fd81d6a3a814876794b24bc95",
+        "01MAQAV9B0K5S92N4ED5XT7YME": "b3:ad2f55ce5338ed3294edd734877ffb75207012cf6538a07d83c4ca7ff3611bc2"
+      },
+      "links": [
+        {
+          "kind": "changeset",
+          "ref": ".changeset/open-source-agent-skill.md"
+        },
+        {
+          "kind": "github-pr",
+          "ref": "#84"
+        }
+      ],
+      "commit": "886444c382fd2fb0fa0102713aecb3c9fcc35839",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "changeset",
+          "commit",
+          "comment",
+          "test"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Writes or merges the Slop Machine remote MCP server into workspace config\nfiles (`.mcp.json` and/or `.cursor/mcp.json`). The API key itself is never\nwritten; see {@link buildMcpServerEntry}.",
+  "docsAgainst": "b3:15e72a621fe5eb6af7ac74c341064414eb568a4622259e15435688df6b84bf3b",
+  "tests": [
+    {
+      "file": "packages/core/test/cli.test.ts",
+      "via": "static"
+    }
+  ]
+}

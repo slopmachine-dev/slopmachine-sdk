@@ -1,0 +1,46 @@
+{
+  "uid": "01MAQAV9B0SX6E3S6NQJH21KES",
+  "kind": "function",
+  "framework": "none",
+  "name": "executePipeline",
+  "location": {
+    "file": "packages/core/src/index.ts"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:e31a978598d7f31f643fa41aac03410c87492a937cf7ba40445c1a7fd73a7880",
+      "interfaceHash": "b3:f9e7c0246acaf51b0dc75c6250e69b858a9471abd84bdbb1a3925b610781205c",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "Executes a Slop Machine multi-step Pipeline programmatically and returns the full typed result payload.\n\nadd pipelines support to core, react, and svelte packages",
+      "deps": {
+        "01MAQAV9B0PAK18W8YJX3W3TN0": "b3:286ce64cfc922e9cffb070d4dcb82f57a352e44a6c3331bada8757d0fc029864",
+        "01MAQAV9B0R015H9Y1SE4NPHTA": "b3:cfaac77f03a52eae63bf06d923a357a77ae4fb53270d4bccec807a85d743f332",
+        "01MAQAV9B0K8V22RE38PN6S6RM": "b3:109508c22bd8afc205c4c6ed53ee5a95da2e77345444efa2416ed8c57187e71d"
+      },
+      "commit": "f90bdb2ec4002906db3e1f5b9d185de433fd85e8",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment",
+          "test"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Executes a Slop Machine multi-step Pipeline programmatically and returns the full typed result payload.",
+  "docsAgainst": "b3:e31a978598d7f31f643fa41aac03410c87492a937cf7ba40445c1a7fd73a7880",
+  "tests": [
+    {
+      "file": "packages/core/test/network.test.ts",
+      "via": "static"
+    }
+  ]
+}

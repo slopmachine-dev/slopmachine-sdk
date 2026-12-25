@@ -1,0 +1,48 @@
+{
+  "uid": "01MAQAV9B00TSH4HDG37ZHWF7G",
+  "kind": "component",
+  "framework": "svelte",
+  "name": "ErrorOverlay",
+  "location": {
+    "file": "packages/svelte/src/ErrorOverlay.svelte",
+    "export": "default"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:f045c5f59c00a11584664934a016c57419a883d62e652fd6afeb6f39d9b5b20f",
+      "interfaceHash": "b3:ac44e16386f77c67d476cfc032164e7210aaa6215b941c57678f5cb5446564b8",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Internal overlay shown over the media slot when generation or loading fails.\n  Renders the consumer's `errorFallback` snippet if provided, otherwise a default message.\n\nAdd error states to `SlopImage` and `SlopVideo` (React and Svelte).",
+      "links": [
+        {
+          "kind": "changeset",
+          "ref": ".changeset/media-error-states.md"
+        },
+        {
+          "kind": "github-pr",
+          "ref": "#38"
+        }
+      ],
+      "commit": "2644625ee55f2f41389ffa58a87c708eeca83234",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "changeset",
+          "commit",
+          "comment"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Internal overlay shown over the media slot when generation or loading fails.\n  Renders the consumer's `errorFallback` snippet if provided, otherwise a default message.",
+  "docsAgainst": "b3:f045c5f59c00a11584664934a016c57419a883d62e652fd6afeb6f39d9b5b20f"
+}

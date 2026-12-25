@@ -1,0 +1,50 @@
+{
+  "uid": "01MAQAV9AZ86WXQ9WSNF7Z68AR",
+  "kind": "component",
+  "framework": "react",
+  "name": "App",
+  "location": {
+    "file": "apps/demo-react/src/App.tsx",
+    "export": "default"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:3cd7aac8121d0f3a630bd893b559b9e67967cadeb76c656090cccd9f56f13793",
+      "interfaceHash": "b3:3c6f46b127f08c746c5ed74c73326880dd6acaba6fb36b8662b1df52b5d0cc18",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "implement SlopImage component and demo app",
+      "deps": {
+        "01MAQAV9AZBCYCRWAQY82T85D1": "b3:cd7e7187d4fb6d6c4e37c2874c8b00ebf176ef21a795c95ea62262c8c278b1fe",
+        "01MAQAV9AZSNA6BFWNJEBM8SPW": "b3:a9ec2814bd9e2606dbc79d67f26716efb27fa282cfc0c656ec3f4cceefb38574",
+        "01MAQAV9AZ2VGP6X01XSEXZMWG": "b3:2e217f8db8794d92e61e22f79cf8454e4ccd0553549899b1b71430982caaba15",
+        "01MAQAV9AZZSBM37PW7E0982Y1": "b3:2d835af3cbf1c68d32dcf3caaad9791cd3aa08e0781d2c64aad78ddfc9b43eaf",
+        "01MAQAV9B0FAJ65RQVG1SST2SG": "b3:94fff56f6187970ae0edfa10507a57c3e22eceb2841b47a7bedd56aea5193d70",
+        "01MAQAV9B0YRSY7HQFGXEJ0BNV": "b3:c2eff549690bc2c439e53b844b114e42cd600438c7f12e7c32d8f19d8fc7f5b5",
+        "01MAQAV9B0EYHZAESTHS4SB8SW": "b3:1c8eadcc2c04e8c7969328c92bb61ea888985b15dcc943bfa9ec67db07a76a30",
+        "01MAQAV9B0F16KJ46EJRCB2N1Z": "b3:01595d6266903d8c302d1adf18c172d9dad3e208104f5bc6f58b0429f8255a6d",
+        "01MAQAV9B0Y3JG09KAV19G4XTY": "b3:f2159208d20df71af82902036a3c70c976ffd4a5d38a16be39b5615ce095dd39",
+        "01MAQAV9B08ZWC8686FCWE6DFM": "b3:f89797ec9e5dbe40002b925ca54e249e8ad6f2608b91a44f4846761262718c9a",
+        "01MAQAV9B09FC5BH3QFA7YC7DS": "b3:917a16174f638390bbcd4efe93e216846f57c40a25505091165aa172b8f0db96",
+        "01MAQAV9B02N2PCY3DBSJQVNW0": "b3:9233213abb1dc1ca9b91b78509bc07479c3449a80b9812ad0df044bb33048740",
+        "01MAQAV9B06RN4XQWQYAEK2M0Z": "b3:2556428e0a69ab9079dbe875fb76094227e99594bbfc6ac8bd3596fc29aea262",
+        "01MAQAV9B0Z5XCBCSG0NS6EKGA": "b3:8c8d1d79282c206a310082d9a84b63b82b5b119c0649d0110925913146cb4ba1",
+        "01MAQAV9B0F74X3SZFP8X9SQ95": "b3:8c1c0cc6edbfe294f58234a5d1db346162f7e2d4eafbe65d5b3ee4ffffe551e4",
+        "01MAQAV9B0AW2DME45JPNACXCY": "b3:6c27a543fb087c288025b938391f8928e30c73bd7912e9296701ab2df4fa5833"
+      },
+      "commit": "05fb09c6216a4edc14ce11995d4bf47361cff7f2",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ]
+}

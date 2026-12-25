@@ -1,0 +1,45 @@
+{
+  "uid": "01MAQAV9B0AZSW0CZJ7KYGHC98",
+  "kind": "type",
+  "framework": "none",
+  "name": "ImageBrandKitDirective",
+  "location": {
+    "file": "packages/core/src/index.ts"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:76dd1161a851892a85e3af18fc06dfaf717f346075197f089f82655100fd270b",
+      "interfaceHash": "b3:0273f7696798e8a517c329b79ec2385c44e794733a9dd78df17ac075072ebb20",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "Structured brand kit style directive applied to image generation steps.\n\nSupport all 14 Nano Banana 3 image aspect ratios (`1:4`, `4:1`, `1:8`, `8:1`), intrinsic `SlopImage` / `SlopVector` layout sizing, NB3 image generation and pipeline step types/options (`ImageSize` `512`–`8K`, `colors`, `fonts`, `brandKit`, `background`, `thinkingLevel`, `googleSearch`, `mask`, `subject`, `image_upscale`, `layered_svg`, `image_layer_decomposition` multi-output `backgroundUrl`/`layerUrls`, `depth_map`, `normal_map`), and sanitized inline `<SlopVector />` rendering for layered SVGs with externalized Cloud Storage `<image>` layers.",
+      "deps": {
+        "01MAQAV9B01QGCF3ZEQBVX50T2": "b3:4c0455afb779d19c388e10c27f9d458bdb8668682638f8581940cdb4ee9beeb8",
+        "01MAQAV9B05T6PJ8C26B55HVNP": "b3:a6b563348b13729f0b9e54318d515c9656bb3388db168da6c6c568f1d4d97729"
+      },
+      "links": [
+        {
+          "kind": "changeset",
+          "ref": ".changeset/nb3-panoramic-and-image-options.md"
+        }
+      ],
+      "commit": "eb57d9d45bdf5094c1aafb34167c9dfe1ca01c7d",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "changeset",
+          "commit",
+          "comment"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Structured brand kit style directive applied to image generation steps.",
+  "docsAgainst": "b3:76dd1161a851892a85e3af18fc06dfaf717f346075197f089f82655100fd270b"
+}

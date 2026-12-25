@@ -1,0 +1,44 @@
+{
+  "uid": "01MAQAV9B0F880EKCZV28AKCBD",
+  "kind": "type",
+  "framework": "none",
+  "name": "ImageUpscaleStepConfig",
+  "location": {
+    "file": "packages/core/src/index.ts"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:adc89435a1421cf436d89fd259496018d045a8cf9936ff7133c250cdb517b20f",
+      "interfaceHash": "b3:e995b452e73f839bb1844a798a56b947856d6025f266f0a41925a68c33aa63f7",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "Configuration options for `image_upscale` pipeline steps.\n\nSupport all 14 Nano Banana 3 image aspect ratios (`1:4`, `4:1`, `1:8`, `8:1`), intrinsic `SlopImage` / `SlopVector` layout sizing, NB3 image generation and pipeline step types/options (`ImageSize` `512`–`8K`, `colors`, `fonts`, `brandKit`, `background`, `thinkingLevel`, `googleSearch`, `mask`, `subject`, `image_upscale`, `layered_svg`, `image_layer_decomposition` multi-output `backgroundUrl`/`layerUrls`, `depth_map`, `normal_map`), and sanitized inline `<SlopVector />` rendering for layered SVGs with externalized Cloud Storage `<image>` layers.",
+      "deps": {
+        "01MAQAV9B08QWA30CPZE219SE2": "b3:e105d6b70862f86ea653d53261ab4f62f6c14deb4a88ad1c919ce246f795f487"
+      },
+      "links": [
+        {
+          "kind": "changeset",
+          "ref": ".changeset/nb3-panoramic-and-image-options.md"
+        }
+      ],
+      "commit": "eb57d9d45bdf5094c1aafb34167c9dfe1ca01c7d",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "changeset",
+          "commit",
+          "comment"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Configuration options for `image_upscale` pipeline steps.",
+  "docsAgainst": "b3:adc89435a1421cf436d89fd259496018d045a8cf9936ff7133c250cdb517b20f"
+}

@@ -1,0 +1,51 @@
+{
+  "uid": "01MAQAV9B0V7CGDD89ABRABD4K",
+  "kind": "type",
+  "framework": "none",
+  "name": "PipelineStepConfigMap",
+  "location": {
+    "file": "packages/core/src/index.ts"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:46b47fc94f7ffa85752d09a356f175a3fbdd00e5368aa9b0ced12253a19769b1",
+      "interfaceHash": "b3:7292f1ae3889459bbbe902dbbd3152cc8aeebc5cbef6200942f9a66f6fcd0462",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "Maps typed Nano Banana 3 pipeline step types to their step configuration schemas.\n\nSupport all 14 Nano Banana 3 image aspect ratios (`1:4`, `4:1`, `1:8`, `8:1`), intrinsic `SlopImage` / `SlopVector` layout sizing, NB3 image generation and pipeline step types/options (`ImageSize` `512`–`8K`, `colors`, `fonts`, `brandKit`, `background`, `thinkingLevel`, `googleSearch`, `mask`, `subject`, `image_upscale`, `layered_svg`, `image_layer_decomposition` multi-output `backgroundUrl`/`layerUrls`, `depth_map`, `normal_map`), and sanitized inline `<SlopVector />` rendering for layered SVGs with externalized Cloud Storage `<image>` layers.",
+      "deps": {
+        "01MAQAV9B05Z5V04Q5AYGN77RA": "b3:52f1c16fa61f2c811e40d69e7febc235e341f075093bbeea9c3a11e6ab0a2013",
+        "01MAQAV9B0P9DDEAKV9RGEXAWN": "b3:394d20bfb54710fd9d81298a144523a5c2901aef8d73eebf13ce449ea20b68c6",
+        "01MAQAV9B02807NP6JQP1A3H3Z": "b3:97927d07d97264bf232ab0917ec925498cd5261c7f03b0ef3025fc38e27f742f",
+        "01MAQAV9B0S5KQPNRK07QH5ZPC": "b3:23f14b1ecf8775abfad7691f87d101ce2984f1f0e9f80b237f00fad772b6c38b",
+        "01MAQAV9B0A5X1T73KC1J40EWQ": "b3:930890ae3e697a55db20c54c5612070b603eee238c493bd8f767e76c23bdbf59",
+        "01MAQAV9B0F880EKCZV28AKCBD": "b3:adc89435a1421cf436d89fd259496018d045a8cf9936ff7133c250cdb517b20f",
+        "01MAQAV9B0G7GXNAX37BW7ACSG": "b3:cbdfccbc25e59ad3b2f01b118a80725b1cfbc39aaa85307627da90cade1ab6f4",
+        "01MAQAV9B0PGY2G6085DZ01SB4": "b3:7bbd35a854f36f4adf2ab807b09c14e9d9943ce9564779664b18ae1e170b4199"
+      },
+      "links": [
+        {
+          "kind": "changeset",
+          "ref": ".changeset/nb3-panoramic-and-image-options.md"
+        }
+      ],
+      "commit": "eb57d9d45bdf5094c1aafb34167c9dfe1ca01c7d",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "changeset",
+          "commit",
+          "comment"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Maps typed Nano Banana 3 pipeline step types to their step configuration schemas.",
+  "docsAgainst": "b3:46b47fc94f7ffa85752d09a356f175a3fbdd00e5368aa9b0ced12253a19769b1"
+}

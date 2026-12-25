@@ -1,0 +1,31 @@
+{
+  "uid": "01MAQAV9AZ8P3WKEFFHQ4XM6C1",
+  "kind": "component",
+  "framework": "react",
+  "name": "SelectScrollDownButton",
+  "location": {
+    "file": "apps/demo-react/src/components/ui/select.tsx"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:e02fc4a06272c86b4a86aa7a7115787df0c34af4045aab65fc44e6f350acbc16",
+      "interfaceHash": "b3:846900213e06d0f73a668ce36358c97d5953ded1b61490a1f88929d7a77ce995",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "various improvements and fixes",
+      "commit": "3e2ceb60e3f8e8c423bae08240375f9fc207a7f1",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "medium",
+        "sources": [
+          "commit"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ]
+}

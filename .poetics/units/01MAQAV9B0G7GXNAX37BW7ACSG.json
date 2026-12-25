@@ -1,0 +1,45 @@
+{
+  "uid": "01MAQAV9B0G7GXNAX37BW7ACSG",
+  "kind": "type",
+  "framework": "none",
+  "name": "LayeredSvgStepConfig",
+  "location": {
+    "file": "packages/core/src/index.ts"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:cbdfccbc25e59ad3b2f01b118a80725b1cfbc39aaa85307627da90cade1ab6f4",
+      "interfaceHash": "b3:e13a4900caa56de772edd4d4227b0369399f5a2e86b1eb2f53d62fb9ac0b31d1",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "Configuration options for `layered_svg` pipeline steps (`task: 'SVG_LAYERING'`).\n\nSupport all 14 Nano Banana 3 image aspect ratios (`1:4`, `4:1`, `1:8`, `8:1`), intrinsic `SlopImage` / `SlopVector` layout sizing, NB3 image generation and pipeline step types/options (`ImageSize` `512`–`8K`, `colors`, `fonts`, `brandKit`, `background`, `thinkingLevel`, `googleSearch`, `mask`, `subject`, `image_upscale`, `layered_svg`, `image_layer_decomposition` multi-output `backgroundUrl`/`layerUrls`, `depth_map`, `normal_map`), and sanitized inline `<SlopVector />` rendering for layered SVGs with externalized Cloud Storage `<image>` layers.",
+      "deps": {
+        "01MAQAV9B05PHG5N9BG6W2SHGZ": "b3:f0d68f147ae44bd32af400d33e08f250867f887528dcab78b6855f1264ec7351",
+        "01MAQAV9B0TYZPXTGS6PGF316K": "b3:27d533c6f0c689ef929fc01db40ed3206f5ba15d4265d6f7036834bd530e5a4e"
+      },
+      "links": [
+        {
+          "kind": "changeset",
+          "ref": ".changeset/nb3-panoramic-and-image-options.md"
+        }
+      ],
+      "commit": "eb57d9d45bdf5094c1aafb34167c9dfe1ca01c7d",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "changeset",
+          "commit",
+          "comment"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Configuration options for `layered_svg` pipeline steps (`task: 'SVG_LAYERING'`).",
+  "docsAgainst": "b3:cbdfccbc25e59ad3b2f01b118a80725b1cfbc39aaa85307627da90cade1ab6f4"
+}

@@ -1,0 +1,32 @@
+{
+  "uid": "01MAQAV9B1WD2JNKE9P6D54VGK",
+  "kind": "function",
+  "framework": "none",
+  "name": "handleLoad",
+  "location": {
+    "file": "packages/svelte/src/SlopImage.svelte"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:6f595ce84b5c92dde207f64d00b3a44be547a2709b63c694c5f96022ccc03714",
+      "interfaceHash": "b3:c6eb8233a08bc674e0132ef4478210b608a5e7b9015a8fe181c98fed2f43f1f0",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "add onload and onerror props",
+      "commit": "a30823632162daace73019cd070ed660c7801b53",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "medium",
+        "sources": [
+          "commit"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "owner": "01MAQAV9B1T2W7QJH3J3NKQNWR"
+}

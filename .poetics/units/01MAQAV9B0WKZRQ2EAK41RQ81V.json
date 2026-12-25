@@ -1,0 +1,55 @@
+{
+  "uid": "01MAQAV9B0WKZRQ2EAK41RQ81V",
+  "kind": "function",
+  "framework": "none",
+  "name": "buildPipelineUrl",
+  "location": {
+    "file": "packages/core/src/index.ts"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:83f749ade76d9926f8c1120bc0974fe422ea673b343dd7f31cdfbe09ba0e7d82",
+      "interfaceHash": "b3:2bf6fac9a323788c51de096b74222ed8a35c8a7e8127398f8f8e659a6bdcb4d0",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "Builds a URL to execute or inspect a multi-step Pipeline from Slop Machine.\n\nadd pipelines support to core, react, and svelte packages",
+      "deps": {
+        "01MAQAV9B03H9QWK5RKGVQ0537": "b3:f6b6be00c97d9686e36ffd707c669c94b176dc9ea846b071aab6494cbfeb4f2b"
+      },
+      "links": [
+        {
+          "kind": "doc",
+          "ref": "packages/core/README.md"
+        }
+      ],
+      "commit": "f90bdb2ec4002906db3e1f5b9d185de433fd85e8",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment",
+          "test",
+          "doc"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Builds a URL to execute or inspect a multi-step Pipeline from Slop Machine.",
+  "docsAgainst": "b3:83f749ade76d9926f8c1120bc0974fe422ea673b343dd7f31cdfbe09ba0e7d82",
+  "tests": [
+    {
+      "file": "packages/core/test/url-stability.test.ts",
+      "via": "static"
+    },
+    {
+      "file": "packages/core/test/urls.test.ts",
+      "via": "static"
+    }
+  ]
+}

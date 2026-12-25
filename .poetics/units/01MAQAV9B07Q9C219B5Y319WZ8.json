@@ -1,0 +1,57 @@
+{
+  "uid": "01MAQAV9B07Q9C219B5Y319WZ8",
+  "kind": "function",
+  "framework": "none",
+  "name": "resolveCssAspectRatio",
+  "location": {
+    "file": "packages/core/src/index.ts"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:92cfb7c1fd18269df302dacd7135eaf5bae37ec77efa7f9a37f7d38955c60ba9",
+      "interfaceHash": "b3:060080f94e767a99403739b2bef197bf66ea12698376952d223ff4945471c8d7",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Resolves an `aspectRatio` option to a CSS `aspect-ratio` value (e.g. `\"16/9\"` or `\"8/1\"`)\nfor sizing a component's layout box before the media loads.\n\nRule:\n- A ratio string (e.g. `\"16:9\"`, `\"4:1\"`, `\"1:8\"`) is used as-is.\n- A per-step `Record<stepId, AspectRatio>` map uses its **last** non-empty\n  value in `Object.values()` order (insertion order for non-numeric keys),\n  on the assumption that the final step produces the rendered media.\n- Anything else (unset, empty map, non-`W:H` string) uses `fallback`.\n\nThis only affects layout: it never changes what is sent to the API.\n\nForward `version`, `aspectRatio`, `duration`, and `attachments` in `pipelineId` mode (`buildImageUrl`, `buildVideoUrl`, `buildTextUrl`, `buildPipelineUrl`, and `executePipeline`), stop warning on those supported pipeline options in `warnIgnoredPipelineOptions`, enrich `PipelineResult` with `steps` (`mapStepResults`) keyed by `stepId` and `outputKey`, and add `useSlopPipeline` (React) and `createSlopPipeline` (Svelte) for declarative multi-output pipeline consumption, both with `refetch(overrideOptions)` for one-off overrides.",
+      "deps": {
+        "01MAQAV9B0FDM9R9GY7D67QSRX": "b3:9fbbf186d8c8a75f906da9e2263e1eb92f8ee8810209c7aab3e00082acb67636"
+      },
+      "links": [
+        {
+          "kind": "changeset",
+          "ref": ".changeset/pipeline-options-and-multi-output-hooks.md"
+        },
+        {
+          "kind": "github-pr",
+          "ref": "#97"
+        }
+      ],
+      "commit": "1bb13535a75d31e313e6bbb8f2f11ba7f4e5c33c",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "changeset",
+          "commit",
+          "comment",
+          "test"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Resolves an `aspectRatio` option to a CSS `aspect-ratio` value (e.g. `\"16/9\"` or `\"8/1\"`)\nfor sizing a component's layout box before the media loads.\n\nRule:\n- A ratio string (e.g. `\"16:9\"`, `\"4:1\"`, `\"1:8\"`) is used as-is.\n- A per-step `Record<stepId, AspectRatio>` map uses its **last** non-empty\n  value in `Object.values()` order (insertion order for non-numeric keys),\n  on the assumption that the final step produces the rendered media.\n- Anything else (unset, empty map, non-`W:H` string) uses `fallback`.\n\nThis only affects layout: it never changes what is sent to the API.",
+  "docsAgainst": "b3:92cfb7c1fd18269df302dacd7135eaf5bae37ec77efa7f9a37f7d38955c60ba9",
+  "tests": [
+    {
+      "file": "packages/core/test/pipeline-options.test.ts",
+      "via": "static"
+    }
+  ]
+}

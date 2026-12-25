@@ -1,0 +1,58 @@
+{
+  "uid": "01MAQAV9B061136GD240VXD9KW",
+  "kind": "function",
+  "framework": "none",
+  "name": "rateResult",
+  "location": {
+    "file": "packages/core/src/index.ts"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:9e17fa36264b3e07c5bd811850d103f5048070900d0527561e02de09ecc24684",
+      "interfaceHash": "b3:a6385494fa75df5323e2c617f4adde68ad1c4b9518d8bcc724470aa09d4c0c87",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "Rates a previously generated result as \"good\", \"bad\", or clears its rating (null).\n\n**Server-side use only:** This function requires a Slop Machine API key (`apiKey`),\nwhich grants write access to your silos and must never be used in browser code.\n\nAdd `rateResult` function to allow rating generated results as good, bad, or clearing their rating.",
+      "deps": {
+        "01MAQAV9B0DBVRHF4XKPJQWD9A": "b3:9f6ada226205945f7b826459945433361ce8a0ed3afcd4a8443fbc07714c71e3",
+        "01MAQAV9B07CRA9ACX3347XAJ6": "b3:f79f4a428719011a8d961193eee7d5517db8df5360f8d595f9fc86c481632334",
+        "01MAQAV9B0SK0RTJ4ZRMT52S7S": "b3:e1115d35073dbfa9548c78f70be22b8386ae0c083cb0ca78d2543262a14c91a0"
+      },
+      "links": [
+        {
+          "kind": "changeset",
+          "ref": ".changeset/add-rate-result-function.md"
+        },
+        {
+          "kind": "doc",
+          "ref": "packages/core/README.md"
+        }
+      ],
+      "commit": "119e423b8acdc5f96e19b8f07bb46201ee52ca30",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "changeset",
+          "commit",
+          "comment",
+          "test",
+          "doc"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Rates a previously generated result as \"good\", \"bad\", or clears its rating (null).\n\n**Server-side use only:** This function requires a Slop Machine API key (`apiKey`),\nwhich grants write access to your silos and must never be used in browser code.",
+  "docsAgainst": "b3:9e17fa36264b3e07c5bd811850d103f5048070900d0527561e02de09ecc24684",
+  "tests": [
+    {
+      "file": "packages/core/test/network.test.ts",
+      "via": "static"
+    }
+  ]
+}

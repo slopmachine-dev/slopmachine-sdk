@@ -1,0 +1,31 @@
+{
+  "uid": "01MAQAV9AZS8GWXQ9REH06288H",
+  "kind": "type",
+  "framework": "none",
+  "name": "ButtonVariant",
+  "location": {
+    "file": "apps/demo-svelte/src/lib/components/ui/button/button.svelte"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:a8142082195b5d3ba80ea3d311dd564a60c9490decaf790da8adaf13520176fb",
+      "interfaceHash": "b3:9ed0184c456283da11f921ebf096a39b0e7572dc22d565f97f1956c3267e69a5",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "align svelte demo",
+      "commit": "af13d912ee4b5ac75691ec146f16cb92df228847",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "medium",
+        "sources": [
+          "commit"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "uid": "01MAQAV9AZSNA6BFWNJEBM8SPW",
+  "kind": "component",
+  "framework": "react",
+  "name": "ExampleComponent",
+  "location": {
+    "file": "apps/demo-react/src/components/example-component.tsx"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:a9ec2814bd9e2606dbc79d67f26716efb27fa282cfc0c656ec3f4cceefb38574",
+      "interfaceHash": "b3:dddd48c2b361da24ce510e1468e85c831a7ad3d1b2969ea90478d540a7cbd612",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "create components for showcasing different examples",
+      "commit": "5a6b134556ab46cb94c02db1fb0a7cdc57b49f14",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ]
+}

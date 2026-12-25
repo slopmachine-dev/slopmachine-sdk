@@ -1,0 +1,31 @@
+{
+  "uid": "01MAQAV9B08ZWC8686FCWE6DFM",
+  "kind": "function",
+  "framework": "none",
+  "name": "generateCodeWeather",
+  "location": {
+    "file": "packages/demo-shared/src/utils.ts"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:f89797ec9e5dbe40002b925ca54e249e8ad6f2608b91a44f4846761262718c9a",
+      "interfaceHash": "b3:7be772f672e5c74f539ce7767b09ae270e60bf8117e0b651ec60993f57e6b4bf",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "update demo",
+      "commit": "0109b37af42f63492627038ea29388d741e869b0",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "medium",
+        "sources": [
+          "commit"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ]
+}

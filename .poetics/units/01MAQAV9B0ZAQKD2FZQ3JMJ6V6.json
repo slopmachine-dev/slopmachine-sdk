@@ -1,0 +1,32 @@
+{
+  "uid": "01MAQAV9B0ZAQKD2FZQ3JMJ6V6",
+  "kind": "component",
+  "framework": "svelte",
+  "name": "select-portal",
+  "location": {
+    "file": "apps/demo-svelte/src/lib/components/ui/select/select-portal.svelte",
+    "export": "default"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:31bc225634dfb1fe89e63196790117ff7a5cd6ebbaad012e527934ec7a899f05",
+      "interfaceHash": "b3:57f0226c3df549f3859c9ee06c1265d018fa06ffec5fd19d75b6079fd3b5c4c8",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "align svelte demo",
+      "commit": "af13d912ee4b5ac75691ec146f16cb92df228847",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "medium",
+        "sources": [
+          "commit"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ]
+}

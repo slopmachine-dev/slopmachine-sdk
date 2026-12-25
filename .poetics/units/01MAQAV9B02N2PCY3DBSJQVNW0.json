@@ -1,0 +1,31 @@
+{
+  "uid": "01MAQAV9B02N2PCY3DBSJQVNW0",
+  "kind": "function",
+  "framework": "none",
+  "name": "getBrowserLanguage",
+  "location": {
+    "file": "packages/demo-shared/src/utils.ts"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:9233213abb1dc1ca9b91b78509bc07479c3449a80b9812ad0df044bb33048740",
+      "interfaceHash": "b3:27cdbc288277479642a3c01c9bfc53adba9779eb11749a8f90efa46bb4a99405",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "add language option to text examples",
+      "commit": "790cbf4a826bf2a6edac7c0dffeb43c49d200912",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "medium",
+        "sources": [
+          "commit"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ]
+}

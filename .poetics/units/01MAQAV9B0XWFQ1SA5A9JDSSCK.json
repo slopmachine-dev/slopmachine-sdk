@@ -1,0 +1,45 @@
+{
+  "uid": "01MAQAV9B0XWFQ1SA5A9JDSSCK",
+  "kind": "function",
+  "framework": "none",
+  "name": "preloadImage",
+  "location": {
+    "file": "packages/core/src/index.ts"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:ead76b86ffd7423c80ba98ffc03d80b1f5d2509aead5a0abc0cc8c64b0df1675",
+      "interfaceHash": "b3:3599add0fb319cd08e5a845ade0a639fccd36d619b0f8b61eca5854b8955cd23",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "Preloads an image from Slop Machine into the browser's cache.\nUseful for ensuring images are ready before displaying them.\n\nadd preload functions",
+      "deps": {
+        "01MAQAV9B0CC6X3K1ETC7VSMDY": "b3:c86948e8c88064f513e38e1daa51860aab93308bdd10ed481e273457575e9642",
+        "01MAQAV9B001DJWNVRF9Y26AWP": "b3:fda47a3a92d3e69be8f05197311102992bc0fffcecdc3980c4b0c44fbd349992"
+      },
+      "links": [
+        {
+          "kind": "doc",
+          "ref": "packages/core/README.md"
+        }
+      ],
+      "commit": "2138998137d503bb21594696fadffbe106c030b9",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment",
+          "doc"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Preloads an image from Slop Machine into the browser's cache.\nUseful for ensuring images are ready before displaying them.",
+  "docsAgainst": "b3:ead76b86ffd7423c80ba98ffc03d80b1f5d2509aead5a0abc0cc8c64b0df1675"
+}

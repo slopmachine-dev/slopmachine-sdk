@@ -1,0 +1,54 @@
+{
+  "uid": "01MAQAV9B08EXA2WSBPGMRC216",
+  "kind": "function",
+  "framework": "none",
+  "name": "browserCommandFor",
+  "location": {
+    "file": "packages/core/src/cli.ts"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:d572b029fc6805557475c57ccbb5faf31f62cc3f641763378501c61b60a78929",
+      "interfaceHash": "b3:7bbe44d6d983382f66fa325c9a78dc1e113853ca071eead4b994a3a12c57438f",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Returns the command and arguments used to open `url` in a browser. Each is\nrun with `execFile` (no shell). On Windows `rundll32 url.dll` is used rather\nthan `cmd /c start`, which would let cmd interpret characters in the URL.\n\nAdd open-source Slop Machine Agent Skill (`skills/slopmachine/SKILL.md` and `references/step-types.md`), a `slopmachine` CLI onboarding helper (`npx @slopmachine/core init` / `login`), and Agent Skill & MCP documentation. The CLI always talks to `https://slopmachine.dev`, writes MCP config that reads the key from the `SLOPMACHINE_API_KEY` environment variable instead of storing it, and is only available as a bin (not an import path).",
+      "links": [
+        {
+          "kind": "changeset",
+          "ref": ".changeset/open-source-agent-skill.md"
+        },
+        {
+          "kind": "github-pr",
+          "ref": "#84"
+        }
+      ],
+      "commit": "886444c382fd2fb0fa0102713aecb3c9fcc35839",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "changeset",
+          "commit",
+          "comment",
+          "test"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Returns the command and arguments used to open `url` in a browser. Each is\nrun with `execFile` (no shell). On Windows `rundll32 url.dll` is used rather\nthan `cmd /c start`, which would let cmd interpret characters in the URL.",
+  "docsAgainst": "b3:d572b029fc6805557475c57ccbb5faf31f62cc3f641763378501c61b60a78929",
+  "tests": [
+    {
+      "file": "packages/core/test/cli.test.ts",
+      "via": "static"
+    }
+  ]
+}

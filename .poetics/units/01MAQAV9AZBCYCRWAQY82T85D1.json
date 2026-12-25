@@ -1,0 +1,31 @@
+{
+  "uid": "01MAQAV9AZBCYCRWAQY82T85D1",
+  "kind": "component",
+  "framework": "react",
+  "name": "Header",
+  "location": {
+    "file": "apps/demo-react/src/components/Header.tsx"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:cd7e7187d4fb6d6c4e37c2874c8b00ebf176ef21a795c95ea62262c8c278b1fe",
+      "interfaceHash": "b3:3c6f46b127f08c746c5ed74c73326880dd6acaba6fb36b8662b1df52b5d0cc18",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "align with main site",
+      "commit": "17d7f49dd141bf45046794fadfa1bddbe4785dc0",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "medium",
+        "sources": [
+          "commit"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ]
+}

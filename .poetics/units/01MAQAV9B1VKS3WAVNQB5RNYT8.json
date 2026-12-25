@@ -1,0 +1,54 @@
+{
+  "uid": "01MAQAV9B1VKS3WAVNQB5RNYT8",
+  "kind": "type",
+  "framework": "none",
+  "name": "SlopPipelineStore",
+  "location": {
+    "file": "packages/svelte/src/createSlopPipeline.svelte.ts"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:0cbf38ccc4d4fa0c8ab9d6685c8c2cf43708e0e4ed811728cabca021cc1e6c2d",
+      "interfaceHash": "b3:d23c968dd55f961f05d5910275eeb6ebc395a9e1deceb2e2feaf0bb0abc70f13",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Forward `version`, `aspectRatio`, `duration`, and `attachments` in `pipelineId` mode (`buildImageUrl`, `buildVideoUrl`, `buildTextUrl`, `buildPipelineUrl`, and `executePipeline`), stop warning on those supported pipeline options in `warnIgnoredPipelineOptions`, enrich `PipelineResult` with `steps` (`mapStepResults`) keyed by `stepId` and `outputKey`, and add `useSlopPipeline` (React) and `createSlopPipeline` (Svelte) for declarative multi-output pipeline consumption, both with `refetch(overrideOptions)` for one-off overrides.",
+      "deps": {
+        "01MAQAV9B14JBZSA8HNZGM2WP1": "b3:5e9b04a1a0106a46231838984c620e195aa0a69e24c09376e1d34e9649ee79d4"
+      },
+      "links": [
+        {
+          "kind": "changeset",
+          "ref": ".changeset/pipeline-options-and-multi-output-hooks.md"
+        },
+        {
+          "kind": "github-pr",
+          "ref": "#97"
+        }
+      ],
+      "commit": "1bb13535a75d31e313e6bbb8f2f11ba7f4e5c33c",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "medium",
+        "sources": [
+          "changeset",
+          "commit",
+          "test"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "tests": [
+    {
+      "file": "packages/svelte/test/createSlopPipeline.svelte.test.ts",
+      "via": "static"
+    }
+  ]
+}

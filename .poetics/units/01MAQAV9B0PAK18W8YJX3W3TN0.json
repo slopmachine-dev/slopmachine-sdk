@@ -1,0 +1,34 @@
+{
+  "uid": "01MAQAV9B0PAK18W8YJX3W3TN0",
+  "kind": "type",
+  "framework": "none",
+  "name": "ExecutePipelineOptions",
+  "location": {
+    "file": "packages/core/src/index.ts"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:286ce64cfc922e9cffb070d4dcb82f57a352e44a6c3331bada8757d0fc029864",
+      "interfaceHash": "b3:77330c89bba2327c2fa71e37af15b79e7aed97faf0fd6c81b6f32b2b2dc032b0",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "add pipelines support to core, react, and svelte packages",
+      "deps": {
+        "01MAQAV9B0FDM9R9GY7D67QSRX": "b3:9fbbf186d8c8a75f906da9e2263e1eb92f8ee8810209c7aab3e00082acb67636"
+      },
+      "commit": "f90bdb2ec4002906db3e1f5b9d185de433fd85e8",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "medium",
+        "sources": [
+          "commit"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ]
+}

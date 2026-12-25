@@ -1,0 +1,75 @@
+{
+  "uid": "01MAQAV9B04H1XWWNEGGTKZPRP",
+  "kind": "function",
+  "framework": "none",
+  "name": "runCli",
+  "location": {
+    "file": "packages/core/src/cli.ts"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:11131af3a0c1ea0787b9bd9f226445b4c37226d26f1b74ea357955548e54e63d",
+      "interfaceHash": "b3:795e9f30faa107e75916f607328c9d010a3420db023f2c0244539216b75926a6",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Executes the Slop Machine CLI workflow.\n\nAdd open-source Slop Machine Agent Skill (`skills/slopmachine/SKILL.md` and `references/step-types.md`), a `slopmachine` CLI onboarding helper (`npx @slopmachine/core init` / `login`), and Agent Skill & MCP documentation. The CLI always talks to `https://slopmachine.dev`, writes MCP config that reads the key from the `SLOPMACHINE_API_KEY` environment variable instead of storing it, and is only available as a bin (not an import path).",
+      "deps": {
+        "01MAQAV9B0F8QK3CN2WHCE8Z5F": "b3:4f7f36c5804ca1f4521a2842838cb6e18038b22d5718b86edc64daa0c71a0cd3",
+        "01MAQAV9B01GJJV1PZH33MN270": "b3:5eed01d9c1529c8bfab1509ff3d1a011879ee1e38515e6c821676bbc3cffab1f",
+        "01MAQAV9B0JKCS0Z1NDYYBDYC8": "b3:3f60b1fbe31a936c2b5a83369a7221b7275e022af1efb78baa9e52c3f7563ec4",
+        "01MAQAV9B0AAAEEMD0GR0QFDHE": "b3:2ecfa6c49e70f0ed8dae48e2d86756dcf30b59f7a599f721fe431fdffbad5e3c",
+        "01MAQAV9B0DVVV17B8NNSWQEK9": "b3:add6ec9f960c6c2230be1de40e0b946540c5c119a7be5ea5b54e1e117d789156",
+        "01MAQAV9B0YMAWRK4TD1ZRRZZX": "b3:cf4f7f0f9826b1319726afd881974f322924ea5021ceb9969e150b80a37acb07",
+        "01MAQAV9B08EXA2WSBPGMRC216": "b3:d572b029fc6805557475c57ccbb5faf31f62cc3f641763378501c61b60a78929",
+        "01MAQAV9B0Q20EQCTYWXNBW4Z4": "b3:6dde1b77c1bd7ac8cddfb1a8e27578fae1f2c9a96744a3a7e2475e7ba14b061f",
+        "01MAQAV9B0MSMD50Y7AZBN01B1": "b3:15e72a621fe5eb6af7ac74c341064414eb568a4622259e15435688df6b84bf3b",
+        "01MAQAV9B08N8DGNW9A945QAHE": "b3:5f7075bc63fe0bf80b540b419e7e21b39b5eb336ea7fec5c54f2f3106669209a",
+        "01MAQAV9B0D74Z7G88SEBCFVQ4": "b3:a509fce023cfbc6ae6a06623264f6fabc6f27e6fb0c6c116c734adb376ee1c06",
+        "01MAQAV9B0CP7SBZ79RFBEZ664": "b3:61dec8bc02cd1904cd138c98f231ddfcbfea345cd98341252db777da7dc07f83",
+        "01MAQAV9B0KFKCKTJ8P0P8AS0M": "b3:b5fda9b44c6631febfe5c4acb8013b658d504c785ae4ec1774c7b2e9968e779d",
+        "01MAQAV9B0EE26EP2KR2J7TQKF": "b3:63dcf146ac7a5ca59cd71050596ed434446ba5ab4ba0e9a2e545c3d3c8a95899",
+        "01MAQAV9B09D3F8P4DER8D9974": "b3:9ed7c9107dbc759ac64e39c4878c669c44ae6c6e9adbbc53d987f4a9be56e363",
+        "01MAQAV9B0415AEWXJFF16NEVG": "b3:4ca6f1164f5be80c5123124a52220a8825353bd978dcdcc11fdccf4634c2f1c0",
+        "01MAQAV9B0BFJJX7T7DQJYC0P1": "b3:c7f946bf1339c2316e03d1b50ffc2e4ed43272622b106b892a551511ba46f298",
+        "01MAQAV9B0EC1AXCKRX3K19APG": "b3:8b41aff57c127d535b2e3fe892ce191a5e0093103da5251512c298ef3287d27e",
+        "01MAQAV9B0405G7FTNT1QSPKQS": "b3:1cfc9ec5dd522f76c0cdedf50fb0a7c873a4423175f2a425c7611f1bed80abc0"
+      },
+      "links": [
+        {
+          "kind": "changeset",
+          "ref": ".changeset/open-source-agent-skill.md"
+        },
+        {
+          "kind": "github-pr",
+          "ref": "#84"
+        }
+      ],
+      "commit": "886444c382fd2fb0fa0102713aecb3c9fcc35839",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "changeset",
+          "commit",
+          "comment",
+          "test"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Executes the Slop Machine CLI workflow.",
+  "docsAgainst": "b3:11131af3a0c1ea0787b9bd9f226445b4c37226d26f1b74ea357955548e54e63d",
+  "tests": [
+    {
+      "file": "packages/core/test/cli.test.ts",
+      "via": "static"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "uid": "01MAQAV9B0CP0TK76VFPHEWYMB",
+  "kind": "function",
+  "framework": "none",
+  "name": "hasExternalSvgResources",
+  "location": {
+    "file": "packages/core/src/index.ts"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:2ceb1840696173bf37d08015ad6feec5e5dc357f4dd769ebda5fd9682cc67758",
+      "interfaceHash": "b3:b9bc935ac2d1d4597c0f7ba6f41d4edf33491d22b85aa909e3662aa1cdc99bbf",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "Returns `true` when an SVG document references external network subresources such as\nexternalized `<image href=\"https://...\">` Cloud Storage raster layers or CSS `@import` fonts,\nwhich browsers block when rendering the SVG inside an `<img>` tag.\n\nSupport all 14 Nano Banana 3 image aspect ratios (`1:4`, `4:1`, `1:8`, `8:1`), intrinsic `SlopImage` / `SlopVector` layout sizing, NB3 image generation and pipeline step types/options (`ImageSize` `512`–`8K`, `colors`, `fonts`, `brandKit`, `background`, `thinkingLevel`, `googleSearch`, `mask`, `subject`, `image_upscale`, `layered_svg`, `image_layer_decomposition` multi-output `backgroundUrl`/`layerUrls`, `depth_map`, `normal_map`), and sanitized inline `<SlopVector />` rendering for layered SVGs with externalized Cloud Storage `<image>` layers.",
+      "links": [
+        {
+          "kind": "changeset",
+          "ref": ".changeset/nb3-panoramic-and-image-options.md"
+        }
+      ],
+      "commit": "eb57d9d45bdf5094c1aafb34167c9dfe1ca01c7d",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "changeset",
+          "commit",
+          "comment",
+          "test"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Returns `true` when an SVG document references external network subresources such as\nexternalized `<image href=\"https://...\">` Cloud Storage raster layers or CSS `@import` fonts,\nwhich browsers block when rendering the SVG inside an `<img>` tag.",
+  "docsAgainst": "b3:2ceb1840696173bf37d08015ad6feec5e5dc357f4dd769ebda5fd9682cc67758",
+  "tests": [
+    {
+      "file": "packages/core/test/svg.dom.test.ts",
+      "via": "static"
+    }
+  ]
+}

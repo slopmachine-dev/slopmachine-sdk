@@ -1,0 +1,32 @@
+{
+  "uid": "01MAQAV9B1HRNV4AT18ZVVJFEE",
+  "kind": "function",
+  "framework": "none",
+  "name": "handleLoadedData",
+  "location": {
+    "file": "packages/svelte/src/SlopVideo.svelte"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:d7c9b7984522cfc5f04781e52616d870712dfa0fd4d81d8cbde7c21b9905c499",
+      "interfaceHash": "b3:c6eb8233a08bc674e0132ef4478210b608a5e7b9015a8fe181c98fed2f43f1f0",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "add onload and onerror props",
+      "commit": "a30823632162daace73019cd070ed660c7801b53",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "medium",
+        "sources": [
+          "commit"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "owner": "01MAQAV9B1Z8WHVAYBRV7KYBB8"
+}

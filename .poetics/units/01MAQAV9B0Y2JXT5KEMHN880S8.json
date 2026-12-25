@@ -1,0 +1,31 @@
+{
+  "uid": "01MAQAV9B0Y2JXT5KEMHN880S8",
+  "kind": "function",
+  "framework": "none",
+  "name": "getWmoDescription",
+  "location": {
+    "file": "packages/demo-shared/src/utils.ts"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:e26cde954fdc669cb2a659cf95b5ceb3adfe0aa0a8057befb022c3ed1f101572",
+      "interfaceHash": "b3:21fb3757a36c1797d8823f584148d1599473bb903715032bf9739f415b61cbfc",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "refactor shared demo code",
+      "commit": "549fbedf44147215efcb027cc74751c2004533d6",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "medium",
+        "sources": [
+          "commit"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ]
+}
