@@ -44,5 +44,8 @@
     "vitepress": {
       "vite": "^6.4.6"
     }
+  },
+  "optionalDependencies": {
+    "@poetics/adapter-swift": "^0.3.0"
   }
 }
