@@ -1,0 +1,42 @@
+{
+  "uid": "01MASKGACTRSA9A5017HZ5FTDK",
+  "kind": "type",
+  "framework": "none",
+  "name": "ResultRating",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Core/SlopTypes.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:251ac55d06217ebdacc69e325edab23fb71d830743b0be1697316b84261a7944",
+      "interfaceHash": "b3:04c2c7988fa7733b7c15aa743bec48212cc84df2cbf2ec081ac045f5a84e7aea",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Rating value for `rateResult`. Pass `nil` (`ResultRating? = nil`) to clear an existing rating.\n\n* feat(swift): add native Swift / SwiftUI SDK package with full React & Svelte parity",
+      "links": [
+        {
+          "kind": "github-pr",
+          "ref": "#91"
+        }
+      ],
+      "commit": "78804dea54497372a249fb3ca41fc85f9ef201f8",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Rating value for `rateResult`. Pass `nil` (`ResultRating? = nil`) to clear an existing rating.",
+  "docsAgainst": "b3:251ac55d06217ebdacc69e325edab23fb71d830743b0be1697316b84261a7944"
+}

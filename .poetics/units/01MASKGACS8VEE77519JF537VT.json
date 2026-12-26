@@ -1,0 +1,50 @@
+{
+  "uid": "01MASKGACS8VEE77519JF537VT",
+  "kind": "function",
+  "framework": "none",
+  "name": "SlopMachineError.init(_:status:)",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Core/SlopMachineError.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:f8016647c562a9a4d83150a3d4a6d40f04a10f0fdbf12aa055639ef699eb7132",
+      "interfaceHash": "b3:6ad1e2f3181cc388959033c51f5bfbea343e893200c60dade7700ed1c7eae791",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Creates a new `SlopMachineError`.\n- Parameters:\n- message: Descriptive error message.\n- status: Optional HTTP status code returned by the API.\n\n* feat(swift): add native Swift / SwiftUI SDK package with full React & Svelte parity",
+      "links": [
+        {
+          "kind": "github-pr",
+          "ref": "#91"
+        }
+      ],
+      "commit": "78804dea54497372a249fb3ca41fc85f9ef201f8",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment",
+          "test"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Creates a new `SlopMachineError`.\n- Parameters:\n- message: Descriptive error message.\n- status: Optional HTTP status code returned by the API.",
+  "docsAgainst": "b3:f8016647c562a9a4d83150a3d4a6d40f04a10f0fdbf12aa055639ef699eb7132",
+  "owner": "01MASKGACSP3RFAG681QD51SCN",
+  "tests": [
+    {
+      "file": "packages/swift/Tests/SlopMachineTests/NetworkAndMonitorTests.swift",
+      "via": "static"
+    }
+  ]
+}

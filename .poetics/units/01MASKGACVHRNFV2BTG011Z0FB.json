@@ -1,0 +1,49 @@
+{
+  "uid": "01MASKGACVHRNFV2BTG011Z0FB",
+  "kind": "type",
+  "framework": "none",
+  "name": "SlopImageDefaults",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Views/SlopImage.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:a755bb336c0c6607ecd1c01a790b8c322e001a9a98973788d48a1050db970354",
+      "interfaceHash": "b3:c8f127a3628a5dd45ea63ee6988bc74bf4d612113cb20718d25398397a5adbef",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Default constants for `SlopImage`.\n\n* feat(swift): add native Swift / SwiftUI SDK package with full React & Svelte parity",
+      "links": [
+        {
+          "kind": "github-pr",
+          "ref": "#91"
+        }
+      ],
+      "commit": "78804dea54497372a249fb3ca41fc85f9ef201f8",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment",
+          "test"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Default constants for `SlopImage`.",
+  "docsAgainst": "b3:a755bb336c0c6607ecd1c01a790b8c322e001a9a98973788d48a1050db970354",
+  "tests": [
+    {
+      "file": "packages/swift/Tests/SlopMachineTests/URLStabilityTests.swift",
+      "via": "static"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "uid": "01MASKGACTT3AXK7DWQRJ9KD0P",
+  "kind": "function",
+  "framework": "none",
+  "name": "VideoAspectRatio.cgFloatRatio",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Core/SlopTypes.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:ea92f541004775e6abc1a591c56f31a33729902c72b37f35d0de4af18f58eca0",
+      "interfaceHash": "b3:81ba598b47ae3416b3250fc2e2eb5055952e8ae50afb132ba259caed4e1aedcc",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Width-to-height ratio (`width / height`) for zero-layout-shift SwiftUI `.aspectRatio(_:contentMode:)` frame reservation.\n\n* feat(swift): add native Swift / SwiftUI SDK package with full React & Svelte parity",
+      "links": [
+        {
+          "kind": "github-pr",
+          "ref": "#91"
+        }
+      ],
+      "commit": "78804dea54497372a249fb3ca41fc85f9ef201f8",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Width-to-height ratio (`width / height`) for zero-layout-shift SwiftUI `.aspectRatio(_:contentMode:)` frame reservation.",
+  "docsAgainst": "b3:ea92f541004775e6abc1a591c56f31a33729902c72b37f35d0de4af18f58eca0",
+  "owner": "01MASKGACTN2QGB01Z0RNG944H"
+}

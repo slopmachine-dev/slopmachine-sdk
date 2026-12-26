@@ -1,0 +1,34 @@
+{
+  "uid": "01MASKGACTCNZQGR44VV09401V",
+  "kind": "type",
+  "framework": "none",
+  "name": "AudioSubtype",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Core/SlopTypes.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:4b9ea90c6587b4bf55b474949d9004e239494bf4f4550b3ad57d9dbc7129b138",
+      "interfaceHash": "b3:f384b1e5ee3d4a12e296faa3223e27be08927a22912def7d97b0625186ad445b",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "Audio bucket subtype supported by the `renderAudio` endpoint.\n\nadd SlopAudio and SlopVector across core, React, Svelte, Swift, and docs",
+      "commit": "be46d554e73c2aebae44ab1271423f6212a4de73",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Audio bucket subtype supported by the `renderAudio` endpoint.",
+  "docsAgainst": "b3:4b9ea90c6587b4bf55b474949d9004e239494bf4f4550b3ad57d9dbc7129b138"
+}

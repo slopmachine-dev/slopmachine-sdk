@@ -1,0 +1,36 @@
+{
+  "uid": "01MASKGACTWBBJ6W2CZRKN9YQS",
+  "kind": "function",
+  "framework": "none",
+  "name": "DepthMapStepConfig.init(prompt:mode:maxDepthMeters:colormap:invert:)",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Core/SlopTypes.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:88dc2b632c19e569569a4208a829ae988013e6499214bfdfe029e126d504baba",
+      "interfaceHash": "b3:45f142950294d03c1c5c161073f54b04d35125836484defb2ec92c304d9c0c21",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "support panoramic aspect ratios and Nano Banana 3 image options",
+      "deps": {
+        "01MASKGACTAY5WD52TD6KC0927": "b3:8c73a6d3d930d06620de24d5836fc6beb69d4da040716aaaa486a5e184725143",
+        "01MASKGACTSZRXXGWRG0THW9E7": "b3:0061a30321f377a3054ecf186c4bc217dac0745d8f9b713eaa0d1af57e370a73"
+      },
+      "commit": "eb57d9d45bdf5094c1aafb34167c9dfe1ca01c7d",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "medium",
+        "sources": [
+          "commit"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "owner": "01MASKGACTXVTYJT3XGD3T6ZTR"
+}

@@ -1,0 +1,37 @@
+{
+  "uid": "01MASKGACTWSA574S78PYJA55R",
+  "kind": "type",
+  "framework": "none",
+  "name": "DecomposedLayerOutput",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Core/SlopTypes.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:541422468550720341853a6ae296fe0f4c7db13b545d846bf9cc6bd26546818c",
+      "interfaceHash": "b3:d9d6fcaf3e0afac3e57eb0c5322de36cc73b8c930a90591e16dd3a3a9b41b75c",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "Layer metadata emitted by an `image_layer_decomposition` pipeline step.\n\nsupport panoramic aspect ratios and Nano Banana 3 image options",
+      "deps": {
+        "01MASKGACT1GEK5A0RCMJFV35B": "b3:4d4d8284c4bcb623794e411e45234290b6d29a77d7757e822fc55f6060c0841a"
+      },
+      "commit": "eb57d9d45bdf5094c1aafb34167c9dfe1ca01c7d",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Layer metadata emitted by an `image_layer_decomposition` pipeline step.",
+  "docsAgainst": "b3:541422468550720341853a6ae296fe0f4c7db13b545d846bf9cc6bd26546818c"
+}

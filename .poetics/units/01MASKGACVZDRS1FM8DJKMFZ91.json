@@ -1,0 +1,46 @@
+{
+  "uid": "01MASKGACVZDRS1FM8DJKMFZ91",
+  "kind": "function",
+  "framework": "none",
+  "name": "buildQueryString(_:)",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Core/SlopURLBuilder.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:41fffe2eceaba094d00c889b794a37b928c09a54e8d3493c5c5809ade9765444",
+      "interfaceHash": "b3:93085dacfdf415f4cef03b2f94747e6e18c17ce434f51886bafcc85d06f56cfe",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Serializes query parameters in exact entry order, skipping empty values (`nil`, `false`, `\"\"`, `0`,\nand empty objects/arrays) to match `toQuery` in `@slopmachine/core`.\n\n* feat(swift): add native Swift / SwiftUI SDK package with full React & Svelte parity",
+      "deps": {
+        "01MASKGACVX367M24KDKZ065NK": "b3:14b984f054acf456c5e84f6b4e0590039de086cc406bd6182a15deeeeac6853e",
+        "01MASKGACV2QC3HCEYR1Q5KNAJ": "b3:311773bfc56d32442992edc41ca3ac6a34b4064e9b8c8b31ac8362a4de80ee55"
+      },
+      "links": [
+        {
+          "kind": "github-pr",
+          "ref": "#91"
+        }
+      ],
+      "commit": "78804dea54497372a249fb3ca41fc85f9ef201f8",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Serializes query parameters in exact entry order, skipping empty values (`nil`, `false`, `\"\"`, `0`,\nand empty objects/arrays) to match `toQuery` in `@slopmachine/core`.",
+  "docsAgainst": "b3:41fffe2eceaba094d00c889b794a37b928c09a54e8d3493c5c5809ade9765444"
+}

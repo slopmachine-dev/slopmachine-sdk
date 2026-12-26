@@ -1,0 +1,51 @@
+{
+  "uid": "01MASKGACTJXMGG5865YM5C9Y8",
+  "kind": "function",
+  "framework": "none",
+  "name": "SlopVectorOptions.init(bucketId:pipelineId:siloId:prompt:metadata:version:resultId:aspectRatio:duration:model:variables:baseUrl:original:attachments:)",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Core/SlopTypes.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:9d17b14faf7a5e00219813de501fc5159f5996303efd7aa0990da8f6704ea602",
+      "interfaceHash": "b3:2e497189f396bfac095374e086e3c72101654376a17c9032d6fb6cf207b8b220",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "Creates a new `SlopVectorOptions` configuration.\n\nadd SlopAudio and SlopVector across core, React, Svelte, Swift, and docs",
+      "deps": {
+        "01MASKGACTK76BH5NND24N02XF": "b3:f314db74c7cd47bbd716465714fa98725495e948c6db763417d66977268b588c",
+        "01MASKGACTGCSSB4M3M14SMH8R": "b3:726cfc5d0b56353936516283a26e91d3ebb46aff15ba1377d083a982769021d3",
+        "01MASKGACTWEBG9RYHEMQPDFTP": "b3:fa162bc30fb6824c1c561e66c92731503383cdfc7c41f54b4eeafebb823c2a8d"
+      },
+      "commit": "be46d554e73c2aebae44ab1271423f6212a4de73",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment",
+          "test"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Creates a new `SlopVectorOptions` configuration.",
+  "docsAgainst": "b3:9d17b14faf7a5e00219813de501fc5159f5996303efd7aa0990da8f6704ea602",
+  "owner": "01MASKGACT67WQ6QZYBNZ93W3M",
+  "tests": [
+    {
+      "file": "packages/swift/Tests/SlopMachineTests/NetworkAndMonitorTests.swift",
+      "via": "static"
+    },
+    {
+      "file": "packages/swift/Tests/SlopMachineTests/URLStabilityTests.swift",
+      "via": "static"
+    }
+  ]
+}

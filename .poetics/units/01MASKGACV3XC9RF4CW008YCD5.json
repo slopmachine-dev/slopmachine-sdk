@@ -1,0 +1,51 @@
+{
+  "uid": "01MASKGACV3XC9RF4CW008YCD5",
+  "kind": "function",
+  "framework": "none",
+  "name": "SlopText.init(bucketId:pipelineId:siloId:prompt:metadata:version:resultId:model:variables:baseUrl:attachments:onGenerationError:errorFallback:)",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Views/SlopText.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:152607c9ef18e45303fe696eaf7ba37ce8051a45e06bb1a23af0864b52a253ed",
+      "interfaceHash": "b3:d7fe21e29ce52ec97d073527e387dfbd3c03655dce6b716cd3c5fe88818f5afd",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Creates a `SlopText` view using direct parameters with a custom `@ViewBuilder` error fallback.\n\n* feat(swift): add native Swift / SwiftUI SDK package with full React & Svelte parity",
+      "deps": {
+        "01MASKGACTK76BH5NND24N02XF": "b3:f314db74c7cd47bbd716465714fa98725495e948c6db763417d66977268b588c",
+        "01MASKGACTWEBG9RYHEMQPDFTP": "b3:fa162bc30fb6824c1c561e66c92731503383cdfc7c41f54b4eeafebb823c2a8d",
+        "01MASKGACSP3RFAG681QD51SCN": "b3:37e1b2e3317e97f8671c8fe0375fde1d274eaf1311d14efbb35b95c6f89fe944",
+        "01MASKGACV2SAZ4DGG8YTCFKGB": "b3:50eadec62daa5c24fca9033244b54235b323698c87655f3bad604e164ca0240f",
+        "01MASKGACT8V2REYRNV7PX48C9": "b3:b2e134f31c2fff44f6270efeb48ffc63675e391a9ef8c9b2f220183c380b4f77",
+        "01MASKGACTY1K53X88W3D7E9YM": "b3:8015f407c15e6c217accfcee611f5bcb15a8974e814c17354d55c35b4e452070"
+      },
+      "links": [
+        {
+          "kind": "github-pr",
+          "ref": "#91"
+        }
+      ],
+      "commit": "78804dea54497372a249fb3ca41fc85f9ef201f8",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Creates a `SlopText` view using direct parameters with a custom `@ViewBuilder` error fallback.",
+  "docsAgainst": "b3:152607c9ef18e45303fe696eaf7ba37ce8051a45e06bb1a23af0864b52a253ed",
+  "owner": "01MASKGACVNTFHR1C5Y4KXG29X"
+}

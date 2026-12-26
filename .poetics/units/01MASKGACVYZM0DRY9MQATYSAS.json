@@ -1,0 +1,46 @@
+{
+  "uid": "01MASKGACVYZM0DRY9MQATYSAS",
+  "kind": "component",
+  "framework": "swiftui",
+  "name": "SlopDefaultErrorView",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Views/SlopErrorOverlay.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:f1d1e4bc6cfa73f9f5d02972115a09e2942f49ba36b7c838bb1acc9c5750cac7",
+      "interfaceHash": "b3:5e56626a502fee514b9c34bd7d0f2d026c8e0b5583b2cd72b8ef5debf90a4619",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Default error view displayed inside the reserved media or text slot when generation or loading fails.\n\n* feat(swift): add native Swift / SwiftUI SDK package with full React & Svelte parity",
+      "deps": {
+        "01MASKGACSP3RFAG681QD51SCN": "b3:37e1b2e3317e97f8671c8fe0375fde1d274eaf1311d14efbb35b95c6f89fe944",
+        "01MASKGACV6KJ00TMG00179A1A": "b3:273b69c884b16fe7d07852a2d70fde4b6c669db496b2e5e88e7b8d5d65f154a6"
+      },
+      "links": [
+        {
+          "kind": "github-pr",
+          "ref": "#91"
+        }
+      ],
+      "commit": "78804dea54497372a249fb3ca41fc85f9ef201f8",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Default error view displayed inside the reserved media or text slot when generation or loading fails.",
+  "docsAgainst": "b3:f1d1e4bc6cfa73f9f5d02972115a09e2942f49ba36b7c838bb1acc9c5750cac7"
+}

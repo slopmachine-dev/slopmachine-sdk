@@ -1,0 +1,44 @@
+{
+  "uid": "01MASKGACT81N5HGABD9Q2EBXY",
+  "kind": "type",
+  "framework": "none",
+  "name": "ImageColorDirective",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Core/SlopTypes.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:71af864d941d8006b1778a709ad59787875cb1f4d0cfa41abfc6e426fb734f95",
+      "interfaceHash": "b3:f48408869db27c0be5db2334cb46a63221541720843f18b5954a3ea09499a878",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "Exact `#RRGGBB` hex color directive for Nano Banana 3 image generation and editing.\n\nsupport panoramic aspect ratios and Nano Banana 3 image options",
+      "deps": {
+        "01MASKGACTETJFN37SD18EYHVG": "b3:225ea051d531c319507d364b851eefe4e05ba1260730804fb1fafa24cc5db8e2"
+      },
+      "commit": "eb57d9d45bdf5094c1aafb34167c9dfe1ca01c7d",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment",
+          "test"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Exact `#RRGGBB` hex color directive for Nano Banana 3 image generation and editing.",
+  "docsAgainst": "b3:71af864d941d8006b1778a709ad59787875cb1f4d0cfa41abfc6e426fb734f95",
+  "tests": [
+    {
+      "file": "packages/swift/Tests/SlopMachineTests/URLStabilityTests.swift",
+      "via": "static"
+    }
+  ]
+}

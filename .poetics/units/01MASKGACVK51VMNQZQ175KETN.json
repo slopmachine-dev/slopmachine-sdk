@@ -1,0 +1,42 @@
+{
+  "uid": "01MASKGACVK51VMNQZQ175KETN",
+  "kind": "function",
+  "framework": "none",
+  "name": "buildAudioUrlString(_:)",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Core/SlopURLBuilder.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:e3280a38d0fecb6df935bf67f54c91743bd81bab4939acd267342445c0e4d484",
+      "interfaceHash": "b3:991a6d32a5656c4eb6129c9b8ab86a7949dc1f7d51aab013411d40b48259405b",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "Builds a URL string to render or stream audio (speech or music) from Slop Machine.\n\nSupports both standard Buckets (via `bucketId`) and multi-step Pipelines (via `pipelineId`).\n\n- Parameter options: Configuration options for the audio generation.\n- Returns: The constructed URL string, byte-for-byte identical to `@slopmachine/core`.\n\nadd SlopAudio and SlopVector across core, React, Svelte, Swift, and docs",
+      "deps": {
+        "01MASKGACTEWA2RR9N5WKA3TQS": "b3:4000fec80b6cceff683dacab4367052780d8cd48d9402a17e9d251c079a2aa8d",
+        "01MASKGACVZDRS1FM8DJKMFZ91": "b3:41fffe2eceaba094d00c889b794a37b928c09a54e8d3493c5c5809ade9765444",
+        "01MASKGACVF0D6NDSYXTFMKYRC": "b3:0b29ca20dd012e15178f479b14485d2910913f404b7cb705f5fcb113a9f2d988",
+        "01MASKGACV1R00KJ65QD1JNAB1": "b3:97a0d9f32f4c196dfae54f7c6c36949f60b771b8a4de95d770a7558f0afdc47a",
+        "01MASKGACV47V6RW17468TR437": "b3:6325c9af8930eb9c3d2864adf29ec44c53b2cc27a04fb2e25043c22dce577852",
+        "01MASKGACV2B72N1CQX8C0Q81W": "b3:bfc8a70eddb4fc19378784361c1b83d63fa80a5b177253d3484af0068eb16ede"
+      },
+      "commit": "be46d554e73c2aebae44ab1271423f6212a4de73",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Builds a URL string to render or stream audio (speech or music) from Slop Machine.\n\nSupports both standard Buckets (via `bucketId`) and multi-step Pipelines (via `pipelineId`).\n\n- Parameter options: Configuration options for the audio generation.\n- Returns: The constructed URL string, byte-for-byte identical to `@slopmachine/core`.",
+  "docsAgainst": "b3:e3280a38d0fecb6df935bf67f54c91743bd81bab4939acd267342445c0e4d484"
+}

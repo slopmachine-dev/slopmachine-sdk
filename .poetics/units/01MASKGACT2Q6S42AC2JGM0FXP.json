@@ -1,0 +1,61 @@
+{
+  "uid": "01MASKGACT2Q6S42AC2JGM0FXP",
+  "kind": "type",
+  "framework": "none",
+  "name": "SlopJSONValue",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Core/SlopTypes.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:498b9bdf101d6158c2d51133ae505f0ee3c2db787e59c15a6f8306640d2ea205",
+      "interfaceHash": "b3:6b4dcffad8e84f3ac97b4fc8cde316c2763adda8aa4910db0ab21da73d6f1753",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Arbitrary JSON value used for `metadata` and dynamic pipeline step `outputData`.\n\n* feat(swift): add native Swift / SwiftUI SDK package with full React & Svelte parity",
+      "deps": {
+        "01MASKGACTK76BH5NND24N02XF": "b3:f314db74c7cd47bbd716465714fa98725495e948c6db763417d66977268b588c",
+        "01MASKGACTNVVYRQZNZ117C876": "b3:45a2c4e4f416f9a3d0f565c7affb4c0b77129644e81af3f45996077518b62028",
+        "01MASKGACTHA73E8HYN47AHAVA": "b3:f0d7de11bbe4cf58b2094f9cb84d5c935c004cf0333f60943bdd2b157373eb32",
+        "01MASKGACTD4SM3H95FVMDQ4DX": "b3:4302e8a1201f0e982d409306b0ba008e035fd991a17280593ddd9d70d94be5b7",
+        "01MASKGACT6BJYAPP8PCPFCFJ8": "b3:580fd41c4c52ad629ee5ae0799bc5e64f92f875fba456c2f661b263c111105b3",
+        "01MASKGACT8B9RRB8JRAHK635W": "b3:d910aabec136715751ab43473da76137f8e4fc02aecd18ca5b5203f61181cdd1",
+        "01MASKGACT4FZZ04H1QCP8FRBW": "b3:829e9c1781ab31296bc3c4d274102bf53c028492c4bf3a47a0890ef83abf0b80",
+        "01MASKGACTM2WDCD4ZY2GK8SR6": "b3:8f8df5ec564d153003b5a13be4b9319aaf8e672560db878631284d00345cc6a7",
+        "01MASKGACTNECV4WXGVMMPTRA5": "b3:80ab9ba49e5dde4143c29476c6a2d2bf361e9140bdec74b19906772ded823def",
+        "01MASKGACTAB5TWD4X885VBXM3": "b3:0af96c39f7ea29dff3f0366325446af11f8c696a10db9ae2e67224a5718e8871"
+      },
+      "links": [
+        {
+          "kind": "github-pr",
+          "ref": "#91"
+        }
+      ],
+      "commit": "78804dea54497372a249fb3ca41fc85f9ef201f8",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment",
+          "test"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Arbitrary JSON value used for `metadata` and dynamic pipeline step `outputData`.",
+  "docsAgainst": "b3:498b9bdf101d6158c2d51133ae505f0ee3c2db787e59c15a6f8306640d2ea205",
+  "tests": [
+    {
+      "file": "packages/swift/Tests/SlopMachineTests/URLStabilityTests.swift",
+      "via": "static"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "uid": "01MASKGACSB5FSAVE2GD0WQ00G",
+  "kind": "type",
+  "framework": "none",
+  "name": "RenderUrlMonitor.ErrorHandler",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Core/RenderUrlMonitor.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:aeccca3debbbbe5b09f995cfd5480006e97a6d60edea02c906f4a8ccaebdae8d",
+      "interfaceHash": "b3:a1960906b6129c1c62fdb9e50f0133e6ebdcae23ae6880f1b448eb17730571c9",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "* feat(swift): add native Swift / SwiftUI SDK package with full React & Svelte parity",
+      "deps": {
+        "01MASKGACSP3RFAG681QD51SCN": "b3:37e1b2e3317e97f8671c8fe0375fde1d274eaf1311d14efbb35b95c6f89fe944"
+      },
+      "links": [
+        {
+          "kind": "github-pr",
+          "ref": "#91"
+        }
+      ],
+      "commit": "78804dea54497372a249fb3ca41fc85f9ef201f8",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "medium",
+        "sources": [
+          "commit"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "owner": "01MASKGACSC6WPTSAKTYYGDE4K"
+}

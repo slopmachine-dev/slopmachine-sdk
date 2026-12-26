@@ -1,0 +1,32 @@
+{
+  "uid": "01MASKGACT45R1BK34ZWN82NDT",
+  "kind": "function",
+  "framework": "none",
+  "name": "ImageLayerDecompositionStepConfig.init(prompt:targetLayerCount:blackPoint:preserveUnoccludedBackground:backgroundMaskDilationPx:)",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Core/SlopTypes.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:e2371e5f2a2b795fdeb9c24cb77fc7856637fc17d7291a75974479ea0675f4ab",
+      "interfaceHash": "b3:aede13ecb514b8a4c03a5255849786ae811c2d2248a57fded41e55ea6cc7164d",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "support panoramic aspect ratios and Nano Banana 3 image options",
+      "commit": "eb57d9d45bdf5094c1aafb34167c9dfe1ca01c7d",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "medium",
+        "sources": [
+          "commit"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "owner": "01MASKGACT8ADPZC2E61PFC7SE"
+}

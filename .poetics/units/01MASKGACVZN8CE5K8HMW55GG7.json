@@ -1,0 +1,50 @@
+{
+  "uid": "01MASKGACVZN8CE5K8HMW55GG7",
+  "kind": "function",
+  "framework": "none",
+  "name": "SlopText.init(options:onGenerationError:fallback:)",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Views/SlopText.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:98678b4498c7449fb57809ff19316d381c5030988463f0b9eaa432083c7a8398",
+      "interfaceHash": "b3:ff259ace732ff695ffd2aac700ee4178b0e03d6dc6f4e5ab23aadea1530169fe",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Creates a `SlopText` view with a custom `@ViewBuilder` loading fallback and the default error overlay.\n\n* feat(swift): add native Swift / SwiftUI SDK package with full React & Svelte parity",
+      "deps": {
+        "01MASKGACT8V2REYRNV7PX48C9": "b3:b2e134f31c2fff44f6270efeb48ffc63675e391a9ef8c9b2f220183c380b4f77",
+        "01MASKGACSP3RFAG681QD51SCN": "b3:37e1b2e3317e97f8671c8fe0375fde1d274eaf1311d14efbb35b95c6f89fe944",
+        "01MASKGACVFZ6MZSQFM22XZMNM": "b3:8698bdbcb2b62326c38092334ccc6feafcd5b413e458b536ca047b2fcf80b30e",
+        "01MASKGACVYZM0DRY9MQATYSAS": "b3:f1d1e4bc6cfa73f9f5d02972115a09e2942f49ba36b7c838bb1acc9c5750cac7",
+        "01MASKGACV6KJ00TMG00179A1A": "b3:273b69c884b16fe7d07852a2d70fde4b6c669db496b2e5e88e7b8d5d65f154a6"
+      },
+      "links": [
+        {
+          "kind": "github-pr",
+          "ref": "#91"
+        }
+      ],
+      "commit": "78804dea54497372a249fb3ca41fc85f9ef201f8",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Creates a `SlopText` view with a custom `@ViewBuilder` loading fallback and the default error overlay.",
+  "docsAgainst": "b3:98678b4498c7449fb57809ff19316d381c5030988463f0b9eaa432083c7a8398",
+  "owner": "01MASKGACVNTFHR1C5Y4KXG29X"
+}

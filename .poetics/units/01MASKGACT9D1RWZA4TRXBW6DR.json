@@ -1,0 +1,58 @@
+{
+  "uid": "01MASKGACT9D1RWZA4TRXBW6DR",
+  "kind": "type",
+  "framework": "none",
+  "name": "SlopVariableValue",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Core/SlopTypes.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:e41d8781e4defd5baa8a178b98dc3f24bcdf20d7ce31c583bf32318f8ab9afc1",
+      "interfaceHash": "b3:cc480c3da6b2fac36031f4d7feb1561ed76d411f0b72827530126acdb9561cbb",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "A prompt variable value supported by Slop Machine (`string | number | null`).\n\n* feat(swift): add native Swift / SwiftUI SDK package with full React & Svelte parity",
+      "deps": {
+        "01MASKGACT81JJK8VRTFPQ3D7W": "b3:45a2c4e4f416f9a3d0f565c7affb4c0b77129644e81af3f45996077518b62028",
+        "01MASKGACTP9DTY5WXXBVBFVEJ": "b3:f0d7de11bbe4cf58b2094f9cb84d5c935c004cf0333f60943bdd2b157373eb32",
+        "01MASKGACT254WM44F92GXN0A9": "b3:4302e8a1201f0e982d409306b0ba008e035fd991a17280593ddd9d70d94be5b7",
+        "01MASKGACT7SVH99Z7ZEPWP2KY": "b3:8f8df5ec564d153003b5a13be4b9319aaf8e672560db878631284d00345cc6a7",
+        "01MASKGACTCV3FDCWPFRW8BC52": "b3:668ed6694993b63a294978de23ade640bcc53816a7a6423062dd63089bd7d3e1",
+        "01MASKGACT9B2GRM4MJMHD79SB": "b3:a33aa0c79292153c43fab378f38e8194ec963efa32957b66dd0311587f991f17",
+        "01MASKGACTVA1F3FE8PP13QHF2": "b3:72c53f718e4f31abebfae6c41439304e93ffd37fb6c4c99cc51a74b85dbcab41"
+      },
+      "links": [
+        {
+          "kind": "github-pr",
+          "ref": "#91"
+        }
+      ],
+      "commit": "78804dea54497372a249fb3ca41fc85f9ef201f8",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment",
+          "test"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "A prompt variable value supported by Slop Machine (`string | number | null`).",
+  "docsAgainst": "b3:e41d8781e4defd5baa8a178b98dc3f24bcdf20d7ce31c583bf32318f8ab9afc1",
+  "tests": [
+    {
+      "file": "packages/swift/Tests/SlopMachineTests/URLStabilityTests.swift",
+      "via": "static"
+    }
+  ]
+}

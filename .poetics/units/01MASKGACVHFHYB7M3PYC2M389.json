@@ -1,0 +1,53 @@
+{
+  "uid": "01MASKGACVHFHYB7M3PYC2M389",
+  "kind": "function",
+  "framework": "none",
+  "name": "buildImageUrl(_:)",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Core/SlopURLBuilder.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:18d4e1eed84c49e361689cfff9227e748f60b2ce5bb8e8c2ad7bfc2a44a9d1a2",
+      "interfaceHash": "b3:60f21d9c16e52fd7aae181cdfb26d4dcc3ad2fca36d8d4bf7566a18012bfe3f4",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Builds a `URL` to render or retrieve an image from Slop Machine.\n\n- Parameter options: Configuration options for the image generation.\n- Returns: A `URL` targeting the `renderImage` or `renderPipeline` endpoint.\n\n* feat(swift): add native Swift / SwiftUI SDK package with full React & Svelte parity",
+      "deps": {
+        "01MASKGACTRN36D11HDKEMWT65": "b3:9f598a5b5e1550a0f90b7f0bf72bc1489da9c95aebe2c1632d9ac8cec8a5c537",
+        "01MASKGACVGNMJPESERTR0S86T": "b3:bb4938890c6718f54b1134bfe5f1ab557e84121db21f81dac26cb84f15bc6d85"
+      },
+      "links": [
+        {
+          "kind": "github-pr",
+          "ref": "#91"
+        }
+      ],
+      "commit": "78804dea54497372a249fb3ca41fc85f9ef201f8",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment",
+          "test"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Builds a `URL` to render or retrieve an image from Slop Machine.\n\n- Parameter options: Configuration options for the image generation.\n- Returns: A `URL` targeting the `renderImage` or `renderPipeline` endpoint.",
+  "docsAgainst": "b3:18d4e1eed84c49e361689cfff9227e748f60b2ce5bb8e8c2ad7bfc2a44a9d1a2",
+  "tests": [
+    {
+      "file": "packages/swift/Tests/SlopMachineTests/URLStabilityTests.swift",
+      "via": "static"
+    }
+  ]
+}

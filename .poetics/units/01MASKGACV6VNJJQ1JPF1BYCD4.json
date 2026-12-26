@@ -1,0 +1,41 @@
+{
+  "uid": "01MASKGACV6VNJJQ1JPF1BYCD4",
+  "kind": "type",
+  "framework": "none",
+  "name": "SlopVectorDefaults",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Views/SlopVector.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:63a8dc12c787f8b58969d6792c155fa79bedfc2bc860705d5e95ac0f08a478a9",
+      "interfaceHash": "b3:4979d7bb1777773050aceb0770f360d1fa21038de6f2825c8cfbe7b91ca59b8b",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "Default constants for `SlopVector`.\n\nadd SlopAudio and SlopVector across core, React, Svelte, Swift, and docs",
+      "commit": "be46d554e73c2aebae44ab1271423f6212a4de73",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment",
+          "test"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Default constants for `SlopVector`.",
+  "docsAgainst": "b3:63a8dc12c787f8b58969d6792c155fa79bedfc2bc860705d5e95ac0f08a478a9",
+  "tests": [
+    {
+      "file": "packages/swift/Tests/SlopMachineTests/URLStabilityTests.swift",
+      "via": "static"
+    }
+  ]
+}

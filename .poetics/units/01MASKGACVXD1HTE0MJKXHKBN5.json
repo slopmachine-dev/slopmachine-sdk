@@ -1,0 +1,34 @@
+{
+  "uid": "01MASKGACVXD1HTE0MJKXHKBN5",
+  "kind": "function",
+  "framework": "none",
+  "name": "sanitizeSvgMarkupForWebView(_:contentMode:)",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Views/SlopVector.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:c93c8a46b69444361df4855f378b8385735d41908ebee6384a9495d17ba08c86",
+      "interfaceHash": "b3:7ab2df335aa4c8e312f8560cba57ce995a5304a4d6473295dd006407229bffdb",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "Strips unsafe SVG content (scripts, `foreignObject`, event handlers, `javascript:` links,\nand link/style-mutating SMIL elements) and configures `viewBox` / `preserveAspectRatio`\nso layered SVGs with external `<image href=\"https://...\">` raster layers render cleanly inline\ninside a JavaScript-disabled `WKWebView`.\n\nsupport panoramic aspect ratios and Nano Banana 3 image options",
+      "commit": "eb57d9d45bdf5094c1aafb34167c9dfe1ca01c7d",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Strips unsafe SVG content (scripts, `foreignObject`, event handlers, `javascript:` links,\nand link/style-mutating SMIL elements) and configures `viewBox` / `preserveAspectRatio`\nso layered SVGs with external `<image href=\"https://...\">` raster layers render cleanly inline\ninside a JavaScript-disabled `WKWebView`.",
+  "docsAgainst": "b3:c93c8a46b69444361df4855f378b8385735d41908ebee6384a9495d17ba08c86"
+}

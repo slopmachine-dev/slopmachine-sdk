@@ -1,0 +1,50 @@
+{
+  "uid": "01MASKGACVBPH6E8KA4F46XAK9",
+  "kind": "function",
+  "framework": "none",
+  "name": "SlopVideo.init(options:contentMode:autoPlay:loop:muted:controls:onGenerationError:loader:)",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Views/SlopVideo.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:e4972bc5b04a305bc18faadb56d77712d3ba6033a526a8d777a5fd430a08ce69",
+      "interfaceHash": "b3:79814f6ef04dab4322ea45b87292df42a2aeca68f457f301fcb9e12aec14148f",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Creates a `SlopVideo` with a custom `@ViewBuilder` loader and the default error overlay.\n\n* feat(swift): add native Swift / SwiftUI SDK package with full React & Svelte parity",
+      "deps": {
+        "01MASKGACT3VBP6D9W6KV9208Z": "b3:cb0d0bc46281346648d96c79f4998b50f1c104484eabaaba81282206fe3a5755",
+        "01MASKGACSP3RFAG681QD51SCN": "b3:37e1b2e3317e97f8671c8fe0375fde1d274eaf1311d14efbb35b95c6f89fe944",
+        "01MASKGACVW0AZ5SVQEEM0PTBS": "b3:606d072e4b173c66cc51ae099c27f6601de818a38929897d012cca7612e98663",
+        "01MASKGACVYZM0DRY9MQATYSAS": "b3:f1d1e4bc6cfa73f9f5d02972115a09e2942f49ba36b7c838bb1acc9c5750cac7",
+        "01MASKGACV6KJ00TMG00179A1A": "b3:273b69c884b16fe7d07852a2d70fde4b6c669db496b2e5e88e7b8d5d65f154a6"
+      },
+      "links": [
+        {
+          "kind": "github-pr",
+          "ref": "#91"
+        }
+      ],
+      "commit": "78804dea54497372a249fb3ca41fc85f9ef201f8",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Creates a `SlopVideo` with a custom `@ViewBuilder` loader and the default error overlay.",
+  "docsAgainst": "b3:e4972bc5b04a305bc18faadb56d77712d3ba6033a526a8d777a5fd430a08ce69",
+  "owner": "01MASKGACVK0MWQ6PPE1S8ZM1W"
+}

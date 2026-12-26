@@ -1,0 +1,52 @@
+{
+  "uid": "01MASKGACV9G6XQC5AJHEMP1MQ",
+  "kind": "function",
+  "framework": "none",
+  "name": "SlopText.init(options:onGenerationError:)",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Views/SlopText.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:d4b31f75286891ef872b6c6732b54b0ceb4ce8eefb369958ef478745a84fdf19",
+      "interfaceHash": "b3:104186f86b0ac726f39795f320e6453f1143bfd3a7365d42d21a6b512745c16b",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Creates a `SlopText` view using the default shimmer loading overlay and default error overlay.\n\n* feat(swift): add native Swift / SwiftUI SDK package with full React & Svelte parity",
+      "deps": {
+        "01MASKGACT8V2REYRNV7PX48C9": "b3:b2e134f31c2fff44f6270efeb48ffc63675e391a9ef8c9b2f220183c380b4f77",
+        "01MASKGACSP3RFAG681QD51SCN": "b3:37e1b2e3317e97f8671c8fe0375fde1d274eaf1311d14efbb35b95c6f89fe944",
+        "01MASKGACVFZ6MZSQFM22XZMNM": "b3:8698bdbcb2b62326c38092334ccc6feafcd5b413e458b536ca047b2fcf80b30e",
+        "01MASKGACVWW78J0R9VVJZZNV0": "b3:d4256d7dbda2b7d379c4b2f85461be428074c3b01a6cdbcd735138da874ea876",
+        "01MASKGACVCETTMZ0VW0B5GJC3": "b3:878e157802422e053b9b498ab1abaa081d4823d49ee9da1075178af36d8e4dd4",
+        "01MASKGACVYZM0DRY9MQATYSAS": "b3:f1d1e4bc6cfa73f9f5d02972115a09e2942f49ba36b7c838bb1acc9c5750cac7",
+        "01MASKGACV6KJ00TMG00179A1A": "b3:273b69c884b16fe7d07852a2d70fde4b6c669db496b2e5e88e7b8d5d65f154a6"
+      },
+      "links": [
+        {
+          "kind": "github-pr",
+          "ref": "#91"
+        }
+      ],
+      "commit": "78804dea54497372a249fb3ca41fc85f9ef201f8",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Creates a `SlopText` view using the default shimmer loading overlay and default error overlay.",
+  "docsAgainst": "b3:d4b31f75286891ef872b6c6732b54b0ceb4ce8eefb369958ef478745a84fdf19",
+  "owner": "01MASKGACVNTFHR1C5Y4KXG29X"
+}

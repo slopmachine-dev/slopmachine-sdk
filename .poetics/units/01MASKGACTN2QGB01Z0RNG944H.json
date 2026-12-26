@@ -1,0 +1,52 @@
+{
+  "uid": "01MASKGACTN2QGB01Z0RNG944H",
+  "kind": "type",
+  "framework": "none",
+  "name": "VideoAspectRatio",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Core/SlopTypes.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:17c127c125013997f8bf5280b6b579a0102b72a4b395a9756e19e39fa5a2a34e",
+      "interfaceHash": "b3:20e77f173b7d0455af7dd738bb7eb0e67d448a280ac88945a700e46f67b6822f",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Aspect ratios supported by the `renderVideo` endpoint.\n\nKept in sync with `VideoAspectRatio` in `@slopmachine/core` and `VideoAspectRatioSchema` in `@pixerate/schemas`.\n\n* feat(swift): add native Swift / SwiftUI SDK package with full React & Svelte parity",
+      "deps": {
+        "01MASKGACTT3AXK7DWQRJ9KD0P": "b3:ea92f541004775e6abc1a591c56f31a33729902c72b37f35d0de4af18f58eca0"
+      },
+      "links": [
+        {
+          "kind": "github-pr",
+          "ref": "#91"
+        }
+      ],
+      "commit": "78804dea54497372a249fb3ca41fc85f9ef201f8",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment",
+          "test"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Aspect ratios supported by the `renderVideo` endpoint.\n\nKept in sync with `VideoAspectRatio` in `@slopmachine/core` and `VideoAspectRatioSchema` in `@pixerate/schemas`.",
+  "docsAgainst": "b3:17c127c125013997f8bf5280b6b579a0102b72a4b395a9756e19e39fa5a2a34e",
+  "tests": [
+    {
+      "file": "packages/swift/Tests/SlopMachineTests/URLStabilityTests.swift",
+      "via": "static"
+    }
+  ]
+}

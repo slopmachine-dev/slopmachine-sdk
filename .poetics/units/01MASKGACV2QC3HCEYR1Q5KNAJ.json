@@ -1,0 +1,42 @@
+{
+  "uid": "01MASKGACV2QC3HCEYR1Q5KNAJ",
+  "kind": "function",
+  "framework": "none",
+  "name": "encodeURLSearchParam(_:)",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Core/SlopURLBuilder.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:311773bfc56d32442992edc41ca3ac6a34b4064e9b8c8b31ac8362a4de80ee55",
+      "interfaceHash": "b3:12f2ca71fad7e96be1f55347e4fe4dbc0da8a4e38997ad244dd9ec63de442a02",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Encodes a string using the exact WHATWG `URLSearchParams` (`application/x-www-form-urlencoded`) rules\nso generated URLs match `@slopmachine/core` byte-for-byte.\n\n* feat(swift): add native Swift / SwiftUI SDK package with full React & Svelte parity",
+      "links": [
+        {
+          "kind": "github-pr",
+          "ref": "#91"
+        }
+      ],
+      "commit": "78804dea54497372a249fb3ca41fc85f9ef201f8",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Encodes a string using the exact WHATWG `URLSearchParams` (`application/x-www-form-urlencoded`) rules\nso generated URLs match `@slopmachine/core` byte-for-byte.",
+  "docsAgainst": "b3:311773bfc56d32442992edc41ca3ac6a34b4064e9b8c8b31ac8362a4de80ee55"
+}

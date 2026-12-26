@@ -1,0 +1,39 @@
+{
+  "uid": "01MASKGACTETJFN37SD18EYHVG",
+  "kind": "function",
+  "framework": "none",
+  "name": "ImageColorDirective.init(hex:role:name:)",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Core/SlopTypes.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:225ea051d531c319507d364b851eefe4e05ba1260730804fb1fafa24cc5db8e2",
+      "interfaceHash": "b3:925c92d0bf9f8f8e3beaedf20fdeb2deda75ae4fef9fe16f44f15af1836fb2f3",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "support panoramic aspect ratios and Nano Banana 3 image options",
+      "commit": "eb57d9d45bdf5094c1aafb34167c9dfe1ca01c7d",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "medium",
+        "sources": [
+          "commit",
+          "test"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "owner": "01MASKGACT81N5HGABD9Q2EBXY",
+  "tests": [
+    {
+      "file": "packages/swift/Tests/SlopMachineTests/URLStabilityTests.swift",
+      "via": "static"
+    }
+  ]
+}

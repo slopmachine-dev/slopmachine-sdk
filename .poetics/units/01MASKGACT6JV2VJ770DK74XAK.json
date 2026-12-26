@@ -1,0 +1,40 @@
+{
+  "uid": "01MASKGACT6JV2VJ770DK74XAK",
+  "kind": "type",
+  "framework": "none",
+  "name": "ImageFontWeight",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Core/SlopTypes.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:bdecf10153a53fc5d145f34fb6c36a7dc23ba4d6319c838e6c16df77e173da72",
+      "interfaceHash": "b3:d96e216c76ee58721711debc2d510e60cee4c927a85bba3c32da5e997df99912",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "Font weight directive accepting either numeric (`700`) or named (`\"bold\"`) weights.\n\nsupport panoramic aspect ratios and Nano Banana 3 image options",
+      "deps": {
+        "01MASKGACTW2JTG4BFMJ1CRDZM": "b3:f0d7de11bbe4cf58b2094f9cb84d5c935c004cf0333f60943bdd2b157373eb32",
+        "01MASKGACT5S3159TSSRQ1W6CX": "b3:45a2c4e4f416f9a3d0f565c7affb4c0b77129644e81af3f45996077518b62028",
+        "01MASKGACT5N7V1AT44Y868AZ4": "b3:42cc268bc19613513998f1409803c03f1a3d887696e663673621afd1d185389c",
+        "01MASKGACTEEPZ8RX4CQC9KVFM": "b3:8a6bfae709fdd6019272e221df9c7a688301f6a592cd26ff6b133b7c8feac9db"
+      },
+      "commit": "eb57d9d45bdf5094c1aafb34167c9dfe1ca01c7d",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Font weight directive accepting either numeric (`700`) or named (`\"bold\"`) weights.",
+  "docsAgainst": "b3:bdecf10153a53fc5d145f34fb6c36a7dc23ba4d6319c838e6c16df77e173da72"
+}

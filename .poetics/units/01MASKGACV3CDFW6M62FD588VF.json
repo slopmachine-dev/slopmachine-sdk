@@ -1,0 +1,42 @@
+{
+  "uid": "01MASKGACV3CDFW6M62FD588VF",
+  "kind": "function",
+  "framework": "none",
+  "name": "serializeJSONValue(_:canonical:)",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Core/SlopURLBuilder.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:0a7b8354ce36104c6705cef3626c5b9a4d633c2f6832bb10e49129793e8f9c1c",
+      "interfaceHash": "b3:fa94624a0d235ed156ae39b1b88704b06771c6e98bacaf5084e378ccbefa067a",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Serializes a JSON value exactly like `JSON.stringify`. With `canonical`, object keys are\nwritten in `canonicalJSONOrder` at every depth (used for URL parameters); otherwise they keep\ntheir insertion order (used for request bodies).\n\ntoQuery now passes every object parameter through canonicalJson, so variables, metadata and per-step aspectRatio/duration/attachments maps are written with their keys sorted at every depth (integer-like keys first, as JS objects enumerate them) and undefined fields dropped. Swift sorts variables and metadata the same way via canonicalJSONOrder (by UTF-16 code units, to match JS sort()); request bodies keep their order.",
+      "deps": {
+        "01MASKGACT2Q6S42AC2JGM0FXP": "b3:498b9bdf101d6158c2d51133ae505f0ee3c2db787e59c15a6f8306640d2ea205",
+        "01MASKGACVZDX3WR3BCXXSH5FY": "b3:76839cc15be9fb9bb7b2d4572a71a7a7889a61c21ae2b272a21e8788f5ed74ef",
+        "01MASKGACVTQ4GA2X9438D7HK8": "b3:3020119db1b97610d4ba7e1850e1d20a83e2af701c98bdaebb94c6fd54ced55f",
+        "01MASKGACVMYQS57QEWNW1FY9Z": "b3:ca189d1d6d363df00af15cabbaa965dc4005ee167e2414885face2898f999851"
+      },
+      "commit": "61bf7c641f81ec5cc734f8721d703e8d1b467444",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Serializes a JSON value exactly like `JSON.stringify`. With `canonical`, object keys are\nwritten in `canonicalJSONOrder` at every depth (used for URL parameters); otherwise they keep\ntheir insertion order (used for request bodies).",
+  "docsAgainst": "b3:0a7b8354ce36104c6705cef3626c5b9a4d633c2f6832bb10e49129793e8f9c1c"
+}

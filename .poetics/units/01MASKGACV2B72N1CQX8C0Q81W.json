@@ -1,0 +1,42 @@
+{
+  "uid": "01MASKGACV2B72N1CQX8C0Q81W",
+  "kind": "function",
+  "framework": "none",
+  "name": "resolveSlopEndpoint(_:baseUrl:)",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Core/SlopURLBuilder.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:bfc8a70eddb4fc19378784361c1b83d63fa80a5b177253d3484af0068eb16ede",
+      "interfaceHash": "b3:1b60b21670906ed6b369f90d826640b1ad5aee4c5363d09c0fb2814671f9e6d8",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Resolves the target endpoint URL for a given Cloud Function name.\n\n* feat(swift): add native Swift / SwiftUI SDK package with full React & Svelte parity",
+      "links": [
+        {
+          "kind": "github-pr",
+          "ref": "#91"
+        }
+      ],
+      "commit": "78804dea54497372a249fb3ca41fc85f9ef201f8",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Resolves the target endpoint URL for a given Cloud Function name.",
+  "docsAgainst": "b3:bfc8a70eddb4fc19378784361c1b83d63fa80a5b177253d3484af0068eb16ede"
+}

@@ -1,0 +1,46 @@
+{
+  "uid": "01MASKGACSJ6F6Y9BWHR8P1SFH",
+  "kind": "function",
+  "framework": "none",
+  "name": "preloadAudio(_:session:)",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Core/SlopClient.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:021bfa8a045c89a51d1f47960c561f5b14fa01e053d32af4ba2e91424ecefde0",
+      "interfaceHash": "b3:5c071af6f80e9d20a27eef9ef885891c8bc2a996d1272f001b0590aa4ea1279e",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "Preloads audio from Slop Machine by warming the backend generation cache and `AVURLAsset` playable metadata.\n\n- Parameters:\n- options: Configuration options for the audio generation.\n- session: The `URLSession` to use (defaults to `.shared`).\n\nadd SlopAudio and SlopVector across core, React, Svelte, Swift, and docs",
+      "deps": {
+        "01MASKGACTEWA2RR9N5WKA3TQS": "b3:4000fec80b6cceff683dacab4367052780d8cd48d9402a17e9d251c079a2aa8d",
+        "01MASKGACVHW2SPM3GS4HCND79": "b3:ef8c8674b28fa8a073e0326b7d68ec0167e66e801f4d6f823177383328d86943",
+        "01MASKGACSBV7DFESGEGSFBKBK": "b3:bc70f9abe32bbbab6c2d22d65351a60f1bb44d5b5dace34828d2b12dbb73bad6"
+      },
+      "commit": "be46d554e73c2aebae44ab1271423f6212a4de73",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment",
+          "test"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Preloads audio from Slop Machine by warming the backend generation cache and `AVURLAsset` playable metadata.\n\n- Parameters:\n- options: Configuration options for the audio generation.\n- session: The `URLSession` to use (defaults to `.shared`).",
+  "docsAgainst": "b3:021bfa8a045c89a51d1f47960c561f5b14fa01e053d32af4ba2e91424ecefde0",
+  "tests": [
+    {
+      "file": "packages/swift/Tests/SlopMachineTests/NetworkAndMonitorTests.swift",
+      "via": "static"
+    }
+  ]
+}

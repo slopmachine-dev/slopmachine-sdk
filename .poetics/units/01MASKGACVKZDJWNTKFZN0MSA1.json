@@ -1,0 +1,45 @@
+{
+  "uid": "01MASKGACVKZDJWNTKFZN0MSA1",
+  "kind": "function",
+  "framework": "none",
+  "name": "buildVectorUrl(_:)",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Core/SlopURLBuilder.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:4258432e4b7a53451adc9924b892af831d6a4086ed7daf09657ac1af734646bd",
+      "interfaceHash": "b3:71c98f2b91379eede00203243c536767e739c9bd9aed0e1bbd84f1a7a674f066",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "Builds a `URL` to render or retrieve a static vector or animated SVG from Slop Machine.\n\n- Parameter options: Configuration options for the vector generation.\n- Returns: A `URL` targeting the `renderVector` or `renderPipeline` endpoint.\n\nadd SlopAudio and SlopVector across core, React, Svelte, Swift, and docs",
+      "deps": {
+        "01MASKGACT67WQ6QZYBNZ93W3M": "b3:5f7ba5ed9c9b1fc6998f72399b7b819c5f91194e74033f5f35da75513cf86996",
+        "01MASKGACVGNSM965YP06QYC8W": "b3:9b2f9764bbd2a0ffd468c68f089b42648f6de6371c01b53c15849ec9eece1f47"
+      },
+      "commit": "be46d554e73c2aebae44ab1271423f6212a4de73",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment",
+          "test"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Builds a `URL` to render or retrieve a static vector or animated SVG from Slop Machine.\n\n- Parameter options: Configuration options for the vector generation.\n- Returns: A `URL` targeting the `renderVector` or `renderPipeline` endpoint.",
+  "docsAgainst": "b3:4258432e4b7a53451adc9924b892af831d6a4086ed7daf09657ac1af734646bd",
+  "tests": [
+    {
+      "file": "packages/swift/Tests/SlopMachineTests/URLStabilityTests.swift",
+      "via": "static"
+    }
+  ]
+}

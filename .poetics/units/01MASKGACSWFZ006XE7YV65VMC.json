@@ -1,0 +1,53 @@
+{
+  "uid": "01MASKGACSWFZ006XE7YV65VMC",
+  "kind": "function",
+  "framework": "none",
+  "name": "RenderUrlMonitor.stop()",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Core/RenderUrlMonitor.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:5ad50acea2d94348e04e7873eeaf0b27941a1146de7d19e3d5a01e57594ee0dd",
+      "interfaceHash": "b3:2cb26cfa8589267bf13ad2271a33a53504712e0d1525e8f582cb0931b7eb9d01",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Cancels the current check and discards any pending results for it.\n\n* feat(swift): add native Swift / SwiftUI SDK package with full React & Svelte parity",
+      "deps": {
+        "01MASKGACSP3RFAG681QD51SCN": "b3:37e1b2e3317e97f8671c8fe0375fde1d274eaf1311d14efbb35b95c6f89fe944"
+      },
+      "links": [
+        {
+          "kind": "github-pr",
+          "ref": "#91"
+        }
+      ],
+      "commit": "78804dea54497372a249fb3ca41fc85f9ef201f8",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment",
+          "test"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Cancels the current check and discards any pending results for it.",
+  "docsAgainst": "b3:5ad50acea2d94348e04e7873eeaf0b27941a1146de7d19e3d5a01e57594ee0dd",
+  "owner": "01MASKGACSC6WPTSAKTYYGDE4K",
+  "tests": [
+    {
+      "file": "packages/swift/Tests/SlopMachineTests/NetworkAndMonitorTests.swift",
+      "via": "static"
+    }
+  ]
+}

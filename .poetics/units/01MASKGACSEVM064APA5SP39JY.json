@@ -1,0 +1,49 @@
+{
+  "uid": "01MASKGACSEVM064APA5SP39JY",
+  "kind": "function",
+  "framework": "none",
+  "name": "preloadVector(_:session:)",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Core/SlopClient.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:2f630bfcb3e4b0a90fb25b8b9775b134ea65e9b2d9605894465bdf6264facf2d",
+      "interfaceHash": "b3:22662ee18511473e487478324df558fec5bc01193bf932e2fd6bd8fcec45e148",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "Preloads a vector or SVG animation from Slop Machine into `URLCache` so it renders immediately when displayed.\n\n- Parameters:\n- options: Configuration options for the vector generation.\n- session: The `URLSession` to use (defaults to `.shared`).\n\nadd SlopAudio and SlopVector across core, React, Svelte, Swift, and docs",
+      "deps": {
+        "01MASKGACT67WQ6QZYBNZ93W3M": "b3:5f7ba5ed9c9b1fc6998f72399b7b819c5f91194e74033f5f35da75513cf86996",
+        "01MASKGACVKZDJWNTKFZN0MSA1": "b3:4258432e4b7a53451adc9924b892af831d6a4086ed7daf09657ac1af734646bd",
+        "01MASKGACSBMJBSHK9R0XTRBST": "b3:a5f748bc7457d9eed6aa53996c0f167fd2765ffdb7806386594d59c0560bd461",
+        "01MASKGACS2V9ZZW1E3W9ZF732": "b3:a4d05a8a5c64402e1cda607e1156189393b7ee28dba7d9a11e404082d5dd6b6e",
+        "01MASKGACSP3RFAG681QD51SCN": "b3:37e1b2e3317e97f8671c8fe0375fde1d274eaf1311d14efbb35b95c6f89fe944",
+        "01MASKGACS8VEE77519JF537VT": "b3:f8016647c562a9a4d83150a3d4a6d40f04a10f0fdbf12aa055639ef699eb7132"
+      },
+      "commit": "be46d554e73c2aebae44ab1271423f6212a4de73",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment",
+          "test"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Preloads a vector or SVG animation from Slop Machine into `URLCache` so it renders immediately when displayed.\n\n- Parameters:\n- options: Configuration options for the vector generation.\n- session: The `URLSession` to use (defaults to `.shared`).",
+  "docsAgainst": "b3:2f630bfcb3e4b0a90fb25b8b9775b134ea65e9b2d9605894465bdf6264facf2d",
+  "tests": [
+    {
+      "file": "packages/swift/Tests/SlopMachineTests/NetworkAndMonitorTests.swift",
+      "via": "static"
+    }
+  ]
+}

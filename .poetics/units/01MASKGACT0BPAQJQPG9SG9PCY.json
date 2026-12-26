@@ -1,0 +1,37 @@
+{
+  "uid": "01MASKGACT0BPAQJQPG9SG9PCY",
+  "kind": "type",
+  "framework": "none",
+  "name": "NormalMapStepConfig",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Core/SlopTypes.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:5139afe41cd1cd178fe5efe522d330fd06e2029c5f82a8246cf126df361596a8",
+      "interfaceHash": "b3:ceaea079b1e7aeb04483b9561ea1c777ab9275b9d77d19ada2a1a55eb0161891",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "Step configuration for `normal_map` perception steps.\n\nsupport panoramic aspect ratios and Nano Banana 3 image options",
+      "deps": {
+        "01MASKGACTYAGZQHHRK239TZA4": "b3:9e37f2f6452e831678a71cb119bb6f27d0c26a23aa57a079c52444660cbabb8f"
+      },
+      "commit": "eb57d9d45bdf5094c1aafb34167c9dfe1ca01c7d",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Step configuration for `normal_map` perception steps.",
+  "docsAgainst": "b3:5139afe41cd1cd178fe5efe522d330fd06e2029c5f82a8246cf126df361596a8"
+}

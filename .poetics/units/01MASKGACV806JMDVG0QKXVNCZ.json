@@ -1,0 +1,35 @@
+{
+  "uid": "01MASKGACV806JMDVG0QKXVNCZ",
+  "kind": "function",
+  "framework": "none",
+  "name": "serializeBrandKit(_:)",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Core/SlopURLBuilder.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:5e9e0e18742673079b308124e6020ad68b4c4eb8ddfc23c451d5cd5dba5a32be",
+      "interfaceHash": "b3:393dd92203bb99f58546877bbb5870f475e8cf2be758f3d0fb6a381c5ef69264",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "support panoramic aspect ratios and Nano Banana 3 image options",
+      "deps": {
+        "01MASKGACT149N6DS0QM071J6X": "b3:c30a219d4d21da5b11b986eb06d6458fc66edcb024ab5f9cbb359402aa4feac5",
+        "01MASKGACVZDX3WR3BCXXSH5FY": "b3:76839cc15be9fb9bb7b2d4572a71a7a7889a61c21ae2b272a21e8788f5ed74ef"
+      },
+      "commit": "eb57d9d45bdf5094c1aafb34167c9dfe1ca01c7d",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "medium",
+        "sources": [
+          "commit"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ]
+}

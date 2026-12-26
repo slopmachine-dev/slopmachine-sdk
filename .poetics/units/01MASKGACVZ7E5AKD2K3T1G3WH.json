@@ -1,0 +1,49 @@
+{
+  "uid": "01MASKGACVZ7E5AKD2K3T1G3WH",
+  "kind": "function",
+  "framework": "none",
+  "name": "SlopImage.init(options:alt:contentMode:onGenerationError:loader:errorFallback:)",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Views/SlopImage.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:ba31b13e6c100bb6287572b74a22ca72dd8566a8df77610f133f78b9a152b329",
+      "interfaceHash": "b3:cfff528578d78ea18b10831381fc7adea2eb00ba71b35d7b209e78fb95d11cf1",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Creates a `SlopImage` with custom `@ViewBuilder` loader and error fallback views.\n\n* feat(swift): add native Swift / SwiftUI SDK package with full React & Svelte parity",
+      "deps": {
+        "01MASKGACTRN36D11HDKEMWT65": "b3:9f598a5b5e1550a0f90b7f0bf72bc1489da9c95aebe2c1632d9ac8cec8a5c537",
+        "01MASKGACVHRNFV2BTG011Z0FB": "b3:a755bb336c0c6607ecd1c01a790b8c322e001a9a98973788d48a1050db970354",
+        "01MASKGACSP3RFAG681QD51SCN": "b3:37e1b2e3317e97f8671c8fe0375fde1d274eaf1311d14efbb35b95c6f89fe944",
+        "01MASKGACVGNMJPESERTR0S86T": "b3:bb4938890c6718f54b1134bfe5f1ab557e84121db21f81dac26cb84f15bc6d85"
+      },
+      "links": [
+        {
+          "kind": "github-pr",
+          "ref": "#91"
+        }
+      ],
+      "commit": "78804dea54497372a249fb3ca41fc85f9ef201f8",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Creates a `SlopImage` with custom `@ViewBuilder` loader and error fallback views.",
+  "docsAgainst": "b3:ba31b13e6c100bb6287572b74a22ca72dd8566a8df77610f133f78b9a152b329",
+  "owner": "01MASKGACVGFK2MM4KRX2Z898Y"
+}

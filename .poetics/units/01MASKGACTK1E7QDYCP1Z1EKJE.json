@@ -1,0 +1,43 @@
+{
+  "uid": "01MASKGACTK1E7QDYCP1Z1EKJE",
+  "kind": "function",
+  "framework": "none",
+  "name": "ImageBrandKitDirective.init(name:colors:fonts:rules:)",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Core/SlopTypes.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:8414d4c768da06624a66ab4c48fdc90423e64267cb1ba2ebd1f882c5962388fa",
+      "interfaceHash": "b3:37eca8b9157418be2acafdf50073b65c94ae86c9cd3638c8228270b6794e619d",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "support panoramic aspect ratios and Nano Banana 3 image options",
+      "deps": {
+        "01MASKGACT81N5HGABD9Q2EBXY": "b3:71af864d941d8006b1778a709ad59787875cb1f4d0cfa41abfc6e426fb734f95",
+        "01MASKGACT8T23D2PCAVGH2P26": "b3:eea9196c287557548dececd367fc95e5e6fc323e86943cb91007f44e083bc333"
+      },
+      "commit": "eb57d9d45bdf5094c1aafb34167c9dfe1ca01c7d",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "medium",
+        "sources": [
+          "commit",
+          "test"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "owner": "01MASKGACT149N6DS0QM071J6X",
+  "tests": [
+    {
+      "file": "packages/swift/Tests/SlopMachineTests/URLStabilityTests.swift",
+      "via": "static"
+    }
+  ]
+}

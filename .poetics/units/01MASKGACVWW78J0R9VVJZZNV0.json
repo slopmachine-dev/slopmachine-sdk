@@ -1,0 +1,45 @@
+{
+  "uid": "01MASKGACVWW78J0R9VVJZZNV0",
+  "kind": "component",
+  "framework": "swiftui",
+  "name": "SlopLoadingOverlay",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Views/SlopLoadingOverlay.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:d4256d7dbda2b7d379c4b2f85461be428074c3b01a6cdbcd735138da874ea876",
+      "interfaceHash": "b3:bb7b852a3fb3156ddc2b47ccbd85343d9d270e62b9a99010fb6fc93b06f046a9",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Default animated shimmer and spinner placeholder shown while Slop Machine media or text is generating.\n\n* feat(swift): add native Swift / SwiftUI SDK package with full React & Svelte parity",
+      "deps": {
+        "01MASKGACVCETTMZ0VW0B5GJC3": "b3:878e157802422e053b9b498ab1abaa081d4823d49ee9da1075178af36d8e4dd4"
+      },
+      "links": [
+        {
+          "kind": "github-pr",
+          "ref": "#91"
+        }
+      ],
+      "commit": "78804dea54497372a249fb3ca41fc85f9ef201f8",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Default animated shimmer and spinner placeholder shown while Slop Machine media or text is generating.",
+  "docsAgainst": "b3:d4256d7dbda2b7d379c4b2f85461be428074c3b01a6cdbcd735138da874ea876"
+}

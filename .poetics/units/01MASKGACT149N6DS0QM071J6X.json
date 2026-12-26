@@ -1,0 +1,47 @@
+{
+  "uid": "01MASKGACT149N6DS0QM071J6X",
+  "kind": "type",
+  "framework": "none",
+  "name": "ImageBrandKitDirective",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Core/SlopTypes.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:c30a219d4d21da5b11b986eb06d6458fc66edcb024ab5f9cbb359402aa4feac5",
+      "interfaceHash": "b3:cd1ff937bbb2809bd0f71f17a4ae7f72c1f34412b4c562da3dcffb36ecafac73",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "Structured brand kit style directive applied to image generation steps.\n\nsupport panoramic aspect ratios and Nano Banana 3 image options",
+      "deps": {
+        "01MASKGACT81N5HGABD9Q2EBXY": "b3:71af864d941d8006b1778a709ad59787875cb1f4d0cfa41abfc6e426fb734f95",
+        "01MASKGACT8T23D2PCAVGH2P26": "b3:eea9196c287557548dececd367fc95e5e6fc323e86943cb91007f44e083bc333",
+        "01MASKGACTK1E7QDYCP1Z1EKJE": "b3:8414d4c768da06624a66ab4c48fdc90423e64267cb1ba2ebd1f882c5962388fa",
+        "01MASKGACT5F39KAKPPS2G5B7A": "b3:a77a24850f3324f62cd8abe4905e4d684c031d8dcd6b2057d220290435d38c2e"
+      },
+      "commit": "eb57d9d45bdf5094c1aafb34167c9dfe1ca01c7d",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment",
+          "test"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Structured brand kit style directive applied to image generation steps.",
+  "docsAgainst": "b3:c30a219d4d21da5b11b986eb06d6458fc66edcb024ab5f9cbb359402aa4feac5",
+  "tests": [
+    {
+      "file": "packages/swift/Tests/SlopMachineTests/URLStabilityTests.swift",
+      "via": "static"
+    }
+  ]
+}

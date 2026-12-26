@@ -1,0 +1,58 @@
+{
+  "uid": "01MASKGACVP0W8WMHDN66NTQP4",
+  "kind": "function",
+  "framework": "none",
+  "name": "SlopText.init(bucketId:pipelineId:siloId:prompt:metadata:version:resultId:model:variables:baseUrl:attachments:onGenerationError:)",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Views/SlopText.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:aeeb67fad9f9a0cc1ba455d2ca0dffd41408fe14ca57c9712038f38ac2968784",
+      "interfaceHash": "b3:ad66221845dc711b435125f6bf324119f3a30a0842d6419c5fca1a049039e1e2",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Creates a `SlopText` view using direct parameters with the default shimmer loading overlay and default error overlay.\n\n* feat(swift): add native Swift / SwiftUI SDK package with full React & Svelte parity",
+      "deps": {
+        "01MASKGACTK76BH5NND24N02XF": "b3:f314db74c7cd47bbd716465714fa98725495e948c6db763417d66977268b588c",
+        "01MASKGACTWEBG9RYHEMQPDFTP": "b3:fa162bc30fb6824c1c561e66c92731503383cdfc7c41f54b4eeafebb823c2a8d",
+        "01MASKGACSP3RFAG681QD51SCN": "b3:37e1b2e3317e97f8671c8fe0375fde1d274eaf1311d14efbb35b95c6f89fe944",
+        "01MASKGACV9G6XQC5AJHEMP1MQ": "b3:d4b31f75286891ef872b6c6732b54b0ceb4ce8eefb369958ef478745a84fdf19",
+        "01MASKGACT8V2REYRNV7PX48C9": "b3:b2e134f31c2fff44f6270efeb48ffc63675e391a9ef8c9b2f220183c380b4f77",
+        "01MASKGACTY1K53X88W3D7E9YM": "b3:8015f407c15e6c217accfcee611f5bcb15a8974e814c17354d55c35b4e452070"
+      },
+      "links": [
+        {
+          "kind": "github-pr",
+          "ref": "#91"
+        }
+      ],
+      "commit": "78804dea54497372a249fb3ca41fc85f9ef201f8",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment",
+          "test"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Creates a `SlopText` view using direct parameters with the default shimmer loading overlay and default error overlay.",
+  "docsAgainst": "b3:aeeb67fad9f9a0cc1ba455d2ca0dffd41408fe14ca57c9712038f38ac2968784",
+  "owner": "01MASKGACVNTFHR1C5Y4KXG29X",
+  "tests": [
+    {
+      "file": "packages/swift/Tests/SlopMachineTests/URLStabilityTests.swift",
+      "via": "static"
+    }
+  ]
+}

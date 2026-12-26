@@ -1,0 +1,42 @@
+{
+  "uid": "01MASKGACT06XTB37Z7HV02826",
+  "kind": "type",
+  "framework": "none",
+  "name": "PipelineExecutionStatus",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Core/SlopTypes.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:e19400a566d0c78ed51841fc70fc1d035ca81b9516ad47ca9121c6facea861b3",
+      "interfaceHash": "b3:5c1dd848afc168b094acafc9220a389b666e0770bd93eed1fb14c1f8c7c4ffcd",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Execution status of a pipeline run.\n\n* feat(swift): add native Swift / SwiftUI SDK package with full React & Svelte parity",
+      "links": [
+        {
+          "kind": "github-pr",
+          "ref": "#91"
+        }
+      ],
+      "commit": "78804dea54497372a249fb3ca41fc85f9ef201f8",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Execution status of a pipeline run.",
+  "docsAgainst": "b3:e19400a566d0c78ed51841fc70fc1d035ca81b9516ad47ca9121c6facea861b3"
+}

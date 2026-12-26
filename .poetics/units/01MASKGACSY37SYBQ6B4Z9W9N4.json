@@ -1,0 +1,62 @@
+{
+  "uid": "01MASKGACSY37SYBQ6B4Z9W9N4",
+  "kind": "function",
+  "framework": "none",
+  "name": "rateResult(resultId:rating:options:session:)",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Core/SlopClient.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:813c0aee3caf118496aa0ec133053a032c1af2f0f50de451b5bb3e952bc82dc8",
+      "interfaceHash": "b3:af0eb0be30509d84645f36ded00b8e7565af75a76f7d4567e8e48547b0188982",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Rates a previously generated result as `.good`, `.bad`, or clears its rating (`nil`).\n\n- Important: **Server-side / privileged use only:** This function requires a Slop Machine API key (`apiKey`),\nwhich grants write access to your silos and must never be embedded in public client binaries.\n\n- Parameters:\n- resultId: The unique ID of the result to rate.\n- rating: The rating to apply (`.good`, `.bad`, or `nil` to clear).\n- options: Configuration options including the required `apiKey` and optional `apiBaseUrl`.\n- session: The `URLSession` to use (defaults to `.shared`).\n- Returns: The rating update response (`RateResultResponse`).\n\n* feat(swift): add native Swift / SwiftUI SDK package with full React & Svelte parity",
+      "deps": {
+        "01MASKGACTRSA9A5017HZ5FTDK": "b3:251ac55d06217ebdacc69e325edab23fb71d830743b0be1697316b84261a7944",
+        "01MASKGACTHE7RZWMZ1B7H915F": "b3:01ad1ddedc9151e343a7962f15870452ed759e2b0cfd5279fa231fc9c5500ebe",
+        "01MASKGACT18CQBES01MF3NJDX": "b3:a3ac2bd408d4dbbc08c17837139a6022db654e6f53b351e4ed9e50847464b52d",
+        "01MASKGACSP3RFAG681QD51SCN": "b3:37e1b2e3317e97f8671c8fe0375fde1d274eaf1311d14efbb35b95c6f89fe944",
+        "01MASKGACS8VEE77519JF537VT": "b3:f8016647c562a9a4d83150a3d4a6d40f04a10f0fdbf12aa055639ef699eb7132",
+        "01MASKGACT2Q6S42AC2JGM0FXP": "b3:498b9bdf101d6158c2d51133ae505f0ee3c2db787e59c15a6f8306640d2ea205",
+        "01MASKGACV3CDFW6M62FD588VF": "b3:0a7b8354ce36104c6705cef3626c5b9a4d633c2f6832bb10e49129793e8f9c1c",
+        "01MASKGACTK76BH5NND24N02XF": "b3:f314db74c7cd47bbd716465714fa98725495e948c6db763417d66977268b588c",
+        "01MASKGACTK2BNFAJY5NJGE7MR": "b3:60db6d1980c5ac49b00de72ffbd5f67962dfd441405e2024763259076450bd0b",
+        "01MASKGACSBMJBSHK9R0XTRBST": "b3:a5f748bc7457d9eed6aa53996c0f167fd2765ffdb7806386594d59c0560bd461",
+        "01MASKGACS2V9ZZW1E3W9ZF732": "b3:a4d05a8a5c64402e1cda607e1156189393b7ee28dba7d9a11e404082d5dd6b6e"
+      },
+      "links": [
+        {
+          "kind": "github-pr",
+          "ref": "#91"
+        }
+      ],
+      "commit": "78804dea54497372a249fb3ca41fc85f9ef201f8",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment",
+          "test"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Rates a previously generated result as `.good`, `.bad`, or clears its rating (`nil`).\n\n- Important: **Server-side / privileged use only:** This function requires a Slop Machine API key (`apiKey`),\nwhich grants write access to your silos and must never be embedded in public client binaries.\n\n- Parameters:\n- resultId: The unique ID of the result to rate.\n- rating: The rating to apply (`.good`, `.bad`, or `nil` to clear).\n- options: Configuration options including the required `apiKey` and optional `apiBaseUrl`.\n- session: The `URLSession` to use (defaults to `.shared`).\n- Returns: The rating update response (`RateResultResponse`).",
+  "docsAgainst": "b3:813c0aee3caf118496aa0ec133053a032c1af2f0f50de451b5bb3e952bc82dc8",
+  "tests": [
+    {
+      "file": "packages/swift/Tests/SlopMachineTests/NetworkAndMonitorTests.swift",
+      "via": "static"
+    }
+  ]
+}

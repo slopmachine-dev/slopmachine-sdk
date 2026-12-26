@@ -1,0 +1,43 @@
+{
+  "uid": "01MASKGACTJ09EPZTZG73HTFMA",
+  "kind": "type",
+  "framework": "none",
+  "name": "ImageGenerationStepConfig",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Core/SlopTypes.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:d3a0a94281d2eb0a0eed7907904d81a2bc8ddddec6f9cf03a3a2e06760443458",
+      "interfaceHash": "b3:f6e075062aee84dd4089d61427c503e2ccf85e21a352edd0549476646a537b24",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "Step configuration for `image_generation` steps.\n\nsupport panoramic aspect ratios and Nano Banana 3 image options",
+      "deps": {
+        "01MASKGACTGCSSB4M3M14SMH8R": "b3:726cfc5d0b56353936516283a26e91d3ebb46aff15ba1377d083a982769021d3",
+        "01MASKGACTC2S5QS9TVXS1M2VZ": "b3:6c5dad5dc8420508cd354e804946c80cbffdcb1756f2b22c46541ba02e02b74c",
+        "01MASKGACT8NDDZ334K0W2JHZC": "b3:86d2b9bf9c27d28c675b84e8de5ff361cd52e3c9bb39e5b8bdfaad873ce92bd7",
+        "01MASKGACT81N5HGABD9Q2EBXY": "b3:71af864d941d8006b1778a709ad59787875cb1f4d0cfa41abfc6e426fb734f95",
+        "01MASKGACT8T23D2PCAVGH2P26": "b3:eea9196c287557548dececd367fc95e5e6fc323e86943cb91007f44e083bc333",
+        "01MASKGACT149N6DS0QM071J6X": "b3:c30a219d4d21da5b11b986eb06d6458fc66edcb024ab5f9cbb359402aa4feac5",
+        "01MASKGACTBQ4AC76T4JKQE6N7": "b3:d3630ce8679e37b7435790b18c7a3e5bff04caec3185ac0f7422123e8f5b76ef"
+      },
+      "commit": "eb57d9d45bdf5094c1aafb34167c9dfe1ca01c7d",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Step configuration for `image_generation` steps.",
+  "docsAgainst": "b3:d3a0a94281d2eb0a0eed7907904d81a2bc8ddddec6f9cf03a3a2e06760443458"
+}

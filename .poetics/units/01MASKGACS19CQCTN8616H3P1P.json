@@ -1,0 +1,50 @@
+{
+  "uid": "01MASKGACS19CQCTN8616H3P1P",
+  "kind": "function",
+  "framework": "none",
+  "name": "RenderUrlMonitor.watch(_:)",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Core/RenderUrlMonitor.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:686e580c1fcabacbfad31127c6bece1fa3802b9fd22ba3f031cc11f5b75f4d05",
+      "interfaceHash": "b3:dd9cda26a39baa43b5610a4806aa2187dee2d2fd99782d34a4b020d352069aa7",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Starts checking `url`, cancelling any in-flight check for a different URL.\nReports an error if the API rejects the URL.\n\n* feat(swift): add native Swift / SwiftUI SDK package with full React & Svelte parity",
+      "links": [
+        {
+          "kind": "github-pr",
+          "ref": "#91"
+        }
+      ],
+      "commit": "78804dea54497372a249fb3ca41fc85f9ef201f8",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment",
+          "test"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Starts checking `url`, cancelling any in-flight check for a different URL.\nReports an error if the API rejects the URL.",
+  "docsAgainst": "b3:686e580c1fcabacbfad31127c6bece1fa3802b9fd22ba3f031cc11f5b75f4d05",
+  "owner": "01MASKGACSC6WPTSAKTYYGDE4K",
+  "tests": [
+    {
+      "file": "packages/swift/Tests/SlopMachineTests/NetworkAndMonitorTests.swift",
+      "via": "static"
+    }
+  ]
+}

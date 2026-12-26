@@ -1,0 +1,49 @@
+{
+  "uid": "01MASKGACVNGR4WHB9S4VBZ8YX",
+  "kind": "function",
+  "framework": "none",
+  "name": "buildPipelineUrlString(_:)",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Core/SlopURLBuilder.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:fb1e5c86d298b0517e49ace4b8d77f5183cf1e6fb07de6349d7786a9071639a5",
+      "interfaceHash": "b3:cad5642cc7493f4516b20b5ef2b8479de096eb5947933781f32f744a485c9a6b",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Builds a URL string to execute or inspect a multi-step Pipeline from Slop Machine.\n\n- Parameter options: Configuration options for the pipeline execution.\n- Returns: The constructed URL string, byte-for-byte identical to `@slopmachine/core`.\n\n* feat(swift): add native Swift / SwiftUI SDK package with full React & Svelte parity",
+      "deps": {
+        "01MASKGACT6VJ20WF7029Y3TSJ": "b3:2671e4c03846b414067c2ad833999ff6fcd4ceffa1a2f2faec76d1c7c81207f9",
+        "01MASKGACVZDRS1FM8DJKMFZ91": "b3:41fffe2eceaba094d00c889b794a37b928c09a54e8d3493c5c5809ade9765444",
+        "01MASKGACVF0D6NDSYXTFMKYRC": "b3:0b29ca20dd012e15178f479b14485d2910913f404b7cb705f5fcb113a9f2d988",
+        "01MASKGACV1R00KJ65QD1JNAB1": "b3:97a0d9f32f4c196dfae54f7c6c36949f60b771b8a4de95d770a7558f0afdc47a",
+        "01MASKGACV2B72N1CQX8C0Q81W": "b3:bfc8a70eddb4fc19378784361c1b83d63fa80a5b177253d3484af0068eb16ede"
+      },
+      "links": [
+        {
+          "kind": "github-pr",
+          "ref": "#91"
+        }
+      ],
+      "commit": "78804dea54497372a249fb3ca41fc85f9ef201f8",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Builds a URL string to execute or inspect a multi-step Pipeline from Slop Machine.\n\n- Parameter options: Configuration options for the pipeline execution.\n- Returns: The constructed URL string, byte-for-byte identical to `@slopmachine/core`.",
+  "docsAgainst": "b3:fb1e5c86d298b0517e49ace4b8d77f5183cf1e6fb07de6349d7786a9071639a5"
+}

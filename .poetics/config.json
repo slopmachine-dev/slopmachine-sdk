@@ -4,11 +4,27 @@
   "adapters": [
     "typescript",
     "react",
-    "svelte"
+    "svelte",
+    {
+      "name": "swift",
+      "command": [
+        "poetics-swift"
+      ],
+      "include": [
+        "**/*.swift"
+      ],
+      "test": {
+        "command": [
+          "swift",
+          "test"
+        ]
+      }
+    }
   ],
   "include": [
     "packages/*/src/**/*.{ts,tsx,svelte}",
-    "apps/*/**/*.{ts,tsx,svelte}"
+    "apps/*/**/*.{ts,tsx,svelte}",
+    "packages/swift/Sources/**/*.swift"
   ],
   "exclude": [
     "**/*.test.*",
@@ -23,5 +39,12 @@
     "requireRationale": true,
     "agentRationaleNeedsReview": true,
     "allowProvisionalHashes": false
+  },
+  "test": {
+    "command": [
+      "sh",
+      "-c",
+      "npm test"
+    ]
   }
 }

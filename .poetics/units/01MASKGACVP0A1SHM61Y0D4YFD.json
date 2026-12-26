@@ -1,0 +1,43 @@
+{
+  "uid": "01MASKGACVP0A1SHM61Y0D4YFD",
+  "kind": "function",
+  "framework": "none",
+  "name": "SlopVector.init(options:alt:contentMode:onGenerationError:loader:)",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Views/SlopVector.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:96a4deb062b681999fd00d20a52f3458d4d81a9b5acfcaeb0b07be785bec8559",
+      "interfaceHash": "b3:ca18c71cce232d750b710c6b21d0df7927facb2d5fb8dc4ffeae5d130cb6b01e",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "Creates a `SlopVector` with a custom `@ViewBuilder` loader and the default error overlay.\n\nadd SlopAudio and SlopVector across core, React, Svelte, Swift, and docs",
+      "deps": {
+        "01MASKGACT67WQ6QZYBNZ93W3M": "b3:5f7ba5ed9c9b1fc6998f72399b7b819c5f91194e74033f5f35da75513cf86996",
+        "01MASKGACV6VNJJQ1JPF1BYCD4": "b3:63a8dc12c787f8b58969d6792c155fa79bedfc2bc860705d5e95ac0f08a478a9",
+        "01MASKGACSP3RFAG681QD51SCN": "b3:37e1b2e3317e97f8671c8fe0375fde1d274eaf1311d14efbb35b95c6f89fe944",
+        "01MASKGACVJTNT1Y4YDHC9A9CC": "b3:a28172fa1365a5b6d78164c6aced31d07095340e1e7cabd81f7f14756da741fa",
+        "01MASKGACVYZM0DRY9MQATYSAS": "b3:f1d1e4bc6cfa73f9f5d02972115a09e2942f49ba36b7c838bb1acc9c5750cac7",
+        "01MASKGACV6KJ00TMG00179A1A": "b3:273b69c884b16fe7d07852a2d70fde4b6c669db496b2e5e88e7b8d5d65f154a6"
+      },
+      "commit": "be46d554e73c2aebae44ab1271423f6212a4de73",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Creates a `SlopVector` with a custom `@ViewBuilder` loader and the default error overlay.",
+  "docsAgainst": "b3:96a4deb062b681999fd00d20a52f3458d4d81a9b5acfcaeb0b07be785bec8559",
+  "owner": "01MASKGACVD2V7MTDBEDVFGM3F"
+}

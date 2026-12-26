@@ -1,0 +1,47 @@
+{
+  "uid": "01MASKGACVFZ6MZSQFM22XZMNM",
+  "kind": "function",
+  "framework": "none",
+  "name": "SlopText.init(options:onGenerationError:fallback:errorFallback:)",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Views/SlopText.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:8698bdbcb2b62326c38092334ccc6feafcd5b413e458b536ca047b2fcf80b30e",
+      "interfaceHash": "b3:68c72e6e350c374c5f37c20988ebe71e3311deed49bb7a68f79a2f4b97d87110",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Creates a `SlopText` view with custom `@ViewBuilder` loading fallback and error fallback views.\n\n* feat(swift): add native Swift / SwiftUI SDK package with full React & Svelte parity",
+      "deps": {
+        "01MASKGACT8V2REYRNV7PX48C9": "b3:b2e134f31c2fff44f6270efeb48ffc63675e391a9ef8c9b2f220183c380b4f77",
+        "01MASKGACSP3RFAG681QD51SCN": "b3:37e1b2e3317e97f8671c8fe0375fde1d274eaf1311d14efbb35b95c6f89fe944"
+      },
+      "links": [
+        {
+          "kind": "github-pr",
+          "ref": "#91"
+        }
+      ],
+      "commit": "78804dea54497372a249fb3ca41fc85f9ef201f8",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Creates a `SlopText` view with custom `@ViewBuilder` loading fallback and error fallback views.",
+  "docsAgainst": "b3:8698bdbcb2b62326c38092334ccc6feafcd5b413e458b536ca047b2fcf80b30e",
+  "owner": "01MASKGACVNTFHR1C5Y4KXG29X"
+}

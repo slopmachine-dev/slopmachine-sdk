@@ -1,0 +1,42 @@
+{
+  "uid": "01MASKGACS2V9ZZW1E3W9ZF732",
+  "kind": "function",
+  "framework": "none",
+  "name": "extractAPIErrorMessage(from:fallback:)",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Core/SlopClient.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:a4d05a8a5c64402e1cda607e1156189393b7ee28dba7d9a11e404082d5dd6b6e",
+      "interfaceHash": "b3:8c3d35ae4a1ec98a13f9f00957a95eec8c219f586931859ccb381f8a2cf02077",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Extracts `{ error: string }` or `{ error: { message: string } }` from an API error body.\n\n* feat(swift): add native Swift / SwiftUI SDK package with full React & Svelte parity",
+      "links": [
+        {
+          "kind": "github-pr",
+          "ref": "#91"
+        }
+      ],
+      "commit": "78804dea54497372a249fb3ca41fc85f9ef201f8",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Extracts `{ error: string }` or `{ error: { message: string } }` from an API error body.",
+  "docsAgainst": "b3:a4d05a8a5c64402e1cda607e1156189393b7ee28dba7d9a11e404082d5dd6b6e"
+}

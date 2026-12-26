@@ -1,0 +1,37 @@
+{
+  "uid": "01MASKGACT0Q9A55VEAK2BRTPM",
+  "kind": "type",
+  "framework": "none",
+  "name": "BackgroundRemovalStepConfig",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Core/SlopTypes.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:553d3248e2410d789313ef8125e3e6db239e5a97db510aa4f54243ae8322076e",
+      "interfaceHash": "b3:33d02c116f07f8e7a2519a435e917f393d29352c43f8225880cae2be3d519b62",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "Step configuration for `background_removal` steps.\n\nsupport panoramic aspect ratios and Nano Banana 3 image options",
+      "deps": {
+        "01MASKGACTFG49Z15JSMYZFV2G": "b3:06c452bf88589c341d4476e6b7f4f590dd228dd984f49f9de29000fa18a57ad8"
+      },
+      "commit": "eb57d9d45bdf5094c1aafb34167c9dfe1ca01c7d",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Step configuration for `background_removal` steps.",
+  "docsAgainst": "b3:553d3248e2410d789313ef8125e3e6db239e5a97db510aa4f54243ae8322076e"
+}

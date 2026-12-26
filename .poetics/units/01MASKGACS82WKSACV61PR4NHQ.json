@@ -1,0 +1,56 @@
+{
+  "uid": "01MASKGACS82WKSACV61PR4NHQ",
+  "kind": "function",
+  "framework": "none",
+  "name": "fetchRenderedText(_:session:)",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Core/SlopClient.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:6c7d868ba24723c7ea4e3612bbb4fffa7214fc270e1fe78e41bf9caef3b0554a",
+      "interfaceHash": "b3:3081401de2a4501919038a7901dd452858ebe721920f8d5797c52de295aba0b0",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Fetches generated text from a URL produced by `buildTextUrl`.\n\nBypasses the local HTTP cache (`.reloadIgnoringLocalCacheData`), so remounting always shows the latest result.\n\n- Parameters:\n- url: A URL produced by `buildTextUrl`.\n- session: The `URLSession` to use (defaults to `.shared`).\n- Returns: The generated Markdown or plain text string.\n- Throws: `SlopMachineError` with the API's message and HTTP `status` if generation fails,\nor without a status if the request could not be made. Task cancellations are rethrown as-is.\n\n* feat(swift): add native Swift / SwiftUI SDK package with full React & Svelte parity",
+      "deps": {
+        "01MASKGACS15CZ7KEBQ2Y70WDF": "b3:bc8bb38af7f983154acb8b80d6a37144245d72b976c981825ea82441bbf73daf",
+        "01MASKGACSP3RFAG681QD51SCN": "b3:37e1b2e3317e97f8671c8fe0375fde1d274eaf1311d14efbb35b95c6f89fe944",
+        "01MASKGACS8VEE77519JF537VT": "b3:f8016647c562a9a4d83150a3d4a6d40f04a10f0fdbf12aa055639ef699eb7132",
+        "01MASKGACSBMJBSHK9R0XTRBST": "b3:a5f748bc7457d9eed6aa53996c0f167fd2765ffdb7806386594d59c0560bd461",
+        "01MASKGACS2V9ZZW1E3W9ZF732": "b3:a4d05a8a5c64402e1cda607e1156189393b7ee28dba7d9a11e404082d5dd6b6e"
+      },
+      "links": [
+        {
+          "kind": "github-pr",
+          "ref": "#91"
+        }
+      ],
+      "commit": "78804dea54497372a249fb3ca41fc85f9ef201f8",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment",
+          "test"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Fetches generated text from a URL produced by `buildTextUrl`.\n\nBypasses the local HTTP cache (`.reloadIgnoringLocalCacheData`), so remounting always shows the latest result.\n\n- Parameters:\n- url: A URL produced by `buildTextUrl`.\n- session: The `URLSession` to use (defaults to `.shared`).\n- Returns: The generated Markdown or plain text string.\n- Throws: `SlopMachineError` with the API's message and HTTP `status` if generation fails,\nor without a status if the request could not be made. Task cancellations are rethrown as-is.",
+  "docsAgainst": "b3:6c7d868ba24723c7ea4e3612bbb4fffa7214fc270e1fe78e41bf9caef3b0554a",
+  "tests": [
+    {
+      "file": "packages/swift/Tests/SlopMachineTests/NetworkAndMonitorTests.swift",
+      "via": "static"
+    }
+  ]
+}

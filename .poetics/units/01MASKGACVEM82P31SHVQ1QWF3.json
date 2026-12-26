@@ -1,0 +1,43 @@
+{
+  "uid": "01MASKGACVEM82P31SHVQ1QWF3",
+  "kind": "function",
+  "framework": "none",
+  "name": "SlopVector.init(options:alt:contentMode:onGenerationError:errorFallback:)",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Views/SlopVector.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:d6581f1add76fc61abc5752c14ef3f5df6a7cef4c0b2ee6f6271d46e20d722ec",
+      "interfaceHash": "b3:e6d3b0a192a75dbbe2c855b68a6571ac16c25e4475402ebb3493c2d1bb084e81",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "Creates a `SlopVector` with the default shimmer loader and a custom `@ViewBuilder` error fallback.\n\nadd SlopAudio and SlopVector across core, React, Svelte, Swift, and docs",
+      "deps": {
+        "01MASKGACT67WQ6QZYBNZ93W3M": "b3:5f7ba5ed9c9b1fc6998f72399b7b819c5f91194e74033f5f35da75513cf86996",
+        "01MASKGACV6VNJJQ1JPF1BYCD4": "b3:63a8dc12c787f8b58969d6792c155fa79bedfc2bc860705d5e95ac0f08a478a9",
+        "01MASKGACSP3RFAG681QD51SCN": "b3:37e1b2e3317e97f8671c8fe0375fde1d274eaf1311d14efbb35b95c6f89fe944",
+        "01MASKGACVJTNT1Y4YDHC9A9CC": "b3:a28172fa1365a5b6d78164c6aced31d07095340e1e7cabd81f7f14756da741fa",
+        "01MASKGACVWW78J0R9VVJZZNV0": "b3:d4256d7dbda2b7d379c4b2f85461be428074c3b01a6cdbcd735138da874ea876",
+        "01MASKGACVCETTMZ0VW0B5GJC3": "b3:878e157802422e053b9b498ab1abaa081d4823d49ee9da1075178af36d8e4dd4"
+      },
+      "commit": "be46d554e73c2aebae44ab1271423f6212a4de73",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Creates a `SlopVector` with the default shimmer loader and a custom `@ViewBuilder` error fallback.",
+  "docsAgainst": "b3:d6581f1add76fc61abc5752c14ef3f5df6a7cef4c0b2ee6f6271d46e20d722ec",
+  "owner": "01MASKGACVD2V7MTDBEDVFGM3F"
+}

@@ -1,0 +1,42 @@
+{
+  "uid": "01MASKGACSBMJBSHK9R0XTRBST",
+  "kind": "function",
+  "framework": "none",
+  "name": "httpStatusMessage(for:)",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Core/SlopClient.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:a5f748bc7457d9eed6aa53996c0f167fd2765ffdb7806386594d59c0560bd461",
+      "interfaceHash": "b3:b702d2af9828f6b693100ff571bd5e1de3a263acd8d37abdce0fe7b3158cce8f",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Returns standard Title-Cased HTTP status text matching browser `Response.statusText`.\n\n* feat(swift): add native Swift / SwiftUI SDK package with full React & Svelte parity",
+      "links": [
+        {
+          "kind": "github-pr",
+          "ref": "#91"
+        }
+      ],
+      "commit": "78804dea54497372a249fb3ca41fc85f9ef201f8",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Returns standard Title-Cased HTTP status text matching browser `Response.statusText`.",
+  "docsAgainst": "b3:a5f748bc7457d9eed6aa53996c0f167fd2765ffdb7806386594d59c0560bd461"
+}

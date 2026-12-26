@@ -1,0 +1,75 @@
+{
+  "uid": "01MASKGACVK0MWQ6PPE1S8ZM1W",
+  "kind": "component",
+  "framework": "swiftui",
+  "name": "SlopVideo",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Views/SlopVideo.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:32fd642ad6428ca934cba9da2008bea9fdbfe4f778486d239f0fed5611899ddb",
+      "interfaceHash": "b3:521bdc14f53b2b7fe2bbfcffebf95b864ec68fe04b6cc259bd6d2992062b7e10",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Renders an AI-generated video from Slop Machine with automatic aspect ratio reservation,\nanimated shimmer loading state, seamless looping, and structured API error reporting.\n\nSupports both pre-templated Buckets (`bucketId`) and multi-step Pipelines (`pipelineId` + `prompt`).\n\n```swift\n// Bucket mode\nSlopVideo(\nbucketId: \"my-video-bucket\",\naspectRatio: .landscape16x9,\nautoPlay: true,\nloop: true,\nmuted: true\n)\n\n// Pipeline mode\nSlopVideo(\npipelineId: \"pipe_live_abc123\",\nprompt: \"Drone shot of a cyberpunk city in rain\",\naspectRatio: .landscape16x9\n)\n```\n\n@version 1.7.0\n\n* feat(swift): add native Swift / SwiftUI SDK package with full React & Svelte parity",
+      "deps": {
+        "01MASKGACT3VBP6D9W6KV9208Z": "b3:cb0d0bc46281346648d96c79f4998b50f1c104484eabaaba81282206fe3a5755",
+        "01MASKGACSP3RFAG681QD51SCN": "b3:37e1b2e3317e97f8671c8fe0375fde1d274eaf1311d14efbb35b95c6f89fe944",
+        "01MASKGACV94TZ528H6KZXA52M": "b3:15b9ba3ceb9d3ae4d8a3a6d32d988e2d244f8797a2898c508227ddf4bff4924e",
+        "01MASKGACTT3AXK7DWQRJ9KD0P": "b3:ea92f541004775e6abc1a591c56f31a33729902c72b37f35d0de4af18f58eca0",
+        "01MASKGACSC6WPTSAKTYYGDE4K": "b3:e0819f4036ae50e1ed3cd0307184310b286f591098e3ffcd5becefbc53873976",
+        "01MASKGACSSM3J2EVR7A10CJ38": "b3:d4f87ceb3ce8726059e5ccfd0415238eb821a9d9715f10d5021463eaa1965334",
+        "01MASKGACS19CQCTN8616H3P1P": "b3:686e580c1fcabacbfad31127c6bece1fa3802b9fd22ba3f031cc11f5b75f4d05",
+        "01MASKGACSXDK1KQFSEP9D7AJP": "b3:e9e997460dd3ff31d966194d047bf338755386e505d6d8df79351c396397c26f",
+        "01MASKGACSGWJ5BJ58TM7TQ9K2": "b3:188059c39547479243c833a7e606541004afcd6dd59ed8f59578d2d1400bcc0a",
+        "01MASKGACSWFZ006XE7YV65VMC": "b3:5ad50acea2d94348e04e7873eeaf0b27941a1146de7d19e3d5a01e57594ee0dd",
+        "01MASKGACS15CZ7KEBQ2Y70WDF": "b3:bc8bb38af7f983154acb8b80d6a37144245d72b976c981825ea82441bbf73daf",
+        "01MASKGACVW0AZ5SVQEEM0PTBS": "b3:606d072e4b173c66cc51ae099c27f6601de818a38929897d012cca7612e98663",
+        "01MASKGACV6V5JHY4XJR9MN7JJ": "b3:cfd71e8ab23922eedba743edcc5a7a96c00fc9b67672894463d90ed08a7d0154",
+        "01MASKGACVWYNKF0ZSG4RHKG9R": "b3:5ebe5f2da16bfe24e7a5b9fadf51dbc8681c8db6489f8df004e9e3b8a7590c72",
+        "01MASKGACVPZN2988P1ET8GQM9": "b3:9eff31c2342ccff4dc55ea3987721bb2c45f2f0ac64ed19eb83025f34383f141",
+        "01MASKGACVBPH6E8KA4F46XAK9": "b3:e4972bc5b04a305bc18faadb56d77712d3ba6033a526a8d777a5fd430a08ce69",
+        "01MASKGACVCE5Y41M8XMX2SSDK": "b3:65b5643512cd8beb8ae40ed62bdd12d19c4cab3341247151d5f60bb761708cb6",
+        "01MASKGACVPGNCYT8K99V7SSA6": "b3:63c0f99b462c64f7aa370821538d42aedfd85e74d7e7d75ccbe42a5c91fe6031",
+        "01MASKGACVQXY1VTFHDFATQAES": "b3:ee4bccafa44d6f1ecf1f9db2139860bef311b1b563360859c69f17d30d32d123"
+      },
+      "links": [
+        {
+          "kind": "github-pr",
+          "ref": "#91"
+        },
+        {
+          "kind": "doc",
+          "ref": "README.md"
+        }
+      ],
+      "commit": "78804dea54497372a249fb3ca41fc85f9ef201f8",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment",
+          "test",
+          "doc"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Renders an AI-generated video from Slop Machine with automatic aspect ratio reservation,\nanimated shimmer loading state, seamless looping, and structured API error reporting.\n\nSupports both pre-templated Buckets (`bucketId`) and multi-step Pipelines (`pipelineId` + `prompt`).\n\n```swift\n// Bucket mode\nSlopVideo(\nbucketId: \"my-video-bucket\",\naspectRatio: .landscape16x9,\nautoPlay: true,\nloop: true,\nmuted: true\n)\n\n// Pipeline mode\nSlopVideo(\npipelineId: \"pipe_live_abc123\",\nprompt: \"Drone shot of a cyberpunk city in rain\",\naspectRatio: .landscape16x9\n)\n```\n\n@version 1.7.0",
+  "docsAgainst": "b3:32fd642ad6428ca934cba9da2008bea9fdbfe4f778486d239f0fed5611899ddb",
+  "tests": [
+    {
+      "file": "packages/swift/Tests/SlopMachineTests/URLStabilityTests.swift",
+      "via": "static"
+    }
+  ]
+}

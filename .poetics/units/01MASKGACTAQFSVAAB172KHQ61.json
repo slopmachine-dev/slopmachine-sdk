@@ -1,0 +1,47 @@
+{
+  "uid": "01MASKGACTAQFSVAAB172KHQ61",
+  "kind": "type",
+  "framework": "none",
+  "name": "PipelineStepResult",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Core/SlopTypes.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:d157524b9523d387715909920e056f5d3d98501199b17e55532ebf3128d38faa",
+      "interfaceHash": "b3:b09bb7a0965d5d03eb466fad6b27ac011947105e9de9f2a8d909aec42f6b2fed",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Output details for an individual step within a completed `PipelineResult`.\n\n* feat(swift): add native Swift / SwiftUI SDK package with full React & Svelte parity",
+      "deps": {
+        "01MASKGACT2Q6S42AC2JGM0FXP": "b3:498b9bdf101d6158c2d51133ae505f0ee3c2db787e59c15a6f8306640d2ea205",
+        "01MASKGACTWSA574S78PYJA55R": "b3:541422468550720341853a6ae296fe0f4c7db13b545d846bf9cc6bd26546818c",
+        "01MASKGACTY00F6AJH69MJ8FRT": "b3:19519d555414efb11105123f2069fa062029fe919804177cd1a4ea4d8ba240b7"
+      },
+      "links": [
+        {
+          "kind": "github-pr",
+          "ref": "#91"
+        }
+      ],
+      "commit": "78804dea54497372a249fb3ca41fc85f9ef201f8",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Output details for an individual step within a completed `PipelineResult`.",
+  "docsAgainst": "b3:d157524b9523d387715909920e056f5d3d98501199b17e55532ebf3128d38faa"
+}

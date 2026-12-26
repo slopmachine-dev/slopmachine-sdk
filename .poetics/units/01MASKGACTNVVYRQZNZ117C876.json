@@ -1,0 +1,40 @@
+{
+  "uid": "01MASKGACTNVVYRQZNZ117C876",
+  "kind": "function",
+  "framework": "none",
+  "name": "SlopJSONValue.init(stringLiteral:)",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Core/SlopTypes.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:45a2c4e4f416f9a3d0f565c7affb4c0b77129644e81af3f45996077518b62028",
+      "interfaceHash": "b3:8d076b1cf7bae6d62e5e162d0c45503a2bcd6ddb67bfd94196279dd909926d2c",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "* feat(swift): add native Swift / SwiftUI SDK package with full React & Svelte parity",
+      "links": [
+        {
+          "kind": "github-pr",
+          "ref": "#91"
+        }
+      ],
+      "commit": "78804dea54497372a249fb3ca41fc85f9ef201f8",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "medium",
+        "sources": [
+          "commit"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "owner": "01MASKGACT2Q6S42AC2JGM0FXP"
+}

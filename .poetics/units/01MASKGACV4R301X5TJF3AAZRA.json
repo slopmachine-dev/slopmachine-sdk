@@ -1,0 +1,44 @@
+{
+  "uid": "01MASKGACV4R301X5TJF3AAZRA",
+  "kind": "function",
+  "framework": "none",
+  "name": "SlopAudio.init(options:autoPlay:loop:muted:controls:onGenerationError:)",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Views/SlopAudio.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:b1191142b18d7793cbb3ef2486e1461d3c58be76ccd8368ed1a7c795f5137e0e",
+      "interfaceHash": "b3:d6c4f3d462eb69897cfd28868cd60ac8790dc049923891ecbc2f1a8f5345adee",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "Creates a `SlopAudio` using the default shimmer loader and default error overlay.\n\nadd SlopAudio and SlopVector across core, React, Svelte, Swift, and docs",
+      "deps": {
+        "01MASKGACTEWA2RR9N5WKA3TQS": "b3:4000fec80b6cceff683dacab4367052780d8cd48d9402a17e9d251c079a2aa8d",
+        "01MASKGACSP3RFAG681QD51SCN": "b3:37e1b2e3317e97f8671c8fe0375fde1d274eaf1311d14efbb35b95c6f89fe944",
+        "01MASKGACV2F443ZQ88DDAKM2Y": "b3:e9cdc6c70df5ecd31ad9144461aea17d94ad295a47d5f2be10b40c990703b8c9",
+        "01MASKGACVWW78J0R9VVJZZNV0": "b3:d4256d7dbda2b7d379c4b2f85461be428074c3b01a6cdbcd735138da874ea876",
+        "01MASKGACVCETTMZ0VW0B5GJC3": "b3:878e157802422e053b9b498ab1abaa081d4823d49ee9da1075178af36d8e4dd4",
+        "01MASKGACVYZM0DRY9MQATYSAS": "b3:f1d1e4bc6cfa73f9f5d02972115a09e2942f49ba36b7c838bb1acc9c5750cac7",
+        "01MASKGACV6KJ00TMG00179A1A": "b3:273b69c884b16fe7d07852a2d70fde4b6c669db496b2e5e88e7b8d5d65f154a6"
+      },
+      "commit": "be46d554e73c2aebae44ab1271423f6212a4de73",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Creates a `SlopAudio` using the default shimmer loader and default error overlay.",
+  "docsAgainst": "b3:b1191142b18d7793cbb3ef2486e1461d3c58be76ccd8368ed1a7c795f5137e0e",
+  "owner": "01MASKGACVSPPW08MSFCMJGBKK"
+}

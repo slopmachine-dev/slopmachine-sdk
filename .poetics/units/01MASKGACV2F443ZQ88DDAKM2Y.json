@@ -1,0 +1,40 @@
+{
+  "uid": "01MASKGACV2F443ZQ88DDAKM2Y",
+  "kind": "function",
+  "framework": "none",
+  "name": "SlopAudio.init(options:autoPlay:loop:muted:controls:onGenerationError:loader:errorFallback:)",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Views/SlopAudio.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:e9cdc6c70df5ecd31ad9144461aea17d94ad295a47d5f2be10b40c990703b8c9",
+      "interfaceHash": "b3:701c450dad6e8ac806f340bd4819eb7dad98ac571205c1933a54e14db514e797",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "Creates a `SlopAudio` with custom `@ViewBuilder` loader and error fallback views.\n\nadd SlopAudio and SlopVector across core, React, Svelte, Swift, and docs",
+      "deps": {
+        "01MASKGACTEWA2RR9N5WKA3TQS": "b3:4000fec80b6cceff683dacab4367052780d8cd48d9402a17e9d251c079a2aa8d",
+        "01MASKGACSP3RFAG681QD51SCN": "b3:37e1b2e3317e97f8671c8fe0375fde1d274eaf1311d14efbb35b95c6f89fe944",
+        "01MASKGACVK51VMNQZQ175KETN": "b3:e3280a38d0fecb6df935bf67f54c91743bd81bab4939acd267342445c0e4d484"
+      },
+      "commit": "be46d554e73c2aebae44ab1271423f6212a4de73",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Creates a `SlopAudio` with custom `@ViewBuilder` loader and error fallback views.",
+  "docsAgainst": "b3:e9cdc6c70df5ecd31ad9144461aea17d94ad295a47d5f2be10b40c990703b8c9",
+  "owner": "01MASKGACVSPPW08MSFCMJGBKK"
+}
