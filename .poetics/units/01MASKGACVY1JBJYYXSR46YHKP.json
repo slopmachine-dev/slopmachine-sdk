@@ -1,0 +1,51 @@
+{
+  "uid": "01MASKGACVY1JBJYYXSR46YHKP",
+  "kind": "function",
+  "framework": "none",
+  "name": "SlopImage.init(options:alt:contentMode:onGenerationError:loader:)",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Views/SlopImage.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:1399292e036c55a290a707a472a1e633f2150753de3c01df9fbef8fadc227179",
+      "interfaceHash": "b3:0701bcd96aea2a24e08a2775036320f0becd710bdf800934ef59547e76d7af1c",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Creates a `SlopImage` with a custom `@ViewBuilder` loader and the default error overlay.\n\n* feat(swift): add native Swift / SwiftUI SDK package with full React & Svelte parity",
+      "deps": {
+        "01MASKGACTRN36D11HDKEMWT65": "b3:9f598a5b5e1550a0f90b7f0bf72bc1489da9c95aebe2c1632d9ac8cec8a5c537",
+        "01MASKGACVHRNFV2BTG011Z0FB": "b3:a755bb336c0c6607ecd1c01a790b8c322e001a9a98973788d48a1050db970354",
+        "01MASKGACSP3RFAG681QD51SCN": "b3:37e1b2e3317e97f8671c8fe0375fde1d274eaf1311d14efbb35b95c6f89fe944",
+        "01MASKGACVZ7E5AKD2K3T1G3WH": "b3:ba31b13e6c100bb6287572b74a22ca72dd8566a8df77610f133f78b9a152b329",
+        "01MASKGACVYZM0DRY9MQATYSAS": "b3:f1d1e4bc6cfa73f9f5d02972115a09e2942f49ba36b7c838bb1acc9c5750cac7",
+        "01MASKGACV6KJ00TMG00179A1A": "b3:273b69c884b16fe7d07852a2d70fde4b6c669db496b2e5e88e7b8d5d65f154a6"
+      },
+      "links": [
+        {
+          "kind": "github-pr",
+          "ref": "#91"
+        }
+      ],
+      "commit": "78804dea54497372a249fb3ca41fc85f9ef201f8",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Creates a `SlopImage` with a custom `@ViewBuilder` loader and the default error overlay.",
+  "docsAgainst": "b3:1399292e036c55a290a707a472a1e633f2150753de3c01df9fbef8fadc227179",
+  "owner": "01MASKGACVGFK2MM4KRX2Z898Y"
+}

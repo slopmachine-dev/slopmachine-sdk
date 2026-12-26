@@ -1,0 +1,41 @@
+{
+  "uid": "01MASKGACTZDP41H34T9ZPTEAT",
+  "kind": "type",
+  "framework": "none",
+  "name": "PipelineStepType",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Core/SlopTypes.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:6864a0488d71ae19c6d4ff40b3efad7e0d775bf714efb5577669616b6e30981d",
+      "interfaceHash": "b3:522dac8b891d95e1311aaf1dbfae96ebb0dec4b9a2d945c4d1d5838e93b50773",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "Supported Slop Machine pipeline step type identifiers.\n\nsupport panoramic aspect ratios and Nano Banana 3 image options",
+      "commit": "eb57d9d45bdf5094c1aafb34167c9dfe1ca01c7d",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment",
+          "test"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Supported Slop Machine pipeline step type identifiers.",
+  "docsAgainst": "b3:6864a0488d71ae19c6d4ff40b3efad7e0d775bf714efb5577669616b6e30981d",
+  "tests": [
+    {
+      "file": "packages/swift/Tests/SlopMachineTests/URLStabilityTests.swift",
+      "via": "static"
+    }
+  ]
+}

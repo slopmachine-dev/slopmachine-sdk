@@ -1,0 +1,54 @@
+{
+  "uid": "01MASKGACSP51ZBHEJPD4TF526",
+  "kind": "function",
+  "framework": "none",
+  "name": "preloadVideo(_:session:)",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Core/SlopClient.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:d79e7adaca630d2b435c43d453bf7dcb3eddf8c06c07b3b5ef821966b811334b",
+      "interfaceHash": "b3:29860b12c76f37ee7b318a1cf846ef8c1b6c52f240e4074d376f4ac9e90aec9a",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Preloads a video from Slop Machine by warming the backend generation cache and `AVURLAsset` metadata.\n\n- Parameters:\n- options: Configuration options for the video generation.\n- session: The `URLSession` to use (defaults to `.shared`).\n\n* feat(swift): add native Swift / SwiftUI SDK package with full React & Svelte parity",
+      "deps": {
+        "01MASKGACT3VBP6D9W6KV9208Z": "b3:cb0d0bc46281346648d96c79f4998b50f1c104484eabaaba81282206fe3a5755",
+        "01MASKGACVTKCHRH9F7KCFVQV5": "b3:35d2b21a4d501d566b979e3548a0bffd838f65114daa35dde5b686fc4bdb991f",
+        "01MASKGACSBV7DFESGEGSFBKBK": "b3:bc70f9abe32bbbab6c2d22d65351a60f1bb44d5b5dace34828d2b12dbb73bad6"
+      },
+      "links": [
+        {
+          "kind": "github-pr",
+          "ref": "#91"
+        }
+      ],
+      "commit": "78804dea54497372a249fb3ca41fc85f9ef201f8",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment",
+          "test"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Preloads a video from Slop Machine by warming the backend generation cache and `AVURLAsset` metadata.\n\n- Parameters:\n- options: Configuration options for the video generation.\n- session: The `URLSession` to use (defaults to `.shared`).",
+  "docsAgainst": "b3:d79e7adaca630d2b435c43d453bf7dcb3eddf8c06c07b3b5ef821966b811334b",
+  "tests": [
+    {
+      "file": "packages/swift/Tests/SlopMachineTests/NetworkAndMonitorTests.swift",
+      "via": "static"
+    }
+  ]
+}

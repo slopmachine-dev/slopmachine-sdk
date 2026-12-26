@@ -1,0 +1,51 @@
+{
+  "uid": "01MASKGACVX5WBGD12VRC26ZAN",
+  "kind": "function",
+  "framework": "none",
+  "name": "SlopImage.init(options:alt:contentMode:onGenerationError:errorFallback:)",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Views/SlopImage.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:6f58ddfa07321120d979213cdb2aaddafbd46b660bdd6e906dc8d9366fb64719",
+      "interfaceHash": "b3:6b25eed0c65889e33213c8311b048459300261979d90d1c075644e3849d63156",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Creates a `SlopImage` with the default shimmer loader and a custom `@ViewBuilder` error fallback.\n\n* feat(swift): add native Swift / SwiftUI SDK package with full React & Svelte parity",
+      "deps": {
+        "01MASKGACTRN36D11HDKEMWT65": "b3:9f598a5b5e1550a0f90b7f0bf72bc1489da9c95aebe2c1632d9ac8cec8a5c537",
+        "01MASKGACVHRNFV2BTG011Z0FB": "b3:a755bb336c0c6607ecd1c01a790b8c322e001a9a98973788d48a1050db970354",
+        "01MASKGACSP3RFAG681QD51SCN": "b3:37e1b2e3317e97f8671c8fe0375fde1d274eaf1311d14efbb35b95c6f89fe944",
+        "01MASKGACVZ7E5AKD2K3T1G3WH": "b3:ba31b13e6c100bb6287572b74a22ca72dd8566a8df77610f133f78b9a152b329",
+        "01MASKGACVWW78J0R9VVJZZNV0": "b3:d4256d7dbda2b7d379c4b2f85461be428074c3b01a6cdbcd735138da874ea876",
+        "01MASKGACVCETTMZ0VW0B5GJC3": "b3:878e157802422e053b9b498ab1abaa081d4823d49ee9da1075178af36d8e4dd4"
+      },
+      "links": [
+        {
+          "kind": "github-pr",
+          "ref": "#91"
+        }
+      ],
+      "commit": "78804dea54497372a249fb3ca41fc85f9ef201f8",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Creates a `SlopImage` with the default shimmer loader and a custom `@ViewBuilder` error fallback.",
+  "docsAgainst": "b3:6f58ddfa07321120d979213cdb2aaddafbd46b660bdd6e906dc8d9366fb64719",
+  "owner": "01MASKGACVGFK2MM4KRX2Z898Y"
+}

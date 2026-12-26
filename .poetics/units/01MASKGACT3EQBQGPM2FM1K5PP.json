@@ -1,0 +1,50 @@
+{
+  "uid": "01MASKGACT3EQBQGPM2FM1K5PP",
+  "kind": "function",
+  "framework": "none",
+  "name": "RateResultOptions.init(apiKey:apiBaseUrl:)",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Core/SlopTypes.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:c4f5400cf494c975c70d320ac013788003a374f02a47800c2d2194aaffba7dcd",
+      "interfaceHash": "b3:40134736f427204c4aa56a13aebca07f9ee2ddb65f97e357a7ec303b8b0b6f68",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Creates a new `RateResultOptions` configuration.\n\n* feat(swift): add native Swift / SwiftUI SDK package with full React & Svelte parity",
+      "links": [
+        {
+          "kind": "github-pr",
+          "ref": "#91"
+        }
+      ],
+      "commit": "78804dea54497372a249fb3ca41fc85f9ef201f8",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment",
+          "test"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Creates a new `RateResultOptions` configuration.",
+  "docsAgainst": "b3:c4f5400cf494c975c70d320ac013788003a374f02a47800c2d2194aaffba7dcd",
+  "owner": "01MASKGACTHE7RZWMZ1B7H915F",
+  "tests": [
+    {
+      "file": "packages/swift/Tests/SlopMachineTests/NetworkAndMonitorTests.swift",
+      "via": "static"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "uid": "01MASKGACTVZCNDMQ14FE0JS6R",
+  "kind": "type",
+  "framework": "none",
+  "name": "ImageFontStyle",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Core/SlopTypes.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:c1c578e973f635585e5a95819d8c825b7154f070a7a17383a7d66ed1d87c5114",
+      "interfaceHash": "b3:32eb4a13e64c1808d20e1fce7086c030c1ca4c6c8fec51697a9684e3b36de324",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "Font style directive for typography rendered inside generated images.\n\nsupport panoramic aspect ratios and Nano Banana 3 image options",
+      "commit": "eb57d9d45bdf5094c1aafb34167c9dfe1ca01c7d",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Font style directive for typography rendered inside generated images.",
+  "docsAgainst": "b3:c1c578e973f635585e5a95819d8c825b7154f070a7a17383a7d66ed1d87c5114"
+}

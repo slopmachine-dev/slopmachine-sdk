@@ -1,0 +1,32 @@
+{
+  "uid": "01MASKGACT5S3159TSSRQ1W6CX",
+  "kind": "function",
+  "framework": "none",
+  "name": "ImageFontWeight.init(stringLiteral:)",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Core/SlopTypes.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:45a2c4e4f416f9a3d0f565c7affb4c0b77129644e81af3f45996077518b62028",
+      "interfaceHash": "b3:8d076b1cf7bae6d62e5e162d0c45503a2bcd6ddb67bfd94196279dd909926d2c",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "support panoramic aspect ratios and Nano Banana 3 image options",
+      "commit": "eb57d9d45bdf5094c1aafb34167c9dfe1ca01c7d",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "medium",
+        "sources": [
+          "commit"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "owner": "01MASKGACT6JV2VJ770DK74XAK"
+}

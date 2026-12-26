@@ -1,0 +1,34 @@
+{
+  "uid": "01MASKGACTAY5WD52TD6KC0927",
+  "kind": "type",
+  "framework": "none",
+  "name": "DepthPerceptionMode",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Core/SlopTypes.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:8c73a6d3d930d06620de24d5836fc6beb69d4da040716aaaa486a5e184725143",
+      "interfaceHash": "b3:0701448cf215ba869adb80225cc2c0c4f86579f0a21ffabb05677399005f9368",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "Depth estimation mode for `depth_map` perception steps.\n\nsupport panoramic aspect ratios and Nano Banana 3 image options",
+      "commit": "eb57d9d45bdf5094c1aafb34167c9dfe1ca01c7d",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Depth estimation mode for `depth_map` perception steps.",
+  "docsAgainst": "b3:8c73a6d3d930d06620de24d5836fc6beb69d4da040716aaaa486a5e184725143"
+}

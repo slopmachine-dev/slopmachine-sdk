@@ -1,0 +1,46 @@
+{
+  "uid": "01MASKGACTVA1F3FE8PP13QHF2",
+  "kind": "function",
+  "framework": "none",
+  "name": "SlopVariableValue.stringValue",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Core/SlopTypes.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:72c53f718e4f31abebfae6c41439304e93ffd37fb6c4c99cc51a74b85dbcab41",
+      "interfaceHash": "b3:c372d4b13765f9609b9408f7fe52f0cc81c081f522f907a2e4a9a33b595e5339",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Plain string representation used for prompt interpolation (`nil` when `.null`).\n\n* feat(swift): add native Swift / SwiftUI SDK package with full React & Svelte parity",
+      "deps": {
+        "01MASKGACVC3AGK4Z1ENYVGE9D": "b3:468d98beaf9c5a2c3b719c4afa8c50e935556593f941a49004baf2170558a958"
+      },
+      "links": [
+        {
+          "kind": "github-pr",
+          "ref": "#91"
+        }
+      ],
+      "commit": "78804dea54497372a249fb3ca41fc85f9ef201f8",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Plain string representation used for prompt interpolation (`nil` when `.null`).",
+  "docsAgainst": "b3:72c53f718e4f31abebfae6c41439304e93ffd37fb6c4c99cc51a74b85dbcab41",
+  "owner": "01MASKGACT9D1RWZA4TRXBW6DR"
+}

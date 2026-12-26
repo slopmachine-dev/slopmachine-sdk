@@ -1,0 +1,34 @@
+{
+  "uid": "01MASKGACVFMPBXVFHRXVGFTH4",
+  "kind": "function",
+  "framework": "none",
+  "name": "serializeFontDirectives(_:)",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Core/SlopURLBuilder.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:05c8fab8b3612eff1fc518084b74c49ddf2e50490447c7f7e790f00860134493",
+      "interfaceHash": "b3:ae1c0300af10a74bcd91b77932bf494907fb341f4753f3a23e57db1d67e21be2",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "support panoramic aspect ratios and Nano Banana 3 image options",
+      "deps": {
+        "01MASKGACT8T23D2PCAVGH2P26": "b3:eea9196c287557548dececd367fc95e5e6fc323e86943cb91007f44e083bc333"
+      },
+      "commit": "eb57d9d45bdf5094c1aafb34167c9dfe1ca01c7d",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "medium",
+        "sources": [
+          "commit"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ]
+}

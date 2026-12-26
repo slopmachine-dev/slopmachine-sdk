@@ -1,0 +1,62 @@
+{
+  "uid": "01MASKGACSJ9Q5S9NZ6SHCNGCK",
+  "kind": "function",
+  "framework": "none",
+  "name": "executePipeline(_:session:)",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Core/SlopClient.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:41bcebaff9ab921930ba1c23a8ecb2bccc85b01a27e33c58ac5517442a1fbe92",
+      "interfaceHash": "b3:f1700dbdc2bfed912ef6b7ea6369fcbce65b2ef04c10aa8158738515c5b3b88b",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Executes a Slop Machine multi-step Pipeline programmatically and returns the full typed `PipelineResult` payload.\n\n- Parameters:\n- options: Execution parameters including `pipelineId` and optional runtime `prompt`, `variables`, and `metadata`.\n- session: The `URLSession` to use (defaults to `.shared`).\n- Returns: The completed `PipelineResult` document.\n\n* feat(swift): add native Swift / SwiftUI SDK package with full React & Svelte parity",
+      "deps": {
+        "01MASKGACTX2JEF5J3SWTKYK9B": "b3:9ccbcc4c31e7a14ab36c0382dbaad94277ffc4a0471351c72d5e046356cbd875",
+        "01MASKGACTCA4J02QEE7N19KY7": "b3:0ca6e37a3f712980120821f95756d0a6a9186c83cdfbfac0828a5e96a6fa8155",
+        "01MASKGACV2B72N1CQX8C0Q81W": "b3:bfc8a70eddb4fc19378784361c1b83d63fa80a5b177253d3484af0068eb16ede",
+        "01MASKGACSP3RFAG681QD51SCN": "b3:37e1b2e3317e97f8671c8fe0375fde1d274eaf1311d14efbb35b95c6f89fe944",
+        "01MASKGACS8VEE77519JF537VT": "b3:f8016647c562a9a4d83150a3d4a6d40f04a10f0fdbf12aa055639ef699eb7132",
+        "01MASKGACT2Q6S42AC2JGM0FXP": "b3:498b9bdf101d6158c2d51133ae505f0ee3c2db787e59c15a6f8306640d2ea205",
+        "01MASKGACTK76BH5NND24N02XF": "b3:f314db74c7cd47bbd716465714fa98725495e948c6db763417d66977268b588c",
+        "01MASKGACTK2BNFAJY5NJGE7MR": "b3:60db6d1980c5ac49b00de72ffbd5f67962dfd441405e2024763259076450bd0b",
+        "01MASKGACV3CDFW6M62FD588VF": "b3:0a7b8354ce36104c6705cef3626c5b9a4d633c2f6832bb10e49129793e8f9c1c",
+        "01MASKGACSBMJBSHK9R0XTRBST": "b3:a5f748bc7457d9eed6aa53996c0f167fd2765ffdb7806386594d59c0560bd461",
+        "01MASKGACS2V9ZZW1E3W9ZF732": "b3:a4d05a8a5c64402e1cda607e1156189393b7ee28dba7d9a11e404082d5dd6b6e"
+      },
+      "links": [
+        {
+          "kind": "github-pr",
+          "ref": "#91"
+        }
+      ],
+      "commit": "78804dea54497372a249fb3ca41fc85f9ef201f8",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment",
+          "test"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Executes a Slop Machine multi-step Pipeline programmatically and returns the full typed `PipelineResult` payload.\n\n- Parameters:\n- options: Execution parameters including `pipelineId` and optional runtime `prompt`, `variables`, and `metadata`.\n- session: The `URLSession` to use (defaults to `.shared`).\n- Returns: The completed `PipelineResult` document.",
+  "docsAgainst": "b3:41bcebaff9ab921930ba1c23a8ecb2bccc85b01a27e33c58ac5517442a1fbe92",
+  "tests": [
+    {
+      "file": "packages/swift/Tests/SlopMachineTests/NetworkAndMonitorTests.swift",
+      "via": "static"
+    }
+  ]
+}

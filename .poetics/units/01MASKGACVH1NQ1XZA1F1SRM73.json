@@ -1,0 +1,44 @@
+{
+  "uid": "01MASKGACVH1NQ1XZA1F1SRM73",
+  "kind": "function",
+  "framework": "none",
+  "name": "SlopAudio.init(bucketId:pipelineId:siloId:prompt:metadata:version:resultId:audioSubtype:voice:genre:duration:negativePrompt:model:variables:baseUrl:original:attachments:autoPlay:loop:muted:controls:onGenerationError:loader:errorFallback:)",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Views/SlopAudio.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:b978e71d129ea87822edb7d7659c3b97ae758ffd24b984d9d7a8cefea8ffefc4",
+      "interfaceHash": "b3:8d1e4771c9c3ec7c40f7d0ac85b6b5c54e467622c45b03f589096fb2af24ec94",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "Creates a `SlopAudio` using direct parameters with custom `@ViewBuilder` loader and error fallback views.\n\nadd SlopAudio and SlopVector across core, React, Svelte, Swift, and docs",
+      "deps": {
+        "01MASKGACTK76BH5NND24N02XF": "b3:f314db74c7cd47bbd716465714fa98725495e948c6db763417d66977268b588c",
+        "01MASKGACTCNZQGR44VV09401V": "b3:4b9ea90c6587b4bf55b474949d9004e239494bf4f4550b3ad57d9dbc7129b138",
+        "01MASKGACTWEBG9RYHEMQPDFTP": "b3:fa162bc30fb6824c1c561e66c92731503383cdfc7c41f54b4eeafebb823c2a8d",
+        "01MASKGACSP3RFAG681QD51SCN": "b3:37e1b2e3317e97f8671c8fe0375fde1d274eaf1311d14efbb35b95c6f89fe944",
+        "01MASKGACV2F443ZQ88DDAKM2Y": "b3:e9cdc6c70df5ecd31ad9144461aea17d94ad295a47d5f2be10b40c990703b8c9",
+        "01MASKGACTEWA2RR9N5WKA3TQS": "b3:4000fec80b6cceff683dacab4367052780d8cd48d9402a17e9d251c079a2aa8d",
+        "01MASKGACTFBT7DJV64T8C5X3J": "b3:f34e613c719771378d2558f4dd3de4d199d705ecc7e19023a9d9d52833809eb2"
+      },
+      "commit": "be46d554e73c2aebae44ab1271423f6212a4de73",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Creates a `SlopAudio` using direct parameters with custom `@ViewBuilder` loader and error fallback views.",
+  "docsAgainst": "b3:b978e71d129ea87822edb7d7659c3b97ae758ffd24b984d9d7a8cefea8ffefc4",
+  "owner": "01MASKGACVSPPW08MSFCMJGBKK"
+}

@@ -1,0 +1,44 @@
+{
+  "uid": "01MASKGACVBMPAN3XXA8NHR74X",
+  "kind": "function",
+  "framework": "none",
+  "name": "buildSandboxedVectorHtml(data:contentMode:)",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Views/SlopVector.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:4d92eeec414e4d6641b36bc74a436bdb1cf58c8dcb079d29088d4b854f79ab39",
+      "interfaceHash": "b3:04ad169771465ceaf574e663b6bc28c18776fda5d017cacf76aacf31858afa51",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "Builds the HTML document loaded into `WKWebView` by `SlopVector`.\n\nPrefers sanitized inline `<svg>` markup so externalized Cloud Storage `<image href=\"https://...\">`\nraster layers render natively instead of being blocked inside `<img src=\"data:image/svg+xml;...\">`.\n\nsupport panoramic aspect ratios and Nano Banana 3 image options",
+      "deps": {
+        "01MASKGACVXD1HTE0MJKXHKBN5": "b3:c93c8a46b69444361df4855f378b8385735d41908ebee6384a9495d17ba08c86"
+      },
+      "commit": "eb57d9d45bdf5094c1aafb34167c9dfe1ca01c7d",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment",
+          "test"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Builds the HTML document loaded into `WKWebView` by `SlopVector`.\n\nPrefers sanitized inline `<svg>` markup so externalized Cloud Storage `<image href=\"https://...\">`\nraster layers render natively instead of being blocked inside `<img src=\"data:image/svg+xml;...\">`.",
+  "docsAgainst": "b3:4d92eeec414e4d6641b36bc74a436bdb1cf58c8dcb079d29088d4b854f79ab39",
+  "tests": [
+    {
+      "file": "packages/swift/Tests/SlopMachineTests/URLStabilityTests.swift",
+      "via": "static"
+    }
+  ]
+}

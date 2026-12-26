@@ -1,0 +1,35 @@
+{
+  "uid": "01MASKGACTDT4EJ6RYFTQV9GJY",
+  "kind": "function",
+  "framework": "none",
+  "name": "ImageUpscaleStepConfig.init(targetSize:imageSize:)",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Core/SlopTypes.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:4af01e91e1574a2d8b9a5d10b529c714d38248ea48fff00d4c749642ef9f6322",
+      "interfaceHash": "b3:d7c7761bf373e494f8b8add480f204f0d6fb56e8bf80c15102c90aec0c0b66e0",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "support panoramic aspect ratios and Nano Banana 3 image options",
+      "deps": {
+        "01MASKGACTW0G5GC0WP2EHSH4N": "b3:db160db48e06ad8f33f62824e7162c9eee5fedf8c4247d72ab74f9fcbe7205e7"
+      },
+      "commit": "eb57d9d45bdf5094c1aafb34167c9dfe1ca01c7d",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "medium",
+        "sources": [
+          "commit"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "owner": "01MASKGACTVRHK4EC1B1XM6F00"
+}

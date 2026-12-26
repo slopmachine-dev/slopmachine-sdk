@@ -1,0 +1,76 @@
+{
+  "uid": "01MASKGACVGFK2MM4KRX2Z898Y",
+  "kind": "component",
+  "framework": "swiftui",
+  "name": "SlopImage",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Views/SlopImage.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:c6c41c164f4a4a3aaf4a306d001df2cc943ac673ef8b07ca27752a9bbff10268",
+      "interfaceHash": "b3:3bdb42f04c4c292b6dfe4755087ba7b59086f4ee6a7ca401d26c1b03cacd8083",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Renders an AI-generated image from Slop Machine with automatic aspect ratio reservation,\nanimated shimmer loading state, and structured API error reporting.\n\nSupports both pre-templated Buckets (`bucketId`) and multi-step Pipelines (`pipelineId` + `prompt`).\n\n```swift\n// Bucket mode\nSlopImage(\nbucketId: \"my-avatar-bucket\",\naspectRatio: .square,\nvariables: [\"theme\": \"cyberpunk\"]\n)\n\n// Pipeline mode with custom loader and error fallback\nSlopImage(\npipelineId: \"pipe_live_abc123\",\nprompt: \"1960s retro robot eating pizza on Mars\",\naspectRatio: .landscape16x9\n) {\nProgressView(\"Generating scene...\")\n} errorFallback: { error in\nText(\"Failed: \\(error.message)\")\n}\n```\n\n@version 1.7.0\n\n* feat(swift): add native Swift / SwiftUI SDK package with full React & Svelte parity",
+      "deps": {
+        "01MASKGACTRN36D11HDKEMWT65": "b3:9f598a5b5e1550a0f90b7f0bf72bc1489da9c95aebe2c1632d9ac8cec8a5c537",
+        "01MASKGACSP3RFAG681QD51SCN": "b3:37e1b2e3317e97f8671c8fe0375fde1d274eaf1311d14efbb35b95c6f89fe944",
+        "01MASKGACVGNMJPESERTR0S86T": "b3:bb4938890c6718f54b1134bfe5f1ab557e84121db21f81dac26cb84f15bc6d85",
+        "01MASKGACT5B0V314YR4XA3RTV": "b3:7a4db276c93624705867d13547841ce4ee495655319ad86e26800754a518a52c",
+        "01MASKGACSC6WPTSAKTYYGDE4K": "b3:e0819f4036ae50e1ed3cd0307184310b286f591098e3ffcd5becefbc53873976",
+        "01MASKGACSSM3J2EVR7A10CJ38": "b3:d4f87ceb3ce8726059e5ccfd0415238eb821a9d9715f10d5021463eaa1965334",
+        "01MASKGACS19CQCTN8616H3P1P": "b3:686e580c1fcabacbfad31127c6bece1fa3802b9fd22ba3f031cc11f5b75f4d05",
+        "01MASKGACSXDK1KQFSEP9D7AJP": "b3:e9e997460dd3ff31d966194d047bf338755386e505d6d8df79351c396397c26f",
+        "01MASKGACSGWJ5BJ58TM7TQ9K2": "b3:188059c39547479243c833a7e606541004afcd6dd59ed8f59578d2d1400bcc0a",
+        "01MASKGACSWFZ006XE7YV65VMC": "b3:5ad50acea2d94348e04e7873eeaf0b27941a1146de7d19e3d5a01e57594ee0dd",
+        "01MASKGACVE5HAF1WHK7YY28TG": "b3:789b34d1cfc2b6f286a66f480a583f7e76f4f2ba71f233415ebbb864b8528c78",
+        "01MASKGACS15CZ7KEBQ2Y70WDF": "b3:bc8bb38af7f983154acb8b80d6a37144245d72b976c981825ea82441bbf73daf",
+        "01MASKGACVZ7E5AKD2K3T1G3WH": "b3:ba31b13e6c100bb6287572b74a22ca72dd8566a8df77610f133f78b9a152b329",
+        "01MASKGACV445JCXT8NT6S34SD": "b3:37447b599666cc559dfb66d830ef3aade39747436475d785e0b24e2c68adea49",
+        "01MASKGACVJCER7HD0WKPDDWSY": "b3:dc69d4efb74465d8e842c5098b05eb86f233c8cd55a270e220e65b4e76521269",
+        "01MASKGACV4DBZ8CJ1KWVW33QT": "b3:8009e72b0df5e8a40c954ae696df8a168cd8354ff207b17066ee3aa5f18574d9",
+        "01MASKGACVY1JBJYYXSR46YHKP": "b3:1399292e036c55a290a707a472a1e633f2150753de3c01df9fbef8fadc227179",
+        "01MASKGACVFQCHRH5EFBGA4PX2": "b3:4fb7294024d26b27a96b9df14cb99a89b1524c4ded180022de9efd7e7b2c26ff",
+        "01MASKGACVX5WBGD12VRC26ZAN": "b3:6f58ddfa07321120d979213cdb2aaddafbd46b660bdd6e906dc8d9366fb64719",
+        "01MASKGACVH9YBQHBTGEP3VDA8": "b3:43c439b577d53d682d60117c2ff3d941a9222befddac4282e6540d18cec48a56"
+      },
+      "links": [
+        {
+          "kind": "github-pr",
+          "ref": "#91"
+        },
+        {
+          "kind": "doc",
+          "ref": "README.md"
+        }
+      ],
+      "commit": "78804dea54497372a249fb3ca41fc85f9ef201f8",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment",
+          "test",
+          "doc"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Renders an AI-generated image from Slop Machine with automatic aspect ratio reservation,\nanimated shimmer loading state, and structured API error reporting.\n\nSupports both pre-templated Buckets (`bucketId`) and multi-step Pipelines (`pipelineId` + `prompt`).\n\n```swift\n// Bucket mode\nSlopImage(\nbucketId: \"my-avatar-bucket\",\naspectRatio: .square,\nvariables: [\"theme\": \"cyberpunk\"]\n)\n\n// Pipeline mode with custom loader and error fallback\nSlopImage(\npipelineId: \"pipe_live_abc123\",\nprompt: \"1960s retro robot eating pizza on Mars\",\naspectRatio: .landscape16x9\n) {\nProgressView(\"Generating scene...\")\n} errorFallback: { error in\nText(\"Failed: \\(error.message)\")\n}\n```\n\n@version 1.7.0",
+  "docsAgainst": "b3:c6c41c164f4a4a3aaf4a306d001df2cc943ac673ef8b07ca27752a9bbff10268",
+  "tests": [
+    {
+      "file": "packages/swift/Tests/SlopMachineTests/URLStabilityTests.swift",
+      "via": "static"
+    }
+  ]
+}

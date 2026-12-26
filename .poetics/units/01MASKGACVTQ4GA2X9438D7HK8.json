@@ -1,0 +1,52 @@
+{
+  "uid": "01MASKGACVTQ4GA2X9438D7HK8",
+  "kind": "function",
+  "framework": "none",
+  "name": "serializeNumber(_:)",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Core/SlopURLBuilder.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:3020119db1b97610d4ba7e1850e1d20a83e2af701c98bdaebb94c6fd54ced55f",
+      "interfaceHash": "b3:9f0dc6c19918dfcae55844a06ce5fe5a63395b6d20fe249d3a03de505d8df3a3",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Serializes a `Double` exactly like `JSON.stringify` (non-finite values become `null`).\n\n* feat(swift): add native Swift / SwiftUI SDK package with full React & Svelte parity",
+      "deps": {
+        "01MASKGACVC3AGK4Z1ENYVGE9D": "b3:468d98beaf9c5a2c3b719c4afa8c50e935556593f941a49004baf2170558a958"
+      },
+      "links": [
+        {
+          "kind": "github-pr",
+          "ref": "#91"
+        }
+      ],
+      "commit": "78804dea54497372a249fb3ca41fc85f9ef201f8",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment",
+          "test"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Serializes a `Double` exactly like `JSON.stringify` (non-finite values become `null`).",
+  "docsAgainst": "b3:3020119db1b97610d4ba7e1850e1d20a83e2af701c98bdaebb94c6fd54ced55f",
+  "tests": [
+    {
+      "file": "packages/swift/Tests/SlopMachineTests/URLStabilityTests.swift",
+      "via": "static"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "uid": "01MASKGACTHMM853TNCNN79S33",
+  "kind": "function",
+  "framework": "none",
+  "name": "PipelineResult.steps",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Core/SlopTypes.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:76e2db379963cc31d51a5992d7f422391e46412080c79b0a0fd2c1ded66b02ec",
+      "interfaceHash": "b3:81aac6443904b81bd949e29b80a81a9b3486d75ad5dd1fd3aea1aa13ff3454b8",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "Dictionary of step results keyed by both `stepId` and `outputKey` (when present)\nfor direct multi-output lookup (e.g. `result.steps[\"decomp\"]?.backgroundUrl`).\n\nsupport panoramic aspect ratios and Nano Banana 3 image options",
+      "deps": {
+        "01MASKGACTAQFSVAAB172KHQ61": "b3:d157524b9523d387715909920e056f5d3d98501199b17e55532ebf3128d38faa"
+      },
+      "commit": "eb57d9d45bdf5094c1aafb34167c9dfe1ca01c7d",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Dictionary of step results keyed by both `stepId` and `outputKey` (when present)\nfor direct multi-output lookup (e.g. `result.steps[\"decomp\"]?.backgroundUrl`).",
+  "docsAgainst": "b3:76e2db379963cc31d51a5992d7f422391e46412080c79b0a0fd2c1ded66b02ec",
+  "owner": "01MASKGACTCA4J02QEE7N19KY7"
+}

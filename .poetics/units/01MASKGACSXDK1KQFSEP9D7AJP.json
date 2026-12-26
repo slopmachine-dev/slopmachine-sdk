@@ -1,0 +1,54 @@
+{
+  "uid": "01MASKGACSXDK1KQFSEP9D7AJP",
+  "kind": "function",
+  "framework": "none",
+  "name": "RenderUrlMonitor.mediaFailed(_:fallbackMessage:)",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Core/RenderUrlMonitor.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:e9e997460dd3ff31d966194d047bf338755386e505d6d8df79351c396397c26f",
+      "interfaceHash": "b3:6c16eb82321292d97298630988107b87a8ba97bc68e0de38084bbc37e4dae710",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Called when the image or video view fails to load `url`.\n\nAwaits the shared URL check so the API's error message and HTTP `status` are reported\nwhen available, falling back to `SlopMachineError(fallbackMessage)`.\n\n* feat(swift): add native Swift / SwiftUI SDK package with full React & Svelte parity",
+      "deps": {
+        "01MASKGACSP3RFAG681QD51SCN": "b3:37e1b2e3317e97f8671c8fe0375fde1d274eaf1311d14efbb35b95c6f89fe944",
+        "01MASKGACS8VEE77519JF537VT": "b3:f8016647c562a9a4d83150a3d4a6d40f04a10f0fdbf12aa055639ef699eb7132"
+      },
+      "links": [
+        {
+          "kind": "github-pr",
+          "ref": "#91"
+        }
+      ],
+      "commit": "78804dea54497372a249fb3ca41fc85f9ef201f8",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment",
+          "test"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Called when the image or video view fails to load `url`.\n\nAwaits the shared URL check so the API's error message and HTTP `status` are reported\nwhen available, falling back to `SlopMachineError(fallbackMessage)`.",
+  "docsAgainst": "b3:e9e997460dd3ff31d966194d047bf338755386e505d6d8df79351c396397c26f",
+  "owner": "01MASKGACSC6WPTSAKTYYGDE4K",
+  "tests": [
+    {
+      "file": "packages/swift/Tests/SlopMachineTests/NetworkAndMonitorTests.swift",
+      "via": "static"
+    }
+  ]
+}

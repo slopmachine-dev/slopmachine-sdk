@@ -1,0 +1,47 @@
+{
+  "uid": "01MASKGACV9XP8PFZ3NP6WKSRJ",
+  "kind": "function",
+  "framework": "none",
+  "name": "UploadedAttachment.init(url:)",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Core/SlopTypes.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:2ee55cd92a9626b054dda4c29f2c4a125385f4225446bf5a17b279a535dc0460",
+      "interfaceHash": "b3:b82676dea3f1e21da95ec37170ceb7414310924c2b0070d4769c11ecb4badb56",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "* feat(swift): add native Swift / SwiftUI SDK package with full React & Svelte parity",
+      "links": [
+        {
+          "kind": "github-pr",
+          "ref": "#91"
+        }
+      ],
+      "commit": "78804dea54497372a249fb3ca41fc85f9ef201f8",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "medium",
+        "sources": [
+          "commit",
+          "test"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "owner": "01MASKGACTB8XXYH7V4G7MDSNV",
+  "tests": [
+    {
+      "file": "packages/swift/Tests/SlopMachineTests/NetworkAndMonitorTests.swift",
+      "via": "static"
+    }
+  ]
+}

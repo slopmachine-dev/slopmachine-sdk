@@ -1,0 +1,57 @@
+{
+  "uid": "01MASKGACTCA4J02QEE7N19KY7",
+  "kind": "type",
+  "framework": "none",
+  "name": "PipelineResult",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Core/SlopTypes.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:0ca6e37a3f712980120821f95756d0a6a9186c83cdfbfac0828a5e96a6fa8155",
+      "interfaceHash": "b3:61658620b8a812d0c609907284ed8c0340dc985e7661542c390fa08a580ed14b",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Complete typed result document returned by `executePipeline`.\n\n* feat(swift): add native Swift / SwiftUI SDK package with full React & Svelte parity",
+      "deps": {
+        "01MASKGACT2Q6S42AC2JGM0FXP": "b3:498b9bdf101d6158c2d51133ae505f0ee3c2db787e59c15a6f8306640d2ea205",
+        "01MASKGACT06XTB37Z7HV02826": "b3:e19400a566d0c78ed51841fc70fc1d035ca81b9516ad47ca9121c6facea861b3",
+        "01MASKGACTAQFSVAAB172KHQ61": "b3:d157524b9523d387715909920e056f5d3d98501199b17e55532ebf3128d38faa",
+        "01MASKGACTK76BH5NND24N02XF": "b3:f314db74c7cd47bbd716465714fa98725495e948c6db763417d66977268b588c",
+        "01MASKGACTHMM853TNCNN79S33": "b3:76e2db379963cc31d51a5992d7f422391e46412080c79b0a0fd2c1ded66b02ec",
+        "01MASKGACTBBY6HEYMVHJYZEKM": "b3:e8e5fc94c64a496bf4b529b104315df2c2f6442755e6c007795175661dc53af6"
+      },
+      "links": [
+        {
+          "kind": "github-pr",
+          "ref": "#91"
+        }
+      ],
+      "commit": "78804dea54497372a249fb3ca41fc85f9ef201f8",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment",
+          "test"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Complete typed result document returned by `executePipeline`.",
+  "docsAgainst": "b3:0ca6e37a3f712980120821f95756d0a6a9186c83cdfbfac0828a5e96a6fa8155",
+  "tests": [
+    {
+      "file": "packages/swift/Tests/SlopMachineTests/URLStabilityTests.swift",
+      "via": "static"
+    }
+  ]
+}

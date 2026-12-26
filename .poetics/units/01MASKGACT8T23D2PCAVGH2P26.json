@@ -1,0 +1,46 @@
+{
+  "uid": "01MASKGACT8T23D2PCAVGH2P26",
+  "kind": "type",
+  "framework": "none",
+  "name": "ImageFontDirective",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Core/SlopTypes.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:eea9196c287557548dececd367fc95e5e6fc323e86943cb91007f44e083bc333",
+      "interfaceHash": "b3:8b18d3159508a6a4d47b2a038c5a39c3b524764c1e2d63779facfb11a66ba0a2",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "Named typography directive for Nano Banana 3 image generation and editing.\n\nsupport panoramic aspect ratios and Nano Banana 3 image options",
+      "deps": {
+        "01MASKGACT6JV2VJ770DK74XAK": "b3:bdecf10153a53fc5d145f34fb6c36a7dc23ba4d6319c838e6c16df77e173da72",
+        "01MASKGACTVZCNDMQ14FE0JS6R": "b3:c1c578e973f635585e5a95819d8c825b7154f070a7a17383a7d66ed1d87c5114",
+        "01MASKGACTK63HSCJP1T779NJE": "b3:ff565ec72d354e602a1ae84824031b30983aa2c30b70c2191acf7032ff9a7b23"
+      },
+      "commit": "eb57d9d45bdf5094c1aafb34167c9dfe1ca01c7d",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment",
+          "test"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Named typography directive for Nano Banana 3 image generation and editing.",
+  "docsAgainst": "b3:eea9196c287557548dececd367fc95e5e6fc323e86943cb91007f44e083bc333",
+  "tests": [
+    {
+      "file": "packages/swift/Tests/SlopMachineTests/URLStabilityTests.swift",
+      "via": "static"
+    }
+  ]
+}

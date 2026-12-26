@@ -1,0 +1,45 @@
+{
+  "uid": "01MASKGACVEBFKJCFW9K3K078S",
+  "kind": "function",
+  "framework": "none",
+  "name": "SlopVector.init(bucketId:pipelineId:siloId:prompt:metadata:version:resultId:aspectRatio:duration:model:variables:baseUrl:original:attachments:alt:contentMode:onGenerationError:loader:errorFallback:)",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Views/SlopVector.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:fb2e407ec4f889b09b65623e851b717c06a8406fe70970983d5edba54a87bc9d",
+      "interfaceHash": "b3:978adb2e45e73b499d2b5a4fc9ba9c5d5887b9aef2fcd8fcb617941b6f3dd448",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "Creates a `SlopVector` using direct parameters with custom `@ViewBuilder` loader and error fallback views.\n\nadd SlopAudio and SlopVector across core, React, Svelte, Swift, and docs",
+      "deps": {
+        "01MASKGACTK76BH5NND24N02XF": "b3:f314db74c7cd47bbd716465714fa98725495e948c6db763417d66977268b588c",
+        "01MASKGACTGCSSB4M3M14SMH8R": "b3:726cfc5d0b56353936516283a26e91d3ebb46aff15ba1377d083a982769021d3",
+        "01MASKGACTWEBG9RYHEMQPDFTP": "b3:fa162bc30fb6824c1c561e66c92731503383cdfc7c41f54b4eeafebb823c2a8d",
+        "01MASKGACV6VNJJQ1JPF1BYCD4": "b3:63a8dc12c787f8b58969d6792c155fa79bedfc2bc860705d5e95ac0f08a478a9",
+        "01MASKGACSP3RFAG681QD51SCN": "b3:37e1b2e3317e97f8671c8fe0375fde1d274eaf1311d14efbb35b95c6f89fe944",
+        "01MASKGACVJTNT1Y4YDHC9A9CC": "b3:a28172fa1365a5b6d78164c6aced31d07095340e1e7cabd81f7f14756da741fa",
+        "01MASKGACT67WQ6QZYBNZ93W3M": "b3:5f7ba5ed9c9b1fc6998f72399b7b819c5f91194e74033f5f35da75513cf86996",
+        "01MASKGACTJXMGG5865YM5C9Y8": "b3:9d17b14faf7a5e00219813de501fc5159f5996303efd7aa0990da8f6704ea602"
+      },
+      "commit": "be46d554e73c2aebae44ab1271423f6212a4de73",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Creates a `SlopVector` using direct parameters with custom `@ViewBuilder` loader and error fallback views.",
+  "docsAgainst": "b3:fb2e407ec4f889b09b65623e851b717c06a8406fe70970983d5edba54a87bc9d",
+  "owner": "01MASKGACVD2V7MTDBEDVFGM3F"
+}

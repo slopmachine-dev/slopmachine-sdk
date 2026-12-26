@@ -1,0 +1,42 @@
+{
+  "uid": "01MASKGACVYJ83GT9XPY4P19HK",
+  "kind": "function",
+  "framework": "none",
+  "name": "jsArrayIndex(_:)",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Core/SlopTypes.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:edd0e3d07a147ef431b6af07df93af6d976d9fee7bc40003a9cbcdc3ac3ab5b0",
+      "interfaceHash": "b3:6b15494f0048d105e7495e1bced4cad8ec4f4db48f72267b23efdf691a24296b",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Returns the canonical array index for a property key, mirroring ECMAScript's \"array index\"\ndefinition (a canonical numeric string for an integer in `0 ..< 2^32 - 1`), or `nil`.\n\n* feat(swift): add native Swift / SwiftUI SDK package with full React & Svelte parity",
+      "links": [
+        {
+          "kind": "github-pr",
+          "ref": "#91"
+        }
+      ],
+      "commit": "78804dea54497372a249fb3ca41fc85f9ef201f8",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Returns the canonical array index for a property key, mirroring ECMAScript's \"array index\"\ndefinition (a canonical numeric string for an integer in `0 ..< 2^32 - 1`), or `nil`.",
+  "docsAgainst": "b3:edd0e3d07a147ef431b6af07df93af6d976d9fee7bc40003a9cbcdc3ac3ab5b0"
+}

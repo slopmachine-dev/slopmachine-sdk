@@ -1,0 +1,60 @@
+{
+  "uid": "01MASKGACTK76BH5NND24N02XF",
+  "kind": "type",
+  "framework": "none",
+  "name": "SlopMetadata",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Core/SlopTypes.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:f314db74c7cd47bbd716465714fa98725495e948c6db763417d66977268b588c",
+      "interfaceHash": "b3:42e471c66706c06c9891f8d2b8c11db2ebf283024a0780cd361c764169a9816a",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Deterministic JSON object used for `metadata` parameters. In generated URLs its keys (at every\ndepth) are sorted exactly like `@slopmachine/core`, so the order keys are written in never changes\na URL. Request bodies keep the stored order.\n\n* feat(swift): add native Swift / SwiftUI SDK package with full React & Svelte parity",
+      "deps": {
+        "01MASKGACTX0A6GRTYJPSVHVKW": "b3:c6865076a193623b1bbd39dc166045db75ad1f019b3c8a9e656b77864c38ad69",
+        "01MASKGACTY84WPZFF28M764CY": "b3:407b6ec704eca360404e43bfe1709cf1ce8319e55e59cf84c48db83504ac8b0f",
+        "01MASKGACTK2BNFAJY5NJGE7MR": "b3:60db6d1980c5ac49b00de72ffbd5f67962dfd441405e2024763259076450bd0b",
+        "01MASKGACTXAHWMBGSPF61Z8EC": "b3:762d6472808a13b82a2b3fbbe43613e972819cbaa4b9b4f9abfaab3e7715ed76",
+        "01MASKGACTNV5Z44PY18Z7MPXA": "b3:0e97b38446cdcee71e1eccb4b72980ded6c2c798b36011c058ecd14bff72bacd",
+        "01MASKGACT2Z9Q63VW0HSPDJ0T": "b3:ba66c2065e855e1139f710b3d179261dca6543e6ba23bfb423a072cbbe7de2f7",
+        "01MASKGACT0CCT978602MPVCFS": "b3:c623cf0d09fae1a8ee1c7c0fbad5a3998c87916b72e191bce128e04d03e30d61",
+        "01MASKGACT58FRP60ZQ65W97W0": "b3:0afd840ba58bf73568c9adf2ff660a6839359b36fb6ce0896d9c0e2ebe4f35ff",
+        "01MASKGACT49189KH85WP5FE99": "b3:7db2bc078df4aae54076fe9ad22519b095877cc19629b952771fd864c3d5199b"
+      },
+      "links": [
+        {
+          "kind": "github-pr",
+          "ref": "#91"
+        }
+      ],
+      "commit": "78804dea54497372a249fb3ca41fc85f9ef201f8",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment",
+          "test"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Deterministic JSON object used for `metadata` parameters. In generated URLs its keys (at every\ndepth) are sorted exactly like `@slopmachine/core`, so the order keys are written in never changes\na URL. Request bodies keep the stored order.",
+  "docsAgainst": "b3:f314db74c7cd47bbd716465714fa98725495e948c6db763417d66977268b588c",
+  "tests": [
+    {
+      "file": "packages/swift/Tests/SlopMachineTests/URLStabilityTests.swift",
+      "via": "static"
+    }
+  ]
+}

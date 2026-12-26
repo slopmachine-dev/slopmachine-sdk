@@ -1,0 +1,58 @@
+{
+  "uid": "01MASKGACV445JCXT8NT6S34SD",
+  "kind": "function",
+  "framework": "none",
+  "name": "SlopImage.init(bucketId:pipelineId:siloId:prompt:metadata:version:resultId:aspectRatio:model:variables:baseUrl:original:attachments:imageSize:background:googleSearch:colors:fonts:brandKit:alt:contentMode:onGenerationError:loader:errorFallback:)",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Views/SlopImage.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:37447b599666cc559dfb66d830ef3aade39747436475d785e0b24e2c68adea49",
+      "interfaceHash": "b3:9348f189a717db4fe6f9803093783aac15e1b4fa03a139326b9825fd9df8fbfe",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Creates a `SlopImage` using direct parameters with custom `@ViewBuilder` loader and error fallback views.\n\n* feat(swift): add native Swift / SwiftUI SDK package with full React & Svelte parity",
+      "deps": {
+        "01MASKGACTK76BH5NND24N02XF": "b3:f314db74c7cd47bbd716465714fa98725495e948c6db763417d66977268b588c",
+        "01MASKGACTGCSSB4M3M14SMH8R": "b3:726cfc5d0b56353936516283a26e91d3ebb46aff15ba1377d083a982769021d3",
+        "01MASKGACTWEBG9RYHEMQPDFTP": "b3:fa162bc30fb6824c1c561e66c92731503383cdfc7c41f54b4eeafebb823c2a8d",
+        "01MASKGACTC2S5QS9TVXS1M2VZ": "b3:6c5dad5dc8420508cd354e804946c80cbffdcb1756f2b22c46541ba02e02b74c",
+        "01MASKGACT8NDDZ334K0W2JHZC": "b3:86d2b9bf9c27d28c675b84e8de5ff361cd52e3c9bb39e5b8bdfaad873ce92bd7",
+        "01MASKGACT81N5HGABD9Q2EBXY": "b3:71af864d941d8006b1778a709ad59787875cb1f4d0cfa41abfc6e426fb734f95",
+        "01MASKGACT8T23D2PCAVGH2P26": "b3:eea9196c287557548dececd367fc95e5e6fc323e86943cb91007f44e083bc333",
+        "01MASKGACT149N6DS0QM071J6X": "b3:c30a219d4d21da5b11b986eb06d6458fc66edcb024ab5f9cbb359402aa4feac5",
+        "01MASKGACVHRNFV2BTG011Z0FB": "b3:a755bb336c0c6607ecd1c01a790b8c322e001a9a98973788d48a1050db970354",
+        "01MASKGACSP3RFAG681QD51SCN": "b3:37e1b2e3317e97f8671c8fe0375fde1d274eaf1311d14efbb35b95c6f89fe944",
+        "01MASKGACVZ7E5AKD2K3T1G3WH": "b3:ba31b13e6c100bb6287572b74a22ca72dd8566a8df77610f133f78b9a152b329",
+        "01MASKGACTRN36D11HDKEMWT65": "b3:9f598a5b5e1550a0f90b7f0bf72bc1489da9c95aebe2c1632d9ac8cec8a5c537",
+        "01MASKGACT17EA17KE4BCASJ6M": "b3:ea88994a507dd3bd4d3e99b1e8e8bab54d0986fcfb770a6b2bf004516884327f"
+      },
+      "links": [
+        {
+          "kind": "github-pr",
+          "ref": "#91"
+        }
+      ],
+      "commit": "78804dea54497372a249fb3ca41fc85f9ef201f8",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Creates a `SlopImage` using direct parameters with custom `@ViewBuilder` loader and error fallback views.",
+  "docsAgainst": "b3:37447b599666cc559dfb66d830ef3aade39747436475d785e0b24e2c68adea49",
+  "owner": "01MASKGACVGFK2MM4KRX2Z898Y"
+}

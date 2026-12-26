@@ -1,0 +1,39 @@
+{
+  "uid": "01MASKGACTXVTYJT3XGD3T6ZTR",
+  "kind": "type",
+  "framework": "none",
+  "name": "DepthMapStepConfig",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Core/SlopTypes.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:730084f809e0a4efb47fd9176c98b23071e6a54b4029db8d1ef24c6239594fc3",
+      "interfaceHash": "b3:a935a05f6418fdef4a0bc8d50204f7d33cfd672222e4ac94b5ced39f268a3852",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "Step configuration for `depth_map` perception steps.\n\nsupport panoramic aspect ratios and Nano Banana 3 image options",
+      "deps": {
+        "01MASKGACTAY5WD52TD6KC0927": "b3:8c73a6d3d930d06620de24d5836fc6beb69d4da040716aaaa486a5e184725143",
+        "01MASKGACTSZRXXGWRG0THW9E7": "b3:0061a30321f377a3054ecf186c4bc217dac0745d8f9b713eaa0d1af57e370a73",
+        "01MASKGACTWBBJ6W2CZRKN9YQS": "b3:88dc2b632c19e569569a4208a829ae988013e6499214bfdfe029e126d504baba"
+      },
+      "commit": "eb57d9d45bdf5094c1aafb34167c9dfe1ca01c7d",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Step configuration for `depth_map` perception steps.",
+  "docsAgainst": "b3:730084f809e0a4efb47fd9176c98b23071e6a54b4029db8d1ef24c6239594fc3"
+}

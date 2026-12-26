@@ -1,0 +1,57 @@
+{
+  "uid": "01MASKGACSP3RFAG681QD51SCN",
+  "kind": "type",
+  "framework": "none",
+  "name": "SlopMachineError",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Core/SlopMachineError.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:37e1b2e3317e97f8671c8fe0375fde1d274eaf1311d14efbb35b95c6f89fe944",
+      "interfaceHash": "b3:c50a34efd16fdf07b5ae7a41d77dcb08b85c41dececc4323f10b03404397c00a",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Error raised when Slop Machine fails to generate or serve a result.\n\n* feat(swift): add native Swift / SwiftUI SDK package with full React & Svelte parity",
+      "deps": {
+        "01MASKGACS8VEE77519JF537VT": "b3:f8016647c562a9a4d83150a3d4a6d40f04a10f0fdbf12aa055639ef699eb7132",
+        "01MASKGACTQS69VSFSKPF2G4F9": "b3:fc2d37f52a0c8efc91322e7fa117d5f65fa261c4c5645ba0e08fad3f290b78bf",
+        "01MASKGACTXP5ZKZ1NDAVZ560C": "b3:4497adcead770a0bf550f582d3c09ea235974837aa42b00f1be5b2dff5c26d9d",
+        "01MASKGACT5KEGECVQ29AFGJ43": "b3:55907bcccf159f6ab213691aff74081b14373d4556e2acb5018748236f812f54",
+        "01MASKGACTATHZ0YS64FFSQ3MP": "b3:5e798f77430b58a00240a4d1be891a4d4cdd504b96500c6b03dacab51a7072e4",
+        "01MASKGACTFRTSXAG0C8Q5VKGA": "b3:a1a50d4ef7d62262d4389e9c48c20bdd78b60b26751fe25bcc286640c3d24b05"
+      },
+      "links": [
+        {
+          "kind": "github-pr",
+          "ref": "#91"
+        }
+      ],
+      "commit": "78804dea54497372a249fb3ca41fc85f9ef201f8",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment",
+          "test"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Error raised when Slop Machine fails to generate or serve a result.",
+  "docsAgainst": "b3:37e1b2e3317e97f8671c8fe0375fde1d274eaf1311d14efbb35b95c6f89fe944",
+  "tests": [
+    {
+      "file": "packages/swift/Tests/SlopMachineTests/NetworkAndMonitorTests.swift",
+      "via": "static"
+    }
+  ]
+}

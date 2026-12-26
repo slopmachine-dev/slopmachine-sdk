@@ -1,0 +1,56 @@
+{
+  "uid": "01MASKGACTK2BNFAJY5NJGE7MR",
+  "kind": "function",
+  "framework": "none",
+  "name": "SlopMetadata.init(_:)",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Core/SlopTypes.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:60db6d1980c5ac49b00de72ffbd5f67962dfd441405e2024763259076450bd0b",
+      "interfaceHash": "b3:e70b9810c63f5879947e212e5576734c228bb1a9da4980a8a35831ab7ce34f9e",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Creates `SlopMetadata` from ordered key-value pairs, preserving insertion order.\n\n* feat(swift): add native Swift / SwiftUI SDK package with full React & Svelte parity",
+      "deps": {
+        "01MASKGACT2Q6S42AC2JGM0FXP": "b3:498b9bdf101d6158c2d51133ae505f0ee3c2db787e59c15a6f8306640d2ea205",
+        "01MASKGACTX0A6GRTYJPSVHVKW": "b3:c6865076a193623b1bbd39dc166045db75ad1f019b3c8a9e656b77864c38ad69",
+        "01MASKGACT7TRNDNRA2G6AGDCH": "b3:8e37cb6c23733d3935d4eb14fed161b9047f9347a2faa2107c35c2207a8726c3",
+        "01MASKGACVXATTZV2MF2VV319M": "b3:f53effcf2c134808ca2199b835b760c4a5282b7f7a828eb09f53bab132a9b5dd"
+      },
+      "links": [
+        {
+          "kind": "github-pr",
+          "ref": "#91"
+        }
+      ],
+      "commit": "78804dea54497372a249fb3ca41fc85f9ef201f8",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment",
+          "test"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Creates `SlopMetadata` from ordered key-value pairs, preserving insertion order.",
+  "docsAgainst": "b3:60db6d1980c5ac49b00de72ffbd5f67962dfd441405e2024763259076450bd0b",
+  "owner": "01MASKGACTK76BH5NND24N02XF",
+  "tests": [
+    {
+      "file": "packages/swift/Tests/SlopMachineTests/URLStabilityTests.swift",
+      "via": "static"
+    }
+  ]
+}

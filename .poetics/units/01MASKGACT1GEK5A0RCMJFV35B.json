@@ -1,0 +1,32 @@
+{
+  "uid": "01MASKGACT1GEK5A0RCMJFV35B",
+  "kind": "function",
+  "framework": "none",
+  "name": "DecomposedLayerOutput.init(index:url:isBackground:boundingBox:width:height:description:)",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Core/SlopTypes.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:4d4d8284c4bcb623794e411e45234290b6d29a77d7757e822fc55f6060c0841a",
+      "interfaceHash": "b3:a98b1b3c955a4c58a7d5166608be09fc72dc2ffb2c4bc349716a2f2f061ff977",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "support panoramic aspect ratios and Nano Banana 3 image options",
+      "commit": "eb57d9d45bdf5094c1aafb34167c9dfe1ca01c7d",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "medium",
+        "sources": [
+          "commit"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "owner": "01MASKGACTWSA574S78PYJA55R"
+}

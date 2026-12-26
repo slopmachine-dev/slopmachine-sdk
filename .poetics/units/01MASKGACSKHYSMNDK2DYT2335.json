@@ -1,0 +1,60 @@
+{
+  "uid": "01MASKGACSKHYSMNDK2DYT2335",
+  "kind": "function",
+  "framework": "none",
+  "name": "uploadTempAttachment(base64:mimeType:session:)",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Core/SlopClient.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:8b0184aaf9d2c7768f5072cf870151be67be8655d84251bc8b06b515d708a0ba",
+      "interfaceHash": "b3:ab000bcbe499d8fa0d6d5b2a606e210a5997c88a58e3e787c715352748a7ec43",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Uploads a base64-encoded file as a temporary attachment to be used in generation requests.\n\n- Parameters:\n- base64: Base64-encoded file data (without the `data:mime/type;base64,` prefix).\n- mimeType: MIME type of the file (e.g. `\"image/png\"`).\n- session: The `URLSession` to use (defaults to `.shared`).\n- Returns: An `UploadedAttachment` containing the temporary `url`.\n\n* feat(swift): add native Swift / SwiftUI SDK package with full React & Svelte parity",
+      "deps": {
+        "01MASKGACTB8XXYH7V4G7MDSNV": "b3:a26e615242531b8ac45c1cd6a50a624ddc564db343c8615bfadbd9d06e19ed27",
+        "01MASKGACV2B72N1CQX8C0Q81W": "b3:bfc8a70eddb4fc19378784361c1b83d63fa80a5b177253d3484af0068eb16ede",
+        "01MASKGACSP3RFAG681QD51SCN": "b3:37e1b2e3317e97f8671c8fe0375fde1d274eaf1311d14efbb35b95c6f89fe944",
+        "01MASKGACS8VEE77519JF537VT": "b3:f8016647c562a9a4d83150a3d4a6d40f04a10f0fdbf12aa055639ef699eb7132",
+        "01MASKGACTK76BH5NND24N02XF": "b3:f314db74c7cd47bbd716465714fa98725495e948c6db763417d66977268b588c",
+        "01MASKGACTK2BNFAJY5NJGE7MR": "b3:60db6d1980c5ac49b00de72ffbd5f67962dfd441405e2024763259076450bd0b",
+        "01MASKGACV3CDFW6M62FD588VF": "b3:0a7b8354ce36104c6705cef3626c5b9a4d633c2f6832bb10e49129793e8f9c1c",
+        "01MASKGACSBMJBSHK9R0XTRBST": "b3:a5f748bc7457d9eed6aa53996c0f167fd2765ffdb7806386594d59c0560bd461",
+        "01MASKGACV9XP8PFZ3NP6WKSRJ": "b3:2ee55cd92a9626b054dda4c29f2c4a125385f4225446bf5a17b279a535dc0460"
+      },
+      "links": [
+        {
+          "kind": "github-pr",
+          "ref": "#91"
+        }
+      ],
+      "commit": "78804dea54497372a249fb3ca41fc85f9ef201f8",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment",
+          "test"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Uploads a base64-encoded file as a temporary attachment to be used in generation requests.\n\n- Parameters:\n- base64: Base64-encoded file data (without the `data:mime/type;base64,` prefix).\n- mimeType: MIME type of the file (e.g. `\"image/png\"`).\n- session: The `URLSession` to use (defaults to `.shared`).\n- Returns: An `UploadedAttachment` containing the temporary `url`.",
+  "docsAgainst": "b3:8b0184aaf9d2c7768f5072cf870151be67be8655d84251bc8b06b515d708a0ba",
+  "tests": [
+    {
+      "file": "packages/swift/Tests/SlopMachineTests/NetworkAndMonitorTests.swift",
+      "via": "static"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "uid": "01MASKGACTYAGZQHHRK239TZA4",
+  "kind": "function",
+  "framework": "none",
+  "name": "NormalMapStepConfig.init(prompt:)",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Core/SlopTypes.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:9e37f2f6452e831678a71cb119bb6f27d0c26a23aa57a079c52444660cbabb8f",
+      "interfaceHash": "b3:2b3f8a5183e2fdd8b9a327c4792a2374f8d3c1faa5223075a568b4eeec73d95e",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "remove deprecated thinkingLevel option and image_generation quality",
+      "commit": "1d626000dd04d54dda54ab94b94ea49e1ab2a65f",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "medium",
+        "sources": [
+          "commit"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "owner": "01MASKGACT0BPAQJQPG9SG9PCY"
+}

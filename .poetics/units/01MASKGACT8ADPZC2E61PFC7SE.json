@@ -1,0 +1,37 @@
+{
+  "uid": "01MASKGACT8ADPZC2E61PFC7SE",
+  "kind": "type",
+  "framework": "none",
+  "name": "ImageLayerDecompositionStepConfig",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Core/SlopTypes.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:6dd595d5caeaae8bbe983e638b5db82aa71957d7b84f2ffc55cbecb679c35ccb",
+      "interfaceHash": "b3:c6f20f2a636a0f49cd1452b549e3c75ec8735354a30cd5206b2a501c44ae022d",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "Step configuration for `image_layer_decomposition` steps.\n\nsupport panoramic aspect ratios and Nano Banana 3 image options",
+      "deps": {
+        "01MASKGACT45R1BK34ZWN82NDT": "b3:e2371e5f2a2b795fdeb9c24cb77fc7856637fc17d7291a75974479ea0675f4ab"
+      },
+      "commit": "eb57d9d45bdf5094c1aafb34167c9dfe1ca01c7d",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Step configuration for `image_layer_decomposition` steps.",
+  "docsAgainst": "b3:6dd595d5caeaae8bbe983e638b5db82aa71957d7b84f2ffc55cbecb679c35ccb"
+}

@@ -1,0 +1,32 @@
+{
+  "uid": "01MASKGACTFG49Z15JSMYZFV2G",
+  "kind": "function",
+  "framework": "none",
+  "name": "BackgroundRemovalStepConfig.init(prompt:subject:mask:preserveOriginalRgb:blackPoint:whitePoint:)",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Core/SlopTypes.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:06c452bf88589c341d4476e6b7f4f590dd228dd984f49f9de29000fa18a57ad8",
+      "interfaceHash": "b3:a6b05cbd8109ec953bad2a4b17d83eb6b4812d8a822a4dddae4805f8910cc394",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "support panoramic aspect ratios and Nano Banana 3 image options",
+      "commit": "eb57d9d45bdf5094c1aafb34167c9dfe1ca01c7d",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "medium",
+        "sources": [
+          "commit"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "owner": "01MASKGACT0Q9A55VEAK2BRTPM"
+}

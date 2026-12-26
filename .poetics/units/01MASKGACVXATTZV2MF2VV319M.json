@@ -1,0 +1,45 @@
+{
+  "uid": "01MASKGACVXATTZV2MF2VV319M",
+  "kind": "function",
+  "framework": "none",
+  "name": "jsPropertyOrder(_:key:)",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Core/SlopTypes.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:f53effcf2c134808ca2199b835b760c4a5282b7f7a828eb09f53bab132a9b5dd",
+      "interfaceHash": "b3:fbe8c2a6fbd13d827337ba1bb880e7b7cf7cbff7abd96531f55c337c2545624f",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Reorders elements the way JavaScript orders an object's own string keys\n(`Object.keys`, `JSON.stringify`): integer-like keys first in ascending numeric order,\nthen every other key in its existing (insertion) order.\n\n* feat(swift): add native Swift / SwiftUI SDK package with full React & Svelte parity",
+      "deps": {
+        "01MASKGACVYJ83GT9XPY4P19HK": "b3:edd0e3d07a147ef431b6af07df93af6d976d9fee7bc40003a9cbcdc3ac3ab5b0"
+      },
+      "links": [
+        {
+          "kind": "github-pr",
+          "ref": "#91"
+        }
+      ],
+      "commit": "78804dea54497372a249fb3ca41fc85f9ef201f8",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Reorders elements the way JavaScript orders an object's own string keys\n(`Object.keys`, `JSON.stringify`): integer-like keys first in ascending numeric order,\nthen every other key in its existing (insertion) order.",
+  "docsAgainst": "b3:f53effcf2c134808ca2199b835b760c4a5282b7f7a828eb09f53bab132a9b5dd"
+}

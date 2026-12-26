@@ -1,0 +1,50 @@
+{
+  "uid": "01MASKGACV94TZ528H6KZXA52M",
+  "kind": "function",
+  "framework": "none",
+  "name": "buildVideoUrlString(_:)",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Core/SlopURLBuilder.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:15b9ba3ceb9d3ae4d8a3a6d32d988e2d244f8797a2898c508227ddf4bff4924e",
+      "interfaceHash": "b3:6287e0a01af1bc8c09ddc7cb965b7e7d02d1bd8f6b04b6cc6faec8def1e2b61c",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Builds a URL string to render or stream an AI-generated video from Slop Machine.\n\nSupports both standard Buckets (via `bucketId`) and multi-step Pipelines (via `pipelineId`).\n\n- Parameter options: Configuration options for the video generation.\n- Returns: The constructed URL string, byte-for-byte identical to `@slopmachine/core`.\n\n* feat(swift): add native Swift / SwiftUI SDK package with full React & Svelte parity",
+      "deps": {
+        "01MASKGACT3VBP6D9W6KV9208Z": "b3:cb0d0bc46281346648d96c79f4998b50f1c104484eabaaba81282206fe3a5755",
+        "01MASKGACV2B72N1CQX8C0Q81W": "b3:bfc8a70eddb4fc19378784361c1b83d63fa80a5b177253d3484af0068eb16ede",
+        "01MASKGACVZDRS1FM8DJKMFZ91": "b3:41fffe2eceaba094d00c889b794a37b928c09a54e8d3493c5c5809ade9765444",
+        "01MASKGACVF0D6NDSYXTFMKYRC": "b3:0b29ca20dd012e15178f479b14485d2910913f404b7cb705f5fcb113a9f2d988",
+        "01MASKGACV1R00KJ65QD1JNAB1": "b3:97a0d9f32f4c196dfae54f7c6c36949f60b771b8a4de95d770a7558f0afdc47a",
+        "01MASKGACV47V6RW17468TR437": "b3:6325c9af8930eb9c3d2864adf29ec44c53b2cc27a04fb2e25043c22dce577852"
+      },
+      "links": [
+        {
+          "kind": "github-pr",
+          "ref": "#91"
+        }
+      ],
+      "commit": "78804dea54497372a249fb3ca41fc85f9ef201f8",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Builds a URL string to render or stream an AI-generated video from Slop Machine.\n\nSupports both standard Buckets (via `bucketId`) and multi-step Pipelines (via `pipelineId`).\n\n- Parameter options: Configuration options for the video generation.\n- Returns: The constructed URL string, byte-for-byte identical to `@slopmachine/core`.",
+  "docsAgainst": "b3:15b9ba3ceb9d3ae4d8a3a6d32d988e2d244f8797a2898c508227ddf4bff4924e"
+}

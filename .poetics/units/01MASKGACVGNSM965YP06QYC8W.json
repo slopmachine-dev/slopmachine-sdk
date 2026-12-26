@@ -1,0 +1,42 @@
+{
+  "uid": "01MASKGACVGNSM965YP06QYC8W",
+  "kind": "function",
+  "framework": "none",
+  "name": "buildVectorUrlString(_:)",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Core/SlopURLBuilder.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:9b2f9764bbd2a0ffd468c68f089b42648f6de6371c01b53c15849ec9eece1f47",
+      "interfaceHash": "b3:a5f2afe3a42f698e26703abcc6997e12b1b8b366021f7a28c2bb5eb5b85f1cf1",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "Builds a URL string to render or retrieve a static vector or animated SVG from Slop Machine.\n\nSupports both standard Buckets (via `bucketId`, routed to `renderVector`) and multi-step Pipelines (via `pipelineId`).\n\n- Parameter options: Configuration options for the vector generation.\n- Returns: The constructed URL string, byte-for-byte identical to `@slopmachine/core`.\n\nadd SlopAudio and SlopVector across core, React, Svelte, Swift, and docs",
+      "deps": {
+        "01MASKGACT67WQ6QZYBNZ93W3M": "b3:5f7ba5ed9c9b1fc6998f72399b7b819c5f91194e74033f5f35da75513cf86996",
+        "01MASKGACVZDRS1FM8DJKMFZ91": "b3:41fffe2eceaba094d00c889b794a37b928c09a54e8d3493c5c5809ade9765444",
+        "01MASKGACVF0D6NDSYXTFMKYRC": "b3:0b29ca20dd012e15178f479b14485d2910913f404b7cb705f5fcb113a9f2d988",
+        "01MASKGACV1R00KJ65QD1JNAB1": "b3:97a0d9f32f4c196dfae54f7c6c36949f60b771b8a4de95d770a7558f0afdc47a",
+        "01MASKGACV47V6RW17468TR437": "b3:6325c9af8930eb9c3d2864adf29ec44c53b2cc27a04fb2e25043c22dce577852",
+        "01MASKGACV2B72N1CQX8C0Q81W": "b3:bfc8a70eddb4fc19378784361c1b83d63fa80a5b177253d3484af0068eb16ede"
+      },
+      "commit": "be46d554e73c2aebae44ab1271423f6212a4de73",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Builds a URL string to render or retrieve a static vector or animated SVG from Slop Machine.\n\nSupports both standard Buckets (via `bucketId`, routed to `renderVector`) and multi-step Pipelines (via `pipelineId`).\n\n- Parameter options: Configuration options for the vector generation.\n- Returns: The constructed URL string, byte-for-byte identical to `@slopmachine/core`.",
+  "docsAgainst": "b3:9b2f9764bbd2a0ffd468c68f089b42648f6de6371c01b53c15849ec9eece1f47"
+}

@@ -1,0 +1,42 @@
+{
+  "uid": "01MASKGACS15CZ7KEBQ2Y70WDF",
+  "kind": "function",
+  "framework": "none",
+  "name": "isSlopCancellationError(_:)",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Core/SlopClient.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:bc8bb38af7f983154acb8b80d6a37144245d72b976c981825ea82441bbf73daf",
+      "interfaceHash": "b3:8c870a94103d72e2c78a942e5503fdd955731ed7ec1c7c94c8f374daecbc238c",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Checks whether an error represents task or URLSession cancellation.\n\n* feat(swift): add native Swift / SwiftUI SDK package with full React & Svelte parity",
+      "links": [
+        {
+          "kind": "github-pr",
+          "ref": "#91"
+        }
+      ],
+      "commit": "78804dea54497372a249fb3ca41fc85f9ef201f8",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Checks whether an error represents task or URLSession cancellation.",
+  "docsAgainst": "b3:bc8bb38af7f983154acb8b80d6a37144245d72b976c981825ea82441bbf73daf"
+}

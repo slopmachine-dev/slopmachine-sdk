@@ -1,0 +1,42 @@
+{
+  "uid": "01MASKGACVE5HAF1WHK7YY28TG",
+  "kind": "function",
+  "framework": "none",
+  "name": "makeSwiftUIImage(from:)",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Views/SlopImage.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:789b34d1cfc2b6f286a66f480a583f7e76f4f2ba71f233415ebbb864b8528c78",
+      "interfaceHash": "b3:05397e6bb1b58067d5d4641b43262bed0a8c6322627154ff02ce1bb3e18d738c",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Decodes raw image `Data` into a SwiftUI `Image`.\n\n* feat(swift): add native Swift / SwiftUI SDK package with full React & Svelte parity",
+      "links": [
+        {
+          "kind": "github-pr",
+          "ref": "#91"
+        }
+      ],
+      "commit": "78804dea54497372a249fb3ca41fc85f9ef201f8",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Decodes raw image `Data` into a SwiftUI `Image`.",
+  "docsAgainst": "b3:789b34d1cfc2b6f286a66f480a583f7e76f4f2ba71f233415ebbb864b8528c78"
+}

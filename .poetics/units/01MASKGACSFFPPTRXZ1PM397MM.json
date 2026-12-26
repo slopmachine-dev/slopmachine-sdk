@@ -1,0 +1,57 @@
+{
+  "uid": "01MASKGACSFFPPTRXZ1PM397MM",
+  "kind": "function",
+  "framework": "none",
+  "name": "preloadText(_:session:)",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Core/SlopClient.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:ad4124d9fb27b9f879ddf2d107fb1a0ee5e0837092132546970ed8873f75e753",
+      "interfaceHash": "b3:e3cb883953fd59603b80e6fb3c60d3d1de04fb9814baf530e2e6583ddf630ff0",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Preloads generated text from Slop Machine into `URLCache`.\n\n- Parameters:\n- options: Configuration options for the text generation.\n- session: The `URLSession` to use (defaults to `.shared`).\n\n* feat(swift): add native Swift / SwiftUI SDK package with full React & Svelte parity",
+      "deps": {
+        "01MASKGACT8V2REYRNV7PX48C9": "b3:b2e134f31c2fff44f6270efeb48ffc63675e391a9ef8c9b2f220183c380b4f77",
+        "01MASKGACV497BHW8ZBMDXK603": "b3:1f7ee44aa964a2ebd0e78a1d3e8a0639ccfae3c915d32a8493c3c03fe4186536",
+        "01MASKGACSBMJBSHK9R0XTRBST": "b3:a5f748bc7457d9eed6aa53996c0f167fd2765ffdb7806386594d59c0560bd461",
+        "01MASKGACS2V9ZZW1E3W9ZF732": "b3:a4d05a8a5c64402e1cda607e1156189393b7ee28dba7d9a11e404082d5dd6b6e",
+        "01MASKGACSP3RFAG681QD51SCN": "b3:37e1b2e3317e97f8671c8fe0375fde1d274eaf1311d14efbb35b95c6f89fe944",
+        "01MASKGACS8VEE77519JF537VT": "b3:f8016647c562a9a4d83150a3d4a6d40f04a10f0fdbf12aa055639ef699eb7132"
+      },
+      "links": [
+        {
+          "kind": "github-pr",
+          "ref": "#91"
+        }
+      ],
+      "commit": "78804dea54497372a249fb3ca41fc85f9ef201f8",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment",
+          "test"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Preloads generated text from Slop Machine into `URLCache`.\n\n- Parameters:\n- options: Configuration options for the text generation.\n- session: The `URLSession` to use (defaults to `.shared`).",
+  "docsAgainst": "b3:ad4124d9fb27b9f879ddf2d107fb1a0ee5e0837092132546970ed8873f75e753",
+  "tests": [
+    {
+      "file": "packages/swift/Tests/SlopMachineTests/NetworkAndMonitorTests.swift",
+      "via": "static"
+    }
+  ]
+}

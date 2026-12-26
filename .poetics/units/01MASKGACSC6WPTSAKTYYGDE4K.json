@@ -1,0 +1,53 @@
+{
+  "uid": "01MASKGACSC6WPTSAKTYYGDE4K",
+  "kind": "type",
+  "framework": "none",
+  "name": "RenderUrlMonitor",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Core/RenderUrlMonitor.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:e0819f4036ae50e1ed3cd0307184310b286f591098e3ffcd5becefbc53873976",
+      "interfaceHash": "b3:e611eada7e8acf2387a7e4429f3ca2e796a5e63b67ffa5e6a676ef10fe6c3c00",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Low-level monitor that coordinates the `HEAD` warm-up check and media element failure events for a render URL.\n\nA failing render URL is noticed twice: by `checkRenderUrl` (which can read the API's JSON error detail)\nand by the media view/player failure callback (which often fires first but carries no HTTP status or JSON detail).\n`RenderUrlMonitor` shares a single in-flight check per URL between both paths, reports at most one error per URL,\nand drops stale results when the watched URL changes or `stop()` is called.\n\n* feat(swift): add native Swift / SwiftUI SDK package with full React & Svelte parity",
+      "deps": {
+        "01MASKGACSP3RFAG681QD51SCN": "b3:37e1b2e3317e97f8671c8fe0375fde1d274eaf1311d14efbb35b95c6f89fe944",
+        "01MASKGACSB5FSAVE2GD0WQ00G": "b3:aeccca3debbbbe5b09f995cfd5480006e97a6d60edea02c906f4a8ccaebdae8d",
+        "01MASKGACSBV7DFESGEGSFBKBK": "b3:bc70f9abe32bbbab6c2d22d65351a60f1bb44d5b5dace34828d2b12dbb73bad6",
+        "01MASKGACSSM3J2EVR7A10CJ38": "b3:d4f87ceb3ce8726059e5ccfd0415238eb821a9d9715f10d5021463eaa1965334",
+        "01MASKGACS19CQCTN8616H3P1P": "b3:686e580c1fcabacbfad31127c6bece1fa3802b9fd22ba3f031cc11f5b75f4d05",
+        "01MASKGACSXDK1KQFSEP9D7AJP": "b3:e9e997460dd3ff31d966194d047bf338755386e505d6d8df79351c396397c26f",
+        "01MASKGACSWFZ006XE7YV65VMC": "b3:5ad50acea2d94348e04e7873eeaf0b27941a1146de7d19e3d5a01e57594ee0dd",
+        "01MASKGACSGWJ5BJ58TM7TQ9K2": "b3:188059c39547479243c833a7e606541004afcd6dd59ed8f59578d2d1400bcc0a",
+        "01MASKGACSRFE0DP5EFFC1SMQ8": "b3:ad6c701babaedd2c6679223b0cad3b9f3b83f9446f3a15d5da31a02e1ea78d98"
+      },
+      "links": [
+        {
+          "kind": "github-pr",
+          "ref": "#91"
+        }
+      ],
+      "commit": "78804dea54497372a249fb3ca41fc85f9ef201f8",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Low-level monitor that coordinates the `HEAD` warm-up check and media element failure events for a render URL.\n\nA failing render URL is noticed twice: by `checkRenderUrl` (which can read the API's JSON error detail)\nand by the media view/player failure callback (which often fires first but carries no HTTP status or JSON detail).\n`RenderUrlMonitor` shares a single in-flight check per URL between both paths, reports at most one error per URL,\nand drops stale results when the watched URL changes or `stop()` is called.",
+  "docsAgainst": "b3:e0819f4036ae50e1ed3cd0307184310b286f591098e3ffcd5becefbc53873976"
+}

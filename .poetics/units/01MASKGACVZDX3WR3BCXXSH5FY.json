@@ -1,0 +1,42 @@
+{
+  "uid": "01MASKGACVZDX3WR3BCXXSH5FY",
+  "kind": "function",
+  "framework": "none",
+  "name": "encodeJSONStringLiteral(_:)",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Core/SlopURLBuilder.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:76839cc15be9fb9bb7b2d4572a71a7a7889a61c21ae2b272a21e8788f5ed74ef",
+      "interfaceHash": "b3:12f2ca71fad7e96be1f55347e4fe4dbc0da8a4e38997ad244dd9ec63de442a02",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Escapes a Swift `String` as a JSON string literal matching `JSON.stringify` (without escaping `/`).\n\n* feat(swift): add native Swift / SwiftUI SDK package with full React & Svelte parity",
+      "links": [
+        {
+          "kind": "github-pr",
+          "ref": "#91"
+        }
+      ],
+      "commit": "78804dea54497372a249fb3ca41fc85f9ef201f8",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Escapes a Swift `String` as a JSON string literal matching `JSON.stringify` (without escaping `/`).",
+  "docsAgainst": "b3:76839cc15be9fb9bb7b2d4572a71a7a7889a61c21ae2b272a21e8788f5ed74ef"
+}

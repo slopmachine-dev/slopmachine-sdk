@@ -1,0 +1,34 @@
+{
+  "uid": "01MASKGACTSZRXXGWRG0THW9E7",
+  "kind": "type",
+  "framework": "none",
+  "name": "DepthColormap",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Core/SlopTypes.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:0061a30321f377a3054ecf186c4bc217dac0745d8f9b713eaa0d1af57e370a73",
+      "interfaceHash": "b3:7792c54f080f6066d1a8de736ca1232781ca6a2d207ce3ce8cdf27eb42da7ce8",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "Colormap presets for `depth_map` perception steps.\n\nsupport panoramic aspect ratios and Nano Banana 3 image options",
+      "commit": "eb57d9d45bdf5094c1aafb34167c9dfe1ca01c7d",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Colormap presets for `depth_map` perception steps.",
+  "docsAgainst": "b3:0061a30321f377a3054ecf186c4bc217dac0745d8f9b713eaa0d1af57e370a73"
+}

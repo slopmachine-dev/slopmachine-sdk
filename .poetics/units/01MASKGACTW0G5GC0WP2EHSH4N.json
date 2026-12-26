@@ -1,0 +1,34 @@
+{
+  "uid": "01MASKGACTW0G5GC0WP2EHSH4N",
+  "kind": "type",
+  "framework": "none",
+  "name": "ImageUpscaleTargetSize",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Core/SlopTypes.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:db160db48e06ad8f33f62824e7162c9eee5fedf8c4247d72ab74f9fcbe7205e7",
+      "interfaceHash": "b3:dc2b535b2e30831038f4b965abdc7e55b7a111cf189089cb60eb16361a762b81",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "Supported target resolutions for `image_upscale` pipeline steps.\n\nsupport panoramic aspect ratios and Nano Banana 3 image options",
+      "commit": "eb57d9d45bdf5094c1aafb34167c9dfe1ca01c7d",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Supported target resolutions for `image_upscale` pipeline steps.",
+  "docsAgainst": "b3:db160db48e06ad8f33f62824e7162c9eee5fedf8c4247d72ab74f9fcbe7205e7"
+}

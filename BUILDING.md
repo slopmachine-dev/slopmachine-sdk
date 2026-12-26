@@ -75,14 +75,22 @@ Follow the prompts to select the affected packages, choose the bump level (`majo
 
 ### 2. Recording Changes in `.poetics/`
 
-`.poetics/` records why each TypeScript, React and Svelte function, component and type changed. After changing code in `packages/` or `apps/`, record it and commit the result with your change:
+`.poetics/` records why each TypeScript, React, Svelte and Swift function, component and type changed. After changing code in `packages/` or `apps/`, record it and commit the result with your change:
 
 ```bash
 npx --no-install poetics index --write --since origin/main --rationale "<why you made the change>"
 npx --no-install poetics verify --since origin/main
 ```
 
-> **Note:** Pull request CI runs `poetics verify` and fails if code changed without being recorded. Its warnings don't fail CI. Install dependencies with `npm ci` first, or types can be recorded wrongly. Docs, tests, Swift code and dependency bumps need no record, and neither do the version bumps the release workflow makes.
+> **Note:** Pull request CI runs `poetics verify` and fails if code changed without being recorded. Its warnings don't fail CI. Install dependencies with `npm ci` first, or types can be recorded wrongly. Docs, tests and dependency bumps need no record, and neither do the version bumps the release workflow makes.
+
+To run only the tests a change needs, build the packages first, then:
+
+```bash
+npx --no-install poetics test --since origin/main
+```
+
+It runs `npm test` for a change to TypeScript, React or Svelte code, and `swift test`, which needs a Mac, for a change to Swift code. A change to a file neither owns, such as `package.json`, runs both; add `--list` to see what it would run.
 
 ### 3. Versioning and Releases
 

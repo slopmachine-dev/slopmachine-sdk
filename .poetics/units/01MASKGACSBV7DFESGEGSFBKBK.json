@@ -1,0 +1,56 @@
+{
+  "uid": "01MASKGACSBV7DFESGEGSFBKBK",
+  "kind": "function",
+  "framework": "none",
+  "name": "checkRenderUrl(_:session:)",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Core/SlopClient.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:bc70f9abe32bbbab6c2d22d65351a60f1bb44d5b5dace34828d2b12dbb73bad6",
+      "interfaceHash": "b3:2383c0342da41e982ebdb3ffd35f7c8615ad492539fe5c89e4ad45b794cc374b",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Checks that a render URL resolves successfully without downloading the full media body.\n\nSends a `HEAD` request to warm up generation and validate the URL. If the API responds\nwith an error status, a follow-up `GET` reads the JSON error body and throws a `SlopMachineError`\nwith the message and HTTP `status`. Network-level and cancellation errors are rethrown as-is.\n\n- Parameters:\n- url: A URL produced by `buildImageUrl`, `buildVideoUrl`, `buildAudioUrl`, `buildVectorUrl`, or `buildTextUrl`.\n- session: The `URLSession` to use (defaults to `.shared`).\n\n* feat(swift): add native Swift / SwiftUI SDK package with full React & Svelte parity",
+      "deps": {
+        "01MASKGACSBMJBSHK9R0XTRBST": "b3:a5f748bc7457d9eed6aa53996c0f167fd2765ffdb7806386594d59c0560bd461",
+        "01MASKGACS2V9ZZW1E3W9ZF732": "b3:a4d05a8a5c64402e1cda607e1156189393b7ee28dba7d9a11e404082d5dd6b6e",
+        "01MASKGACS15CZ7KEBQ2Y70WDF": "b3:bc8bb38af7f983154acb8b80d6a37144245d72b976c981825ea82441bbf73daf",
+        "01MASKGACSP3RFAG681QD51SCN": "b3:37e1b2e3317e97f8671c8fe0375fde1d274eaf1311d14efbb35b95c6f89fe944",
+        "01MASKGACS8VEE77519JF537VT": "b3:f8016647c562a9a4d83150a3d4a6d40f04a10f0fdbf12aa055639ef699eb7132"
+      },
+      "links": [
+        {
+          "kind": "github-pr",
+          "ref": "#91"
+        }
+      ],
+      "commit": "78804dea54497372a249fb3ca41fc85f9ef201f8",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment",
+          "test"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Checks that a render URL resolves successfully without downloading the full media body.\n\nSends a `HEAD` request to warm up generation and validate the URL. If the API responds\nwith an error status, a follow-up `GET` reads the JSON error body and throws a `SlopMachineError`\nwith the message and HTTP `status`. Network-level and cancellation errors are rethrown as-is.\n\n- Parameters:\n- url: A URL produced by `buildImageUrl`, `buildVideoUrl`, `buildAudioUrl`, `buildVectorUrl`, or `buildTextUrl`.\n- session: The `URLSession` to use (defaults to `.shared`).",
+  "docsAgainst": "b3:bc70f9abe32bbbab6c2d22d65351a60f1bb44d5b5dace34828d2b12dbb73bad6",
+  "tests": [
+    {
+      "file": "packages/swift/Tests/SlopMachineTests/NetworkAndMonitorTests.swift",
+      "via": "static"
+    }
+  ]
+}

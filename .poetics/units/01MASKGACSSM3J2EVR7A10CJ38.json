@@ -1,0 +1,46 @@
+{
+  "uid": "01MASKGACSSM3J2EVR7A10CJ38",
+  "kind": "function",
+  "framework": "none",
+  "name": "RenderUrlMonitor.init(session:onError:)",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Core/RenderUrlMonitor.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:d4f87ceb3ce8726059e5ccfd0415238eb821a9d9715f10d5021463eaa1965334",
+      "interfaceHash": "b3:e42275bb04bc38fda9fb0c79b1c0b4caad7cc6df3e46b9a50348b15af07a5469",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Creates a new `RenderUrlMonitor`.\n- Parameters:\n- session: The `URLSession` used for `checkRenderUrl` requests (defaults to `.shared`).\n- onError: Callback invoked at most once per watched URL with the resolved `SlopMachineError` and URL string.\n\n* feat(swift): add native Swift / SwiftUI SDK package with full React & Svelte parity",
+      "deps": {
+        "01MASKGACSB5FSAVE2GD0WQ00G": "b3:aeccca3debbbbe5b09f995cfd5480006e97a6d60edea02c906f4a8ccaebdae8d"
+      },
+      "links": [
+        {
+          "kind": "github-pr",
+          "ref": "#91"
+        }
+      ],
+      "commit": "78804dea54497372a249fb3ca41fc85f9ef201f8",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Creates a new `RenderUrlMonitor`.\n- Parameters:\n- session: The `URLSession` used for `checkRenderUrl` requests (defaults to `.shared`).\n- onError: Callback invoked at most once per watched URL with the resolved `SlopMachineError` and URL string.",
+  "docsAgainst": "b3:d4f87ceb3ce8726059e5ccfd0415238eb821a9d9715f10d5021463eaa1965334",
+  "owner": "01MASKGACSC6WPTSAKTYYGDE4K"
+}

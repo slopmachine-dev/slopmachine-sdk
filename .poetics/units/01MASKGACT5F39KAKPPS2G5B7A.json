@@ -1,0 +1,35 @@
+{
+  "uid": "01MASKGACT5F39KAKPPS2G5B7A",
+  "kind": "function",
+  "framework": "none",
+  "name": "ImageBrandKitDirective.isEmpty",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Core/SlopTypes.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:a77a24850f3324f62cd8abe4905e4d684c031d8dcd6b2057d220290435d38c2e",
+      "interfaceHash": "b3:57f3a7ca41b2e9b8eb2c9afced735509e4cb8573323f6541749ad09f60ff14f3",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "human"
+      },
+      "rationale": "True when all optional fields are `nil`.\n\nsupport panoramic aspect ratios and Nano Banana 3 image options",
+      "commit": "eb57d9d45bdf5094c1aafb34167c9dfe1ca01c7d",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "True when all optional fields are `nil`.",
+  "docsAgainst": "b3:a77a24850f3324f62cd8abe4905e4d684c031d8dcd6b2057d220290435d38c2e",
+  "owner": "01MASKGACT149N6DS0QM071J6X"
+}

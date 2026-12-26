@@ -1,0 +1,57 @@
+{
+  "uid": "01MASKGACSJP9NDDDAT3Q54TMB",
+  "kind": "function",
+  "framework": "none",
+  "name": "preloadImage(_:session:)",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Core/SlopClient.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:e0331002fe5431961e7b2719116b682e7b3b583f7bb6771db8d4f1ee1e179caf",
+      "interfaceHash": "b3:f1bfb1efac4a6e3112c2e08ab7fafde24234931e6c47e93aa312d64bb50cce7a",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Preloads an image from Slop Machine into `URLCache` so it renders immediately when displayed.\n\n- Parameters:\n- options: Configuration options for the image generation.\n- session: The `URLSession` to use (defaults to `.shared`).\n\n* feat(swift): add native Swift / SwiftUI SDK package with full React & Svelte parity",
+      "deps": {
+        "01MASKGACTRN36D11HDKEMWT65": "b3:9f598a5b5e1550a0f90b7f0bf72bc1489da9c95aebe2c1632d9ac8cec8a5c537",
+        "01MASKGACVHFHYB7M3PYC2M389": "b3:18d4e1eed84c49e361689cfff9227e748f60b2ce5bb8e8c2ad7bfc2a44a9d1a2",
+        "01MASKGACSBMJBSHK9R0XTRBST": "b3:a5f748bc7457d9eed6aa53996c0f167fd2765ffdb7806386594d59c0560bd461",
+        "01MASKGACS2V9ZZW1E3W9ZF732": "b3:a4d05a8a5c64402e1cda607e1156189393b7ee28dba7d9a11e404082d5dd6b6e",
+        "01MASKGACSP3RFAG681QD51SCN": "b3:37e1b2e3317e97f8671c8fe0375fde1d274eaf1311d14efbb35b95c6f89fe944",
+        "01MASKGACS8VEE77519JF537VT": "b3:f8016647c562a9a4d83150a3d4a6d40f04a10f0fdbf12aa055639ef699eb7132"
+      },
+      "links": [
+        {
+          "kind": "github-pr",
+          "ref": "#91"
+        }
+      ],
+      "commit": "78804dea54497372a249fb3ca41fc85f9ef201f8",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment",
+          "test"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Preloads an image from Slop Machine into `URLCache` so it renders immediately when displayed.\n\n- Parameters:\n- options: Configuration options for the image generation.\n- session: The `URLSession` to use (defaults to `.shared`).",
+  "docsAgainst": "b3:e0331002fe5431961e7b2719116b682e7b3b583f7bb6771db8d4f1ee1e179caf",
+  "tests": [
+    {
+      "file": "packages/swift/Tests/SlopMachineTests/NetworkAndMonitorTests.swift",
+      "via": "static"
+    }
+  ]
+}

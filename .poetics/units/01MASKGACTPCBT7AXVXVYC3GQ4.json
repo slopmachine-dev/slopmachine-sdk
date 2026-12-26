@@ -1,0 +1,56 @@
+{
+  "uid": "01MASKGACTPCBT7AXVXVYC3GQ4",
+  "kind": "function",
+  "framework": "none",
+  "name": "SlopVariables.init(_:)",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Core/SlopTypes.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:17de972947ca75a2e95efbda50750ac121fe1a693bd2205d2be71a287edf21e8",
+      "interfaceHash": "b3:ba2dc1b398f15933d612c17931fea728c31b9eb2645fb510cce25f1985e5b8b9",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Creates `SlopVariables` from ordered key-value pairs, preserving insertion order.\nDuplicate keys keep the last value at the first seen position (matching JS object semantics).\n\n* feat(swift): add native Swift / SwiftUI SDK package with full React & Svelte parity",
+      "deps": {
+        "01MASKGACT9D1RWZA4TRXBW6DR": "b3:e41d8781e4defd5baa8a178b98dc3f24bcdf20d7ce31c583bf32318f8ab9afc1",
+        "01MASKGACT629N9BQGGJJXBK2E": "b3:ecec93c81fc53170f8c532d34041bd273cf1a78e55bfac99f286d37923308cbc",
+        "01MASKGACTJPW7ZKRP6795A38H": "b3:f4374ad9ddc8bb7c30c1a1fc5c87ccfb0b51e56263fed15c27ecd121e2796250",
+        "01MASKGACVXATTZV2MF2VV319M": "b3:f53effcf2c134808ca2199b835b760c4a5282b7f7a828eb09f53bab132a9b5dd"
+      },
+      "links": [
+        {
+          "kind": "github-pr",
+          "ref": "#91"
+        }
+      ],
+      "commit": "78804dea54497372a249fb3ca41fc85f9ef201f8",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment",
+          "test"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Creates `SlopVariables` from ordered key-value pairs, preserving insertion order.\nDuplicate keys keep the last value at the first seen position (matching JS object semantics).",
+  "docsAgainst": "b3:17de972947ca75a2e95efbda50750ac121fe1a693bd2205d2be71a287edf21e8",
+  "owner": "01MASKGACTWEBG9RYHEMQPDFTP",
+  "tests": [
+    {
+      "file": "packages/swift/Tests/SlopMachineTests/URLStabilityTests.swift",
+      "via": "static"
+    }
+  ]
+}

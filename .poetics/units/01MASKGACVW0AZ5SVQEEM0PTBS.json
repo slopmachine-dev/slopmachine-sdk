@@ -1,0 +1,48 @@
+{
+  "uid": "01MASKGACVW0AZ5SVQEEM0PTBS",
+  "kind": "function",
+  "framework": "none",
+  "name": "SlopVideo.init(options:contentMode:autoPlay:loop:muted:controls:onGenerationError:loader:errorFallback:)",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Views/SlopVideo.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:606d072e4b173c66cc51ae099c27f6601de818a38929897d012cca7612e98663",
+      "interfaceHash": "b3:fb895d01e7be5bc218827afbc74ef9064dec564fba8524cab11051a69523b213",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Creates a `SlopVideo` with custom `@ViewBuilder` loader and error fallback views.\n\n* feat(swift): add native Swift / SwiftUI SDK package with full React & Svelte parity",
+      "deps": {
+        "01MASKGACT3VBP6D9W6KV9208Z": "b3:cb0d0bc46281346648d96c79f4998b50f1c104484eabaaba81282206fe3a5755",
+        "01MASKGACSP3RFAG681QD51SCN": "b3:37e1b2e3317e97f8671c8fe0375fde1d274eaf1311d14efbb35b95c6f89fe944",
+        "01MASKGACV94TZ528H6KZXA52M": "b3:15b9ba3ceb9d3ae4d8a3a6d32d988e2d244f8797a2898c508227ddf4bff4924e"
+      },
+      "links": [
+        {
+          "kind": "github-pr",
+          "ref": "#91"
+        }
+      ],
+      "commit": "78804dea54497372a249fb3ca41fc85f9ef201f8",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Creates a `SlopVideo` with custom `@ViewBuilder` loader and error fallback views.",
+  "docsAgainst": "b3:606d072e4b173c66cc51ae099c27f6601de818a38929897d012cca7612e98663",
+  "owner": "01MASKGACVK0MWQ6PPE1S8ZM1W"
+}

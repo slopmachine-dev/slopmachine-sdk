@@ -1,0 +1,49 @@
+{
+  "uid": "01MASKGACVK0AVP0YMAJSR295W",
+  "kind": "function",
+  "framework": "none",
+  "name": "renderMarkdownAttributedString(_:)",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Views/SlopText.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:b6d940da9e7e251626d7f6c2998f1a350b0daa7820656b68e0bae965d0965efd",
+      "interfaceHash": "b3:d58a78a38ddce78aa5442930a1dc7d301dd4ca1c00842aa5fb9cfedeb4261fca",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Parses Markdown text into a safe Swift `AttributedString`.\n\nUses Foundation's native Markdown parser, which ignores raw HTML tags and active scripts,\nand falls back to a plain `AttributedString` if parsing fails.\n\n- Important: Parsing uses `.inlineOnlyPreservingWhitespace`, so only inline syntax (bold, italics,\nstrikethrough, inline code, links) is styled. Block-level syntax such as headings, lists, block\nquotes, tables and fenced code blocks is shown as plain text, unlike the React and Svelte\n`SlopText`, which render full Markdown to sanitized HTML.\n\n- Parameter markdown: The Markdown string returned by `fetchRenderedText`.\n- Returns: A parsed `AttributedString`.\n\n* feat(swift): add native Swift / SwiftUI SDK package with full React & Svelte parity",
+      "links": [
+        {
+          "kind": "github-pr",
+          "ref": "#91"
+        }
+      ],
+      "commit": "78804dea54497372a249fb3ca41fc85f9ef201f8",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment",
+          "test"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Parses Markdown text into a safe Swift `AttributedString`.\n\nUses Foundation's native Markdown parser, which ignores raw HTML tags and active scripts,\nand falls back to a plain `AttributedString` if parsing fails.\n\n- Important: Parsing uses `.inlineOnlyPreservingWhitespace`, so only inline syntax (bold, italics,\nstrikethrough, inline code, links) is styled. Block-level syntax such as headings, lists, block\nquotes, tables and fenced code blocks is shown as plain text, unlike the React and Svelte\n`SlopText`, which render full Markdown to sanitized HTML.\n\n- Parameter markdown: The Markdown string returned by `fetchRenderedText`.\n- Returns: A parsed `AttributedString`.",
+  "docsAgainst": "b3:b6d940da9e7e251626d7f6c2998f1a350b0daa7820656b68e0bae965d0965efd",
+  "tests": [
+    {
+      "file": "packages/swift/Tests/SlopMachineTests/URLStabilityTests.swift",
+      "via": "static"
+    }
+  ]
+}

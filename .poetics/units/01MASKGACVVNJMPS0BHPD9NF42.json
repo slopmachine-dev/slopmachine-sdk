@@ -1,0 +1,54 @@
+{
+  "uid": "01MASKGACVVNJMPS0BHPD9NF42",
+  "kind": "function",
+  "framework": "none",
+  "name": "interpolatePrompt(_:variables:)",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Core/SlopURLBuilder.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:d84e760e22f6ef307c565296762459214b03629f6f63ef1e2b3f44f2271c3114",
+      "interfaceHash": "b3:a7d714cd90f678c4d60d7dd330a323d8539aabae18e22213f16f754d57588d67",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Interpolates `{variable}` placeholders in a prompt string using the supplied `SlopVariables`.\n\nTreats variable keys and replacement values literally without regular expression metacharacter expansion.\nPlaceholders with `.null` or missing values are left unchanged.\n\n- Parameters:\n- prompt: Prompt template string containing `{key}` placeholders.\n- variables: Optional variables collection.\n- Returns: The interpolated prompt string, or `\"\"` if `prompt` is `nil` or empty.\n\n* feat(swift): add native Swift / SwiftUI SDK package with full React & Svelte parity",
+      "deps": {
+        "01MASKGACTWEBG9RYHEMQPDFTP": "b3:fa162bc30fb6824c1c561e66c92731503383cdfc7c41f54b4eeafebb823c2a8d",
+        "01MASKGACT78R784N7RVQC883X": "b3:0e97b38446cdcee71e1eccb4b72980ded6c2c798b36011c058ecd14bff72bacd",
+        "01MASKGACT9D1RWZA4TRXBW6DR": "b3:e41d8781e4defd5baa8a178b98dc3f24bcdf20d7ce31c583bf32318f8ab9afc1"
+      },
+      "links": [
+        {
+          "kind": "github-pr",
+          "ref": "#91"
+        }
+      ],
+      "commit": "78804dea54497372a249fb3ca41fc85f9ef201f8",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment",
+          "test"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Interpolates `{variable}` placeholders in a prompt string using the supplied `SlopVariables`.\n\nTreats variable keys and replacement values literally without regular expression metacharacter expansion.\nPlaceholders with `.null` or missing values are left unchanged.\n\n- Parameters:\n- prompt: Prompt template string containing `{key}` placeholders.\n- variables: Optional variables collection.\n- Returns: The interpolated prompt string, or `\"\"` if `prompt` is `nil` or empty.",
+  "docsAgainst": "b3:d84e760e22f6ef307c565296762459214b03629f6f63ef1e2b3f44f2271c3114",
+  "tests": [
+    {
+      "file": "packages/swift/Tests/SlopMachineTests/URLStabilityTests.swift",
+      "via": "static"
+    }
+  ]
+}

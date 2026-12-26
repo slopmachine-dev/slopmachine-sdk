@@ -1,0 +1,59 @@
+{
+  "uid": "01MASKGACVPZN2988P1ET8GQM9",
+  "kind": "function",
+  "framework": "none",
+  "name": "SlopVideo.init(bucketId:pipelineId:siloId:prompt:metadata:version:resultId:aspectRatio:variables:duration:baseUrl:original:attachments:contentMode:autoPlay:loop:muted:controls:onGenerationError:)",
+  "location": {
+    "file": "packages/swift/Sources/SlopMachine/Views/SlopVideo.swift"
+  },
+  "versions": [
+    {
+      "contentHash": "b3:9eff31c2342ccff4dc55ea3987721bb2c45f2f0ac64ed19eb83025f34383f141",
+      "interfaceHash": "b3:b49ea29b6f2274f9f5db9799df8ff1171ebe9014081eb7bc6ddc0e985c095336",
+      "parent": null,
+      "change": "created",
+      "actor": {
+        "kind": "agent",
+        "tool": "Claude Opus 5.5",
+        "reviewed": false
+      },
+      "rationale": "Creates a `SlopVideo` using direct parameters with the default shimmer loader and default error overlay.\n\n* feat(swift): add native Swift / SwiftUI SDK package with full React & Svelte parity",
+      "deps": {
+        "01MASKGACTK76BH5NND24N02XF": "b3:f314db74c7cd47bbd716465714fa98725495e948c6db763417d66977268b588c",
+        "01MASKGACTN2QGB01Z0RNG944H": "b3:17c127c125013997f8bf5280b6b579a0102b72a4b395a9756e19e39fa5a2a34e",
+        "01MASKGACTWEBG9RYHEMQPDFTP": "b3:fa162bc30fb6824c1c561e66c92731503383cdfc7c41f54b4eeafebb823c2a8d",
+        "01MASKGACSP3RFAG681QD51SCN": "b3:37e1b2e3317e97f8671c8fe0375fde1d274eaf1311d14efbb35b95c6f89fe944",
+        "01MASKGACVWYNKF0ZSG4RHKG9R": "b3:5ebe5f2da16bfe24e7a5b9fadf51dbc8681c8db6489f8df004e9e3b8a7590c72",
+        "01MASKGACT3VBP6D9W6KV9208Z": "b3:cb0d0bc46281346648d96c79f4998b50f1c104484eabaaba81282206fe3a5755",
+        "01MASKGACTP1TF91GETW9A1JF2": "b3:e649c1d8dbd8f5bd48516818a9fae546cca55bd6604359dd302c1675b51c2df6"
+      },
+      "links": [
+        {
+          "kind": "github-pr",
+          "ref": "#91"
+        }
+      ],
+      "commit": "78804dea54497372a249fb3ca41fc85f9ef201f8",
+      "inferred": {
+        "by": "poetics-backfill",
+        "confidence": "high",
+        "sources": [
+          "commit",
+          "comment",
+          "test"
+        ],
+        "drafted": false,
+        "reviewed": false
+      }
+    }
+  ],
+  "docs": "Creates a `SlopVideo` using direct parameters with the default shimmer loader and default error overlay.",
+  "docsAgainst": "b3:9eff31c2342ccff4dc55ea3987721bb2c45f2f0ac64ed19eb83025f34383f141",
+  "owner": "01MASKGACVK0MWQ6PPE1S8ZM1W",
+  "tests": [
+    {
+      "file": "packages/swift/Tests/SlopMachineTests/URLStabilityTests.swift",
+      "via": "static"
+    }
+  ]
+}
